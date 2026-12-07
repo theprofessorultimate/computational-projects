@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Checkers</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#0a0a1a;color:#e0e0e0;
+  font-family:Menlo,Consolas,'Courier New',monospace;
+  font-size:13px;padding:10px;
+}
+h1{font-size:16px;color:#88aaff;margin-bottom:8px;letter-spacing:1px;}
+
+/* Controls */
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;}
+.controls button{
+  padding:6px 16px;background:#1e1e3a;color:#e0e0e0;
+  border:1px solid #3a3a5a;border-radius:4px;cursor:pointer;
+  font-family:inherit;font-size:12px;
+}
+.controls button:hover:not(:disabled){background:#2e2e5a;border-color:#6a6aaa;}
+.controls button:disabled{opacity:0.35;cursor:default;}
+.controls select,.controls input{
+  padding:5px 8px;background:#12122a;color:#e0e0e0;
+  border:1px solid #3a3a5a;border-radius:4px;font-family:inherit;font-size:12px;
+}
+.controls input{width:55px;}
+.controls label{color:#8888aa;font-size:11px;}
+#status{color:#8888aa;margin-left:12px;font-size:11px;}
+
+/* Main layout */
+.main{display:grid;grid-template-columns:230px 1fr;gap:12px;margin-bottom:10px;}
+.left{display:flex;flex-direction:column;gap:10px;}
+.right{display:flex;flex-direction:column;gap:10px;}
+
+.panel{
+  background:#0d0d22;border:1px solid #2a2a4a;border-radius:4px;padding:10px;
+}
+.panel h3{color:#6688bb;font-size:11px;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;}
+
+canvas{
+  display:block;background:#0d0d22;border:1px solid #2a2a4a;border-radius:4px;
+}
+
+/* Gate info */
+#gateInfo{font-size:11px;color:#aaa;min-height:16px;margin-top:6px;}
+
+/* Bottom row */
+.bottom{display:grid;grid-template-columns:1fr 260px;gap:12px;}
+
+/* Bar chart */
+.bar-chart{display:flex;align-items:flex-end;gap:12px;height:100px;padding:0 10px;}
+.bar-col{display:flex;flex-direction:column;align-items:center;flex:1;}
+.bar-val{font-size:10px;color:#ccc;margin-bottom:2px;min-height:14px;}
+.bar-fill{width:100%;min-width:28px;border-radius:3px 3px 0 0;transition:height 0.15s;}
+.bar-label{font-size:9px;color:#999;margin-top:3px;white-space:nowrap;}
+
+/* Stats table */
+.stats-table{width:100%;border-collapse:collapse;font-size:11px;}
+.stats-table th,.stats-table td{padding:4px 6px;border:1px solid #2a2a4a;text-align:center;}
+.stats-table th{background:#12122a;color:#6688bb;}
+.stats-table td{background:#0d0d22;}
+.mab-arms{font-size:9px;color:#999;margin-top:2px;}
+
+/* Event log */
+.event-log{
+  height:120px;overflow-y:auto;font-size:10px;line-height:1.5;
+  background:#08081a;padding:6px;border-radius:4px;
+}
+.event-log div{white-space:nowrap;}
+.la{color:#ffcc66;}.lb{color:#66aaff;}
+.lp{color:#aaa;}.l+{color:#66ff88;}.l-{color:#ff6666;}.lk{color:#888;}
+</style>
+</head>
+<body>
+
+<h1>QUANTUM CHECKERS</h1>
+
+<div class="controls">
+  <button id="btnRun" onclick="run()">Run</button>
+  <button id="btnStep" onclick="doStep()">Step</button>
+  <button id="btnPause" onclick="pause()">Pause</button>
+  <button id="btnReset" onclick="reset()">Reset</button>
+  <label>Speed</label>
+  <select id="selSpeed">
+    <option value="80">Slow</option>
+    <option value="20" selected>Normal</option>
+    <option value="2">Fast</option>
+    <option value="0">Instant</option>
+  </select>
+  <label>T</label>
+  <input id="inpT" type="number" value="80" min="1" max="999">
+  <span id="status">Events: 0 | Case-A: 0/80</span>
+</div>
+
+<div class="main">
+  <div class="left">
+    <div class="panel">
+      <h3>Toroidal Grid 5x5</h3>
+      <canvas id="cGrid" width="220" height="220"></canvas>
+    </div>
+    <div class="panel">
+      <h3>Bloch Vectors</h3>
+      <div style="display:flex;gap:6px;">
+        <canvas id="cB1" width="150" height="150"></canvas>
+        <canvas id="cB2" width="150" height="150"></canvas>
+      </div>
+      <div id="gateInfo"></div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="panel">
+      <h3>Cumulative Scores</h3>
+      <canvas id="cScore" width="600" height="220"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div>
+    <div class="panel">
+      <h3>Results</h3>
+      <div class="bar-chart" id="barChart">
+        <div class="bar-col"><div class="bar-val" id="bv0">0</div><div class="bar-fill" id="bf0" style="height:0;background:#ff6666"></div><div class="bar-label">Random</div></div>
+        <div class="bar-col"><div class="bar-val" id="bv1">0</div><div class="bar-fill" id="bf1" style="height:0;background:#66ccff"></div><div class="bar-label">Always-Z</div></div>
+        <div class="bar-col"><div class="bar-val" id="bv2">0</div><div class="bar-fill" id="bf2" style="height:0;background:#66ff88"></div><div class="bar-label">Greedy</div></div>
+        <div class="bar-col"><div class="bar-val" id="bv3">0</div><div class="bar-fill" id="bf3" style="height:0;background:#ffcc66"></div><div class="bar-label">MAB</div></div>
+      </div>
+      <table class="stats-table" style="margin-top:10px;">
+        <tr><th>Strategy</th><th>Score</th><th>Avg/Event</th><th>Actions</th></tr>
+        <tr><td style="color:#ff6666">Random</td><td id="sc0">0</td><td id="av0">0</td><td id="ac0">0</td></tr>
+        <tr><td style="color:#66ccff">Always-Z</td><td id="sc1">0</td><td id="av1">0</td><td id="ac1">0</td></tr>
+        <tr><td style="color:#66ff88">Greedy</td><td id="sc2">0</td><td id="av2">0</td><td id="ac2">0</td></tr>
+        <tr><td style="color:#ffcc66">MAB</td><td id="sc3">0</td><td id="av3">0</td><td id="ac3">0<div class="mab-arms" id="mabArms"></div></td></tr>
+      </table>
+    </div>
+  </div>
+  <div>
+    <div class="panel">
+      <h3>Event Log</h3>
+      <div class="event-log" id="log"></div>
+    </div>
+  </div>
+</div>
+
+<script src="quantum-engine.js"></script>
+<script>
+const COLORS=['#ff6666','#66ccff','#66ff88','#ffcc66'];
+const NAMES=['Random','Always-Z','Greedy','MAB'];
+let runner=null, timer=null, running=false;
+
+function $(id){return document.getElementById(id);}
+
+function reset(){
+  pause();
+  runner=null;
+  $('log').innerHTML='';
+  $('status').textContent='Events: 0 | Case-A: 0/'+($('inpT').value||80);
+  $('gateInfo').textContent='';
+  $('mabArms').textContent='';
+  for(let i=0;i<4;i++){
+    $('sc'+i).textContent='0';$('av'+i).textContent='0';$('ac'+i).textContent='0';
+    $('bv'+i).textContent='0';$('bf'+i).style.height='0';
+  }
+  clearCv('cGrid');clearCv('cScore');clearCv('cB1');clearCv('cB2');
+  $('btnRun').disabled=false;
+}
+
+function initRunner(){
+  const t=parseInt($('inpT').value)||80;
+  runner=new StrategyRunner(t);
+}
+
+function run(){
+  if(running)return;
+  if(!runner)initRunner();
+  running=true;
+  $('btnRun').disabled=true;
+  loop();
+}
+
+function loop(){
+  if(!running||!runner)return;
+  const sp=parseInt($('selSpeed').value);
+  if(sp===0){
+    while(!runner.done){ const ev=runner.stepAll(); if(ev)logEv(ev); }
+    render();
+    complete();
+    return;
+  }
+  const ev=runner.stepAll();
+  if(ev){logEv(ev);render(ev);}
+  if(runner.done){complete();return;}
+  timer=setTimeout(loop,sp);
+}
+
+function doStep(){
+  if(!runner)initRunner();
+  pause();
+  const ev=runner.stepAll();
+  if(ev){logEv(ev);render(ev);}
+  if(runner&&runner.done)complete();
+}
+
+function pause(){
+  running=false;
+  if(timer){clearTimeout(timer);timer=null;}
+}
+
+function complete(){
+  running=false;
+  const r=runner.getResults();
+  let best=0;
+  for(let i=1;i<4;i++) if(r.scores[i]>r.scores[best])best=i;
+  $('status').textContent=`COMPLETE \u2014 winner: ${NAMES[best]} with score ${r.scores[best]}`;
+  render();
+  // final summary line
+  const d=document.createElement('div');
+  d.style.color='#88aaff';
+  d.textContent=`\u2501\u2501 FINAL: ${NAMES.map((n,i)=>`${n}=${r.scores[i]}`).join('  ')}`;
+  $('log').appendChild(d);
+  $('log').scrollTop=$('log').scrollHeight;
+  $('btnRun').disabled=false;
+}
+
+function logEv(ev){
+  const log=$('log');
+  for(let si=0;si<4;si++){
+    const e=ev.events[si];
+    if(si>0 && e.type===ev.events[0].type && e.p1[0]===ev.events[0].p1[0])continue; // skip duplicate display for same-type
+  }
+  // show combined line using first state's spatial info
+  const e0=ev.events[0];
+  const d=document.createElement('div');
+  let h=`<span class="${e0.type==='A'?'la':'lb'}">[${ev.step}] ${e0.type}</span> `;
+  h+=`<span class="lp">Q1:(${e0.p1[0]},${e0.p1[1]}) Q2:(${e0.p2[0]},${e0.p2[1]})</span> ${e0.gate}`;
+  // Show all strategy actions on Case A events (each may independently be A or B)
+  let anyA=false;
+  for(let i=0;i<4;i++) if(ev.events[i].type==='A') anyA=true;
+  if(anyA){
+    h+=' |';
+    for(let i=0;i<4;i++){
+      if(ev.events[i].type!=='A'){h+=` <span class="lk">${NAMES[i][0]}:-</span>`;continue;}
+      const a=ev.actions[i]||'Pass';
+      const o=ev.outcomes[i];
+      if(a==='Pass') h+=` <span class="lk">${NAMES[i][0]}:Pass</span>`;
+      else h+=` <span style="color:${o>0?'#66ff88':'#ff6666'}">${NAMES[i][0]}:${a}${o>0?'+':'-'}</span>`;
+    }
+  }
+  d.innerHTML=h;
+  log.appendChild(d);
+  if(log.children.length>2000) log.removeChild(log.firstChild);
+  log.scrollTop=log.scrollHeight;
+}
+
+// --- Rendering ---
+
+function clearCv(id){$(id).getContext('2d').clearRect(0,0,$(id).width,$(id).height);}
+
+function render(ev){
+  if(!runner)return;
+  const s0=runner.states[0];
+  const m1=s0.getMarginal1(), m2=s0.getMarginal2();
+  const e0=ev?ev.events[0]:null;
+  drawGrid(m1,m2,e0?e0.p1:null,e0?e0.p2:null);
+  const b1=e0?e0.bloch1:s0.getBloch1();
+  const b2=e0?e0.bloch2:s0.getBloch2();
+  drawBloch('cB1',b1,'#ff8844','Q1');
+  drawBloch('cB2',b2,'#4488ff','Q2');
+  if(e0) $('gateInfo').innerHTML=
+    `<span style="color:${e0.type==='A'?'#ffcc66':'#66aaff'}">Case ${e0.type}</span> `+
+    `Q1:(${e0.p1[0]},${e0.p1[1]}) Q2:(${e0.p2[0]},${e0.p2[1]}) \u2192 ${e0.gate}`+
+    (e0.control>=0?` (ctrl=Q${e0.control+1})`:'');
+
+  const res=runner.getResults();
+  drawScore(res.scoreHistory);
+  updateBars(res.scores);
+  updateStats(res);
+  $('status').textContent=`Events: ${runner.stepNum} | Case-A: ${runner.caseACount}/${runner.targetT}`;
+}
+
+function drawGrid(m1,m2,p1,p2){
+  const c=$('cGrid'),ctx=c.getContext('2d'),w=c.width,h=c.height;
+  ctx.clearRect(0,0,w,h);
+  const cw=w/5,ch=h/5;
+  ctx.strokeStyle='#1a1a3a';ctx.lineWidth=1;
+  for(let i=0;i<=5;i++){
+    ctx.beginPath();ctx.moveTo(i*cw,0);ctx.lineTo(i*cw,h);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,i*ch);ctx.lineTo(w,i*ch);ctx.stroke();
+  }
+  ctx.fillStyle='#445';ctx.font='9px monospace';ctx.textAlign='center';
+  for(let i=0;i<5;i++){
+    ctx.fillText(''+(i-2),(i+0.5)*cw,h-3);
+    ctx.fillText(''+(i-2),10,(4-i+0.5)*ch+3);
+  }
+
+  for(let idx=0;idx<25;idx++){
+    const gx=idx%5,gy=Math.floor(idx/5);
+    const cx=(gx+0.5)*cw, cy=(4-gy+0.5)*ch;
+    if(m1[idx]>0.002){
+      const r=Math.sqrt(m1[idx])*cw*0.38;
+      ctx.beginPath();ctx.arc(cx-4,cy-4,Math.max(r,1.5),0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,120,80,${Math.min(1,m1[idx]*2.5+0.15)})`;ctx.fill();
+    }
+    if(m2[idx]>0.002){
+      const r=Math.sqrt(m2[idx])*cw*0.38;
+      ctx.beginPath();ctx.arc(cx+4,cy+4,Math.max(r,1.5),0,Math.PI*2);
+      ctx.fillStyle=`rgba(80,160,255,${Math.min(1,m2[idx]*2.5+0.15)})`;ctx.fill();
+    }
+  }
+  if(p1){
+    const cx=(p1[0]+2+0.5)*cw,cy=(4-(p1[1]+2)+0.5)*ch;
+    ctx.strokeStyle='#ff8844';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(cx,cy,cw*0.35,0,Math.PI*2);ctx.stroke();
+  }
+  if(p2){
+    const cx=(p2[0]+2+0.5)*cw,cy=(4-(p2[1]+2)+0.5)*ch;
+    ctx.strokeStyle='#4488ff';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(cx,cy,cw*0.35,0,Math.PI*2);ctx.stroke();
+  }
+  // legend
+  ctx.font='9px monospace';ctx.textAlign='left';
+  ctx.fillStyle='rgba(255,120,80,0.9)';ctx.beginPath();ctx.arc(w-40,12,4,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#aaa';ctx.fillText('Q1',w-33,15);
+  ctx.fillStyle='rgba(80,160,255,0.9)';ctx.beginPath();ctx.arc(w-40,24,4,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#aaa';ctx.fillText('Q2',w-33,27);
+}
+
+function drawBloch(id,b,color,label){
+  const c=$(id),ctx=c.getContext('2d'),w=c.width,h=c.height;
+  ctx.clearRect(0,0,w,h);
+  const cx=w/2,cy=h/2,R=Math.min(w,h)/2-18;
+
+  ctx.strokeStyle='#2a2a4a';ctx.lineWidth=1;
+  ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx-R,cy);ctx.lineTo(cx+R,cy);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx,cy-R);ctx.lineTo(cx,cy+R);ctx.stroke();
+
+  ctx.fillStyle='#556';ctx.font='9px monospace';ctx.textAlign='center';
+  ctx.fillText('x',cx+R+8,cy+3);
+  ctx.fillText('z',cx+3,cy-R-6);
+  ctx.fillText(label,cx,12);
+
+  if(!b)return;
+  const [rx,ry,rz]=b;
+  const ax=cx+rx*R, ay=cy-rz*R;
+  ctx.strokeStyle=color;ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(ax,ay);ctx.stroke();
+  const dotR=3+Math.abs(ry)*6;
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(ax,ay,dotR,0,Math.PI*2);ctx.fill();
+
+  ctx.fillStyle='#999';ctx.font='8px monospace';ctx.textAlign='center';
+  ctx.fillText(`(${rx.toFixed(2)}, ${ry.toFixed(2)}, ${rz.toFixed(2)})`,cx,h-3);
+}
+
+function drawScore(hist){
+  const c=$('cScore'),ctx=c.getContext('2d'),w=c.width,h=c.height;
+  ctx.clearRect(0,0,w,h);
+  if(!hist||!hist[0]||hist[0].length===0)return;
+  const n=hist[0].length;
+  const all=hist.flat();
+  let mn=Math.min(0,...all),mx=Math.max(0,...all);
+  if(mx===mn){mx=1;mn=-1;}
+  const pad=(mx-mn)*0.08;mn-=pad;mx+=pad;
+
+  const ml=42,mr=12,mt=12,mb=22;
+  const pw=w-ml-mr,ph=h-mt-mb;
+  const xs=n>1?pw/(n-1):1;
+  const ys=ph/(mx-mn);
+
+  // zero line
+  const zy=mt+(mx-0)*ys;
+  ctx.strokeStyle='#3a3a5a';ctx.setLineDash([5,4]);ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(ml,zy);ctx.lineTo(w-mr,zy);ctx.stroke();
+  ctx.setLineDash([]);
+
+  // axes
+  ctx.strokeStyle='#3a3a5a';
+  ctx.beginPath();ctx.moveTo(ml,mt);ctx.lineTo(ml,h-mb);ctx.lineTo(w-mr,h-mb);ctx.stroke();
+
+  // ticks
+  ctx.fillStyle='#556';ctx.font='9px monospace';ctx.textAlign='right';
+  const step=Math.max(1,Math.round((mx-mn)/6));
+  for(let v=Math.ceil(mn);v<=Math.floor(mx);v+=step){
+    const y=mt+(mx-v)*ys;
+    ctx.fillText(''+v,ml-4,y+3);
+    ctx.strokeStyle='#1a1a3a';ctx.beginPath();ctx.moveTo(ml,y);ctx.lineTo(w-mr,y);ctx.stroke();
+  }
+  ctx.textAlign='center';
+  ctx.fillText('Case-A Events',(ml+w-mr)/2,h-2);
+
+  // x-axis ticks
+  const xstep=Math.max(1,Math.round(n/8));
+  for(let i=0;i<n;i+=xstep){
+    const x=ml+i*xs;
+    ctx.fillText(''+i,x,h-mb+12);
+  }
+
+  // lines
+  for(let s=0;s<4;s++){
+    ctx.strokeStyle=COLORS[s];ctx.lineWidth=1.8;
+    ctx.beginPath();
+    for(let i=0;i<n;i++){
+      const x=ml+i*xs,y=mt+(mx-hist[s][i])*ys;
+      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+  }
+
+  // legend
+  const lx=ml+8,ly=mt+6;
+  ctx.font='10px monospace';ctx.textAlign='left';
+  for(let s=0;s<4;s++){
+    ctx.fillStyle=COLORS[s];
+    ctx.fillRect(lx,ly+s*14,10,8);
+    ctx.fillText(NAMES[s],lx+14,ly+s*14+8);
+  }
+}
+
+function updateBars(scores){
+  const mx=Math.max(1,...scores.map(Math.abs));
+  for(let i=0;i<4;i++){
+    $('bv'+i).textContent=scores[i];
+    const pct=Math.abs(scores[i])/mx*90;
+    $('bf'+i).style.height=pct+'px';
+    $('bf'+i).style.opacity=scores[i]<0?'0.5':'1';
+  }
+}
+
+function updateStats(res){
+  for(let i=0;i<4;i++){
+    $('sc'+i).textContent=res.scores[i];
+    $('av'+i).textContent=res.avgScores[i].toFixed(3);
+    $('ac'+i).textContent=res.actionCounts[i];
+  }
+  const ac=res.mabArmCounts;
+  $('mabArms').textContent=`Pass=${ac[0]} X=${ac[1]} Y=${ac[2]} Z=${ac[3]}`;
+}
+</script>
+</body>
+</html>
