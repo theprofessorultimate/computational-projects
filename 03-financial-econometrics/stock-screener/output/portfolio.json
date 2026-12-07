@@ -1,0 +1,73 @@
+{
+  "weights": {
+    "CVS": 0.1,
+    "HUBB": 0.09,
+    "FDX": 0.09,
+    "DLR": 0.0509335241853783,
+    "JCI": 0.03,
+    "FITB": 0.1,
+    "DD": 0.1,
+    "HST": 0.09,
+    "AMCR": 0.03,
+    "DOV": 0.03,
+    "BNY": 0.09,
+    "FERG": 0.03,
+    "HAS": 0.04906647581462166,
+    "HBAN": 0.09,
+    "CSX": 0.03
+  },
+  "t": 0.09,
+  "picks": [
+    "CVS",
+    "HUBB",
+    "FDX",
+    "DLR",
+    "JCI",
+    "FITB",
+    "DD",
+    "HST",
+    "AMCR",
+    "DOV",
+    "BNY",
+    "FERG",
+    "HAS",
+    "HBAN",
+    "CSX"
+  ],
+  "strong_buy": [
+    "CVS",
+    "HUBB",
+    "FDX",
+    "FITB",
+    "DD"
+  ],
+  "buy": [
+    "DLR",
+    "JCI",
+    "HST",
+    "AMCR",
+    "DOV",
+    "BNY",
+    "FERG",
+    "HAS",
+    "HBAN",
+    "CSX"
+  ],
+  "portfolio_beta": 0.9422,
+  "weighted_vol": 0.28,
+  "sector_weights": {
+    "Real Estate": 0.140934,
+    "Consumer Cyclical": 0.079066,
+    "Basic Materials": 0.1,
+    "Healthcare": 0.1,
+    "Financial Services": 0.28,
+    "Industrials": 0.3
+  },
+  "swaps_used": 3,
+  "relaxations": [],
+  "lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "screen_caps": {
+    "vol_cap": 0.32,
+    "max_dd_cap": -0.3
+  }
+}

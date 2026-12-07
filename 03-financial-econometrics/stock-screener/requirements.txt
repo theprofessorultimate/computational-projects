@@ -1,0 +1,10 @@
+yfinance>=1.6
+xgboost>=2.0
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.4
+scipy>=1.11
+pyairtable>=2.3
+python-dotenv>=1.0
+pyarrow>=15.0
+tabulate>=0.9optuna>=3.0

@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Screener - 2026-09-25</title>
+<style>
+:root {
+  --bg: #0f172a; --card: #1e293b; --line: #334155; --text: #e2e8f0;
+  --muted: #94a3b8; --accent: #38bdf8;
+}
+html.light {
+  --bg: #f1f5f9; --card: #ffffff; --line: #cbd5e1; --text: #0f172a;
+  --muted: #475569; --accent: #0284c7;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.45; }
+header { padding: 20px 24px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 5; }
+header h1 { margin: 0; font-size: 20px; }
+header .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.btn { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 8px;
+  padding: 6px 12px; cursor: pointer; font-size: 13px; }
+.btn:hover { border-color: var(--accent); }
+main { padding: 24px; max-width: 1200px; margin: 0 auto; }
+.model-card { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; background: var(--card);
+  border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 22px; }
+.model-card .chip { border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; background: #164e63; color: #a5f3fc; }
+.model-card .stat { font-size: 13px; }
+.model-card .stat b { display: block; font-size: 16px; }
+.weak { color: #fca5a5; font-size: 12.5px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.kpi .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.kpi .value { font-size: 26px; font-weight: 700; margin-top: 4px; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 26px; }
+.chart-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.chart-card h3 { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+.picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.pick { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.pick .head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.pick .ticker { font-weight: 700; font-size: 15px; }
+.pick .company { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.pick .weight { font-size: 17px; font-weight: 700; }
+.pick .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin-top: 10px; font-size: 12.5px; }
+.pick .metrics div span { color: var(--muted); }
+.pick .more { display: none; margin-top: 10px; font-size: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
+.pick .more.open { display: block; }
+.pick .toggle { margin-top: 10px; }
+.pick .notes { margin-top: 10px; font-size: 12px; color: var(--muted); }
+.pill { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; color: #fff; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-top: 26px; }
+details summary { cursor: pointer; padding: 12px 16px; font-weight: 600; }
+details[open] summary { border-bottom: 1px solid var(--line); }
+.search { padding: 0 16px 12px; }
+.search input { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.out-list { max-height: 420px; overflow: auto; padding: 4px 16px 16px; }
+.out-row { display: grid; grid-template-columns: 90px 1fr 110px 1fr; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+.out-row .t { font-weight: 600; } .out-row .r { color: var(--muted); }
+footer { padding: 18px 24px 30px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); margin-top: 34px; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="toolbar">
+    <div>
+      <h1>Portfolio Screener</h1>
+      <div class="sub">Moderate risk, 6-7 year horizon &middot; as of 2026-09-25 &middot; model screening only, not advice</div>
+    </div>
+    <button id="theme-btn" class="btn">Light / Dark</button>
+  </div>
+</header>
+<main>
+  <div class="model-card">
+    <span class="chip">MODEL: RIDGE</span>
+    <div class="stat">Validation IC<b>0.0316</b></div>
+    <div class="stat">Validation t-stat<b>0.962 <span style="color:var(--muted)">(overlapping windows: optimistic)</span></b></div>
+    <div class="stat">Holdout IC (coarse)<b>0.0549 <span style="color:var(--muted)">(9 dates, check only)</span></b></div>
+    <span class="weak">Holdout check: mean IC 0.0549 on 9 dates - model edge is not statistically significant.</span>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="label">Portfolio Beta (Blume 3Y wk)</div><div class="value">0.94</div></div>
+    <div class="kpi"><div class="label">Weighted 12M Volatility</div><div class="value">28.0%</div></div>
+    <div class="kpi"><div class="label">Picks / Passing</div><div class="value">15 / 116</div></div>
+    <div class="kpi"><div class="label">Top Sector Weight</div><div class="value">30.0%</div></div>
+  </div>
+  <div class="charts">
+    <div class="chart-card"><h3>Sector allocation</h3><canvas id="chart-sector" height="230"></canvas></div>
+    <div class="chart-card"><h3>Proposed weights by rating</h3><canvas id="chart-weights" height="230"></canvas></div>
+    <div class="chart-card"><h3>Risk profile: beta vs score</h3><canvas id="chart-beta" height="230"></canvas></div>
+  </div>
+  <h2 style="font-size:16px">The 15 picks</h2>
+  <div class="picks">
+      <div class="pick">
+        <div class="head"><span class="ticker">CVS</span>
+          <span class="weight">10.0%</span></div>
+        <div class="company">CVS Health Corporation <span class="pill" style="background:#22c55e">Strong Buy</span></div>
+        <div class="metrics">
+          <div><span>Score</span><br>71.0</div>
+          <div><span>Beta</span><br>0.66</div>
+          <div><span>Vol 12M</span><br>31.3%</div>
+          <div><span>Max DD</span><br>-22.6%</div>
+          <div><span>Sector</span><br>Healthcare</div>
+          <div><span>Dvd Yield</span><br>3.0%</div>
+        </div>
+        
+        <button class="btn toggle" onclick="toggleMore('CVS')">All metrics</button>
+        <div class="more" id="more-CVS">Price $89.13, Trailing 23.5 / Forward 10.4 P/E, Market cap $114B, 3M -14.0% / 12M 27.4%, ROE 6.2%  Margin 1.2%, Rev growth 7.1%  D/E 95.5</div>
+      </div>
+      <div class="pick">
+        <div class="head"><span class="ticker">HUBB</span>
+          <span class="weight">9.0%</span></div>
+        <div class="company">Hubbell Incorporated <span class="pill" style="background:#22c55e">Strong Buy</span></div>
+        <div class="metrics">
+          <div><span>Score</span><br>64.7</div>
+          <div><span>Beta</span><br>0.99</div>
+          <div><span>Vol 12M</span><br>32.0%</div>
+          <div><span>Max DD</span><br>-20.9%</div>
+          <div><span>Sector</span><br>Industrials</div>
+          <div><span>Dvd Yield</span><br>1.2%</div>
+        </div>
+        
+        <button class="btn toggle" onclick="toggleMore('HUBB')">All metrics</button>
+        <div class="more" id="more-HUBB">Price $466.62, Trailing 27.6 / Forward 20.4 P/E, Market cap $25B, 3M -9.5% / 12M 10.6%, ROE 24.4%  Margin 14.5%, Rev growth 15.3%  D/E 141.6</div>
+      </div>
+      <div class="pick">
+        <div class="head"><span class="ticker">FDX</span>
+          <span class="weight">9.0%</span></div>
+        <div class="company">FedEx Corporation <span class="pill" style="background:#22c55e">Strong Buy</span></div>
+        <div class="metrics">
+          <div><span>Score</span><br>64.0</div>
+          <div><span>Beta</span><br>0.95</div>
+          <div><span>Vol 12M</span><br>28.9%</div>
+          <div><span>Max DD</span><br>-17.3%</div>
+          <div><span>Sector</span><br>Industrials</div>
+          <div><span>Dvd Yield</span><br>1.7%</div>
+        </div>
+        
+        <button class="btn toggle" onclick="toggleMore('FDX')">All metrics</button>
+        <div class="more" id="more-FDX">Price $285.85, Trailing 15.4 / Forward 13.7 P/E, Market cap $68B, 3M -9.9% / 12M 80.7%, ROE 14.8%  Margin 4.7%, Rev growth 12.5%  D/E 135.7</div>
+      </div>
+      <div class="pick">
+        <div class="head"><span class="ticker">DLR</span>
+          <span class="weight">5.1%</span></div>
+        <div class="company">Digital Realty Trust, Inc. <span class="pill" style="background:#0ea5e9">Buy</span></div>
+        <div class="metrics">
+          <div><span>Score</span><br>45.0</div>
+          <div><span>Beta</span><br>0.94</div>
+          <div><span>Vol 12M</span><br>27.2%</div>
+          <div><span>Max DD</span><br>-16.8%</div>
+          <div><span>Sector</span><br>Real Estate</div>
+          <div><span>Dvd Yield</span><br>2.7%</div>
+        </div>
+        
+        <button class="btn toggle" onclick="toggleMore('DLR')">All metrics</button>
+        <div class="more" id="more-DLR">Price $178.61, Trailing 87.1 / Forward 64.7 P/E, Market cap $68B, 3M -6.8% / 12M 14.9%, ROE 2.9%  Margin 11.8%, Rev growth 29.9%  D/E 67.9</div>
+      </div>
+      <div class="pick">
+        <div class="head"><span class="ticker">JCI</span>
+          <span class="weight">3.0%</span></div>
+        <div class="company">Johnson Controls International plc <span class="pill" style="background:#0ea5e9">Buy</span></div>
+        <div class="metrics">
+          <div><span>Score</span><br>46.7</div>
+          <div><span>Beta</span><br>1.01</div>
+          <div><span>Vol 12M</span><br>30.3%</div>
+          <div><span>Max DD</span><br>-12.7%</div>
+          <div><span>Sector</span><br>Industrials</div>
+          <div><span>Dvd Yield</span><br>1.1%</div>
+        </div>
+        
+        <button class="btn toggle" onclick="toggleMore('JCI')">All metrics</button>
+        <div class="more" id="more-JCI">Price $150.20, Trailing 42.4 / Forward 24.7 P/E, Market cap $91B, 3M 8.8% / 12M 36.3%, ROE 14.3%  Margin 14.3%, Rev growth 9.3%  D/E 70.1</div>
+      </div>
+      <div class="pick">
+        <div class="head"><span class="ticker">FITB</span>
+          <span class="weight">10.0%</span></div>
+        <div class="company">Fifth Third Bancorp <span class="pill" style="background:#22c55e">Strong Buy</span></div>
+        <div class="metrics">
+          <div><span>Score</span><br>59.7</div>
+          <div><span>Beta</span><br>1.02</div>
+          <div><span>Vol 12M</span><br>26.5%</div>
+          <div><span>Max DD</span><br>-21.2%</div>
+          <div><span>Sector</span><br>Financial Services</div>
+          <div><span>Dvd Yield</span><br>3.2%</div>
+        </div>
+        
+        <button class="btn toggle" onclick="toggleMore('FITB')">All metrics</button>
+        <div class="more" id="more-FITB">Price $52.10, Trailing 17.5 / Forward 10.5 P/E, Market cap $47B, 3M -6.8% / 12M 26.1%, ROE 8.4%  Margin 23.2%, Rev growth 51.8%  D/E None</div>
+      </div>
+      <div class="pick">
+        <div class="head"><span class="ticker">DD</span>
+          <span class="weight">10.0%</span></div>
+        <div class="company">DuPont de Nemours, Inc. <span class="pill" style="background:#22c55e">Strong Buy</span></div>
+        <div class="metrics">
+          <div><span>Score</span><br>58.3</div>
+          <div><span>Beta</span><br>1.06</div>
+          <div><span>Vol 12M</span><br>30.9%</div>
+          <div><span>Max DD</span><br>-18.6%</div>
+          <div><span>Sector</span><br>Basic Materials</div>
+          <div><span>Dvd Yield</span><br>1.8%</div>
+        </div>
+        
+        <button class="btn toggle" onclick="toggleMore('DD')">All metrics</button>
+        <div class="more" id="more-DD">Price $131.71, Trailing 56.5 / Forward 16.5 P/E, Market cap $18B, 3M -3.6% / 12M 46.9%, ROE 1.8%  Margin 0.8%, Rev growth 4.0%  D/E 22.9</div>
+      </div>
+      <div class="pick">
+        <div class="head"><span class="ticker">HST</span>
+          <span class="weight">9.0%</span></div>
+        <div class="company">Host Hotels & Resorts, Inc. <span class="pill" style="background:#0ea5e9">Buy</span></div>
+        <div class="metrics">
+          <div><span>Score</span><br>56.3</div>
+          <div><span>Beta</span><br>0.99</div>
+          <div><span>Vol 12M</span><br>24.7%</div>
+          <div><span>Max DD</span><br>-15.3%</div>
+          <div><span>Sector</span><br>Real Estate</div>
+          <div><span>Dvd Yield</span><br>3.6%</div>
+        </div>
+        
+        <button class="btn toggle" onclick="toggleMore('HST')">All metrics</button>
+        <div class="more" id="more-HST">Price $22.42, Trailing 15.1 / Forward 21.2 P/E, Market cap $16B, 3M -7.1% / 12M 39.8%, ROE 15.6%  Margin 16.5%, Rev growth 3.6%  D/E 85.3</div>
+      </div>
+      <div class="pick">
+        <div class="head"><span class="ticker">AMCR</span>
+          <span class="weight">3.0%</span></div>
+        <div class="company">Amcor plc <span class="pill" style="background:#0ea5e9">Buy</span></div>
+        <div class="metrics">
+          <div><span>Score</span><br>44.7</div>
+          <div><span>Beta</span><br>0.74</div>
+          <div><span>Vol 12M</span><br>31.3%</div>
+          <div><span>Max DD</span><br>-26.5%</div>
+          <div><span>Sector</span><br>Consumer Cyclical</div>
+          <div><span>Dvd Yield</span><br>6.1%</div>
+        </div>
+        
+        <button class="btn toggle" onclick="toggleMore('AMCR')">All metrics</button>
+        <div class="more" id="more-AMCR">Price $42.51, Trailing 17.9 / Forward 9.8 P/E, Market cap $20B, 3M 0.2% / 12M 23.6%, ROE 9.4%  Margin 4.7%, Rev growth 25.9%  D/E 128.3</div>
+      </div>
+      <div class="pick">
+        <div class="head"><span class="ticker">DOV</span>
+          <span class="weight">3.0%</span></div>
+        <div class="company">Dover Corporation <span class="pill" style="background:#0ea5e9">Buy</span></div>
+        <div class="metrics">
+          <div><span>Score</span><br>53.7</div>
+          <div><span>Beta</span><br>1.00</div>
+          <div><span>Vol 12M</span><br>26.1%</div>
+          <div><span>Max DD</span><br>-19.6%</div>
+          <div><span>Sector</span><br>Industrials</div>
+          <div><span>Dvd Yield</span><br>1.1%</div>
+        </div>
+        
+        <button class="btn toggle" onclick="toggleMore('DOV')">All metrics</button>
+        <div class="more" id="more-DOV">Price $191.88, Trailing 23.2 / Forward 16.5 P/E, Market cap $26B, 3M -14.9% / 12M 23.3%, ROE 14.9%  Margin 13.5%, Rev growth 6.9%  D/E 42.3</div>
+      </div>
+      <div class="pick">
+        <div class="head"><span class="ticker">BNY</span>
+          <span class="weight">9.0%</span></div>
+        <div class="company">The Bank of New York Mellon Corporation <span class="pill" style="background:#0ea5e9">Buy</span></div>
+        <div class="metrics">
+          <div><span>Score</span><br>53.0</div>
+          <div><span>Beta</span><br>0.95</div>
+          <div><span>Vol 12M</span><br>21.6%</div>
+          <div><span>Max DD</span><br>-10.1%</div>
+          <div><span>Sector</span><br>Financial Services</div>
+          <div><span>Dvd Yield</span><br>1.5%</div>
+        </div>
+        
+        <button class="btn toggle" onclick="toggleMore('BNY')">All metrics</button>
+        <div class="more" id="more-BNY">Price $150.15, Trailing 17.5 / Forward 14.7 P/E, Market cap $102B, 3M 5.0% / 12M 53.6%, ROE 14.1%  Margin 29.4%, Rev growth 13.1%  D/E None</div>
+      </div>
+      <div class="pick">
+        <div class="head"><span class="ticker">FERG</span>
+          <span class="weight">3.0%</span></div>
+        <div class="company">Ferguson Enterprises Inc. <span class="pill" style="background:#0ea5e9">Buy</span></div>
+        <div class="metrics">
+          <div><span>Score</span><br>52.0</div>
+          <div><span>Beta</span><br>0.96</div>
+          <div><span>Vol 12M</span><br>29.6%</div>
+          <div><span>Max DD</span><br>-19.4%</div>
+          <div><span>Sector</span><br>Industrials</div>
+          <div><span>Dvd Yield</span><br>1.6%</div>
+        </div>
+        <div class="notes">Missing fundamentals: roe</div>
+        <button class="btn toggle" onclick="toggleMore('FERG')">All metrics</button>
+        <div class="more" id="more-FERG">Price $222.74, Trailing 21.9 / Forward 17.8 P/E, Market cap $43B, 3M -6.3% / 12M 6.1%, ROE None%  Margin 6.3%, Rev growth 4.6%  D/E 111.1</div>
+      </div>
+      <div class="pick">
+        <div class="head"><span class="ticker">HAS</span>
+          <span class="weight">4.9%</span></div>
+        <div class="company">Hasbro, Inc. <span class="pill" style="background:#0ea5e9">Buy</span></div>
+        <div class="metrics">
+          <div><span>Score</span><br>50.3</div>
+          <div><span>Beta</span><br>0.91</div>
+          <div><span>Vol 12M</span><br>30.3%</div>
+          <div><span>Max DD</span><br>-27.3%</div>
+          <div><span>Sector</span><br>Consumer Cyclical</div>
+          <div><span>Dvd Yield</span><br>3.2%</div>
+        </div>
+        
+        <button class="btn toggle" onclick="toggleMore('HAS')">All metrics</button>
+        <div class="more" id="more-HAS">Price $88.09, Trailing 15.7 / Forward 13.5 P/E, Market cap $12B, 3M 4.0% / 12M 32.1%, ROE 159.6%  Margin 16.0%, Rev growth 16.2%  D/E 531.0</div>
+      </div>
+      <div class="pick">
+        <div class="head"><span class="ticker">HBAN</span>
+          <span class="weight">9.0%</span></div>
+        <div class="company">Huntington Bancshares Incorporated <span class="pill" style="background:#0ea5e9">Buy</span></div>
+        <div class="metrics">
+          <div><span>Score</span><br>49.0</div>
+          <div><span>Beta</span><br>0.99</div>
+          <div><span>Vol 12M</span><br>27.0%</div>
+          <div><span>Max DD</span><br>-21.3%</div>
+          <div><span>Sector</span><br>Financial Services</div>
+          <div><span>Dvd Yield</span><br>4.0%</div>
+        </div>
+        
+        <button class="btn toggle" onclick="toggleMore('HBAN')">All metrics</button>
+        <div class="more" id="more-HBAN">Price $15.64, Trailing 12.0 / Forward 8.8 P/E, Market cap $32B, 3M -11.2% / 12M 0.9%, ROE 9.0%  Margin 26.1%, Rev growth 47.6%  D/E None</div>
+      </div>
+      <div class="pick">
+        <div class="head"><span class="ticker">CSX</span>
+          <span class="weight">3.0%</span></div>
+        <div class="company">CSX Corporation <span class="pill" style="background:#0ea5e9">Buy</span></div>
+        <div class="metrics">
+          <div><span>Score</span><br>47.7</div>
+          <div><span>Beta</span><br>0.84</div>
+          <div><span>Vol 12M</span><br>22.2%</div>
+          <div><span>Max DD</span><br>-13.4%</div>
+          <div><span>Sector</span><br>Industrials</div>
+          <div><span>Dvd Yield</span><br>1.2%</div>
+        </div>
+        
+        <button class="btn toggle" onclick="toggleMore('CSX')">All metrics</button>
+        <div class="more" id="more-CSX">Price $46.78, Trailing 27.2 / Forward 20.6 P/E, Market cap $87B, 3M -1.6% / 12M 54.6%, ROE 24.4%  Margin 22.2%, Rev growth 10.1%  D/E 138.1</div>
+      </div></div>
+  <details>
+    <summary>Screened out (285)</summary>
+    <div class="search"><input id="out-search" placeholder="Search ticker, company, sector, reason..."></div>
+    <div class="out-list">
+        <div class="out-row" data-search=""a agilent technologies, inc. healthcare 12m volatility above 32%"">
+          <span class="t">A</span><span>Agilent Technologies, Inc.</span>
+          <span>Healthcare</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""aapl apple inc. technology 3y weekly blume beta above 1.10"">
+          <span class="t">AAPL</span><span>Apple Inc.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10</span>
+        </div>
+        <div class="out-row" data-search=""abbv abbvie inc. healthcare neutral"">
+          <span class="t">ABBV</span><span>AbbVie Inc.</span>
+          <span>Healthcare</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""abnb airbnb, inc. consumer cyclical 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">ABNB</span><span>Airbnb, Inc.</span>
+          <span>Consumer Cyclical</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""abt abbott laboratories healthcare 12m max drawdown below -30%"">
+          <span class="t">ABT</span><span>Abbott Laboratories</span>
+          <span>Healthcare</span><span class="r">12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""acgl arch capital group ltd. financial services neutral"">
+          <span class="t">ACGL</span><span>Arch Capital Group Ltd.</span>
+          <span>Financial Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""acn accenture plc technology 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">ACN</span><span>Accenture plc</span>
+          <span>Technology</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""adbe adobe inc. technology 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">ADBE</span><span>Adobe Inc.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""adi analog devices, inc. technology 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">ADI</span><span>Analog Devices, Inc.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""adm archer-daniels-midland company consumer defensive neutral"">
+          <span class="t">ADM</span><span>Archer-Daniels-Midland Company</span>
+          <span>Consumer Defensive</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""adp automatic data processing, inc. technology 12m max drawdown below -30%"">
+          <span class="t">ADP</span><span>Automatic Data Processing, Inc.</span>
+          <span>Technology</span><span class="r">12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""adsk autodesk, inc. technology 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">ADSK</span><span>Autodesk, Inc.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""aee ameren corporation utilities neutral"">
+          <span class="t">AEE</span><span>Ameren Corporation</span>
+          <span>Utilities</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""aep american electric power company, inc. utilities neutral"">
+          <span class="t">AEP</span><span>American Electric Power Company, Inc.</span>
+          <span>Utilities</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""aes the aes corporation utilities 12m volatility above 32%"">
+          <span class="t">AES</span><span>The AES Corporation</span>
+          <span>Utilities</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""afl aflac incorporated financial services neutral"">
+          <span class="t">AFL</span><span>Aflac Incorporated</span>
+          <span>Financial Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""aig american international group, inc. financial services neutral"">
+          <span class="t">AIG</span><span>American International Group, Inc.</span>
+          <span>Financial Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""aiz assurant, inc. financial services neutral"">
+          <span class="t">AIZ</span><span>Assurant, Inc.</span>
+          <span>Financial Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""ajg arthur j. gallagher \u0026 co. financial services 12m max drawdown below -30%"">
+          <span class="t">AJG</span><span>Arthur J. Gallagher & Co.</span>
+          <span>Financial Services</span><span class="r">12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""akam akamai technologies, inc. technology 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">AKAM</span><span>Akamai Technologies, Inc.</span>
+          <span>Technology</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""alb albemarle corporation basic materials 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">ALB</span><span>Albemarle Corporation</span>
+          <span>Basic Materials</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""algn align technology, inc. healthcare 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">ALGN</span><span>Align Technology, Inc.</span>
+          <span>Healthcare</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""all the allstate corporation financial services neutral"">
+          <span class="t">ALL</span><span>The Allstate Corporation</span>
+          <span>Financial Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""alle allegion plc industrials neutral"">
+          <span class="t">ALLE</span><span>Allegion plc</span>
+          <span>Industrials</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""amat applied materials, inc. technology 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">AMAT</span><span>Applied Materials, Inc.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""amd advanced micro devices, inc. technology 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">AMD</span><span>Advanced Micro Devices, Inc.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""ame ametek, inc. industrials neutral"">
+          <span class="t">AME</span><span>AMETEK, Inc.</span>
+          <span>Industrials</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""amgn amgen inc. healthcare neutral"">
+          <span class="t">AMGN</span><span>Amgen Inc.</span>
+          <span>Healthcare</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""amp ameriprise financial, inc. financial services 3y weekly blume beta above 1.10"">
+          <span class="t">AMP</span><span>Ameriprise Financial, Inc.</span>
+          <span>Financial Services</span><span class="r">3Y weekly Blume beta above 1.10</span>
+        </div>
+        <div class="out-row" data-search=""amt american tower corporation real estate neutral"">
+          <span class="t">AMT</span><span>American Tower Corporation</span>
+          <span>Real Estate</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""amzn amazon.com, inc. consumer cyclical 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">AMZN</span><span>Amazon.com, Inc.</span>
+          <span>Consumer Cyclical</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""anet arista networks, inc. technology 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">ANET</span><span>Arista Networks, Inc.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""aon aon plc financial services neutral"">
+          <span class="t">AON</span><span>Aon plc</span>
+          <span>Financial Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""aos a. o. smith corporation industrials 12m max drawdown below -30%; market cap below $10b"">
+          <span class="t">AOS</span><span>A. O. Smith Corporation</span>
+          <span>Industrials</span><span class="r">12M max drawdown below -30%; Market cap below $10B</span>
+        </div>
+        <div class="out-row" data-search=""apa apa corporation energy 12m volatility above 32%"">
+          <span class="t">APA</span><span>APA Corporation</span>
+          <span>Energy</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""apd air products and chemicals, inc. basic materials negative profit margin"">
+          <span class="t">APD</span><span>Air Products and Chemicals, Inc.</span>
+          <span>Basic Materials</span><span class="r">Negative profit margin</span>
+        </div>
+        <div class="out-row" data-search=""aph amphenol corporation technology 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">APH</span><span>Amphenol Corporation</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""apo apollo global management, inc. financial services 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">APO</span><span>Apollo Global Management, Inc.</span>
+          <span>Financial Services</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""app applovin corporation communication services 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">APP</span><span>AppLovin Corporation</span>
+          <span>Communication Services</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""aptv aptiv plc consumer cyclical 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%; market cap below $10b"">
+          <span class="t">APTV</span><span>Aptiv PLC</span>
+          <span>Consumer Cyclical</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%; Market cap below $10B</span>
+        </div>
+        <div class="out-row" data-search=""are alexandria real estate equities, inc. real estate 12m volatility above 32%; 12m max drawdown below -30%; market cap below $10b; negative profit margin"">
+          <span class="t">ARE</span><span>Alexandria Real Estate Equities, Inc.</span>
+          <span>Real Estate</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%; Market cap below $10B; Negative profit margin</span>
+        </div>
+        <div class="out-row" data-search=""ares ares management corporation financial services 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">ARES</span><span>Ares Management Corporation</span>
+          <span>Financial Services</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""ato atmos energy corporation utilities neutral"">
+          <span class="t">ATO</span><span>Atmos Energy Corporation</span>
+          <span>Utilities</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""avgo broadcom inc. technology 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">AVGO</span><span>Broadcom Inc.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""avy avery dennison corporation consumer cyclical neutral"">
+          <span class="t">AVY</span><span>Avery Dennison Corporation</span>
+          <span>Consumer Cyclical</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""awk american water works company, inc. utilities neutral"">
+          <span class="t">AWK</span><span>American Water Works Company, Inc.</span>
+          <span>Utilities</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""axon axon enterprise, inc. industrials 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">AXON</span><span>Axon Enterprise, Inc.</span>
+          <span>Industrials</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""axp american express company financial services 3y weekly blume beta above 1.10"">
+          <span class="t">AXP</span><span>American Express Company</span>
+          <span>Financial Services</span><span class="r">3Y weekly Blume beta above 1.10</span>
+        </div>
+        <div class="out-row" data-search=""azo autozone, inc. consumer cyclical 12m max drawdown below -30%"">
+          <span class="t">AZO</span><span>AutoZone, Inc.</span>
+          <span>Consumer Cyclical</span><span class="r">12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""ba the boeing company industrials 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">BA</span><span>The Boeing Company</span>
+          <span>Industrials</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""bac bank of america corporation financial services neutral"">
+          <span class="t">BAC</span><span>Bank of America Corporation</span>
+          <span>Financial Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""ball ball corporation consumer cyclical neutral"">
+          <span class="t">BALL</span><span>Ball Corporation</span>
+          <span>Consumer Cyclical</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""bax baxter international inc. healthcare 12m volatility above 32%; 12m max drawdown below -30%; negative profit margin"">
+          <span class="t">BAX</span><span>Baxter International Inc.</span>
+          <span>Healthcare</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%; Negative profit margin</span>
+        </div>
+        <div class="out-row" data-search=""bby best buy co., inc. consumer cyclical 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">BBY</span><span>Best Buy Co., Inc.</span>
+          <span>Consumer Cyclical</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""bdx becton, dickinson and company healthcare neutral"">
+          <span class="t">BDX</span><span>Becton, Dickinson and Company</span>
+          <span>Healthcare</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""be bloom energy corporation industrials 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">BE</span><span>Bloom Energy Corporation</span>
+          <span>Industrials</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""ben franklin templeton inc. financial services 3y weekly blume beta above 1.10"">
+          <span class="t">BEN</span><span>Franklin Templeton Inc.</span>
+          <span>Financial Services</span><span class="r">3Y weekly Blume beta above 1.10</span>
+        </div>
+        <div class="out-row" data-search=""bf-b brown-forman corporation consumer defensive 12m volatility above 32%"">
+          <span class="t">BF-B</span><span>Brown-Forman Corporation</span>
+          <span>Consumer Defensive</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""bg bunge global sa consumer defensive neutral"">
+          <span class="t">BG</span><span>Bunge Global SA</span>
+          <span>Consumer Defensive</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""biib biogen inc. healthcare 12m volatility above 32%"">
+          <span class="t">BIIB</span><span>Biogen Inc.</span>
+          <span>Healthcare</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""bkng booking holdings inc. consumer cyclical 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">BKNG</span><span>Booking Holdings Inc.</span>
+          <span>Consumer Cyclical</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""bkr baker hughes company energy 12m volatility above 32%"">
+          <span class="t">BKR</span><span>Baker Hughes Company</span>
+          <span>Energy</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""blk blackrock, inc. financial services 3y weekly blume beta above 1.10"">
+          <span class="t">BLK</span><span>BlackRock, Inc.</span>
+          <span>Financial Services</span><span class="r">3Y weekly Blume beta above 1.10</span>
+        </div>
+        <div class="out-row" data-search=""bmy bristol-myers squibb company healthcare neutral"">
+          <span class="t">BMY</span><span>Bristol-Myers Squibb Company</span>
+          <span>Healthcare</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""br broadridge financial solutions, inc. technology 12m max drawdown below -30%"">
+          <span class="t">BR</span><span>Broadridge Financial Solutions, Inc.</span>
+          <span>Technology</span><span class="r">12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""brk-b berkshire hathaway inc. financial services neutral"">
+          <span class="t">BRK-B</span><span>Berkshire Hathaway Inc.</span>
+          <span>Financial Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""bro brown \u0026 brown, inc. financial services 12m max drawdown below -30%"">
+          <span class="t">BRO</span><span>Brown & Brown, Inc.</span>
+          <span>Financial Services</span><span class="r">12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""bsx boston scientific corporation healthcare 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">BSX</span><span>Boston Scientific Corporation</span>
+          <span>Healthcare</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""bx blackstone inc. financial services 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">BX</span><span>Blackstone Inc.</span>
+          <span>Financial Services</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""bxp bxp, inc. real estate 12m max drawdown below -30%"">
+          <span class="t">BXP</span><span>BXP, Inc.</span>
+          <span>Real Estate</span><span class="r">12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""c citigroup inc. financial services neutral"">
+          <span class="t">C</span><span>Citigroup Inc.</span>
+          <span>Financial Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""cah cardinal health, inc. healthcare neutral"">
+          <span class="t">CAH</span><span>Cardinal Health, Inc.</span>
+          <span>Healthcare</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""carr carrier global corporation industrials 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">CARR</span><span>Carrier Global Corporation</span>
+          <span>Industrials</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""casy casey's general stores, inc. consumer cyclical 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">CASY</span><span>Casey's General Stores, Inc.</span>
+          <span>Consumer Cyclical</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""cat caterpillar inc. industrials 12m volatility above 32%"">
+          <span class="t">CAT</span><span>Caterpillar Inc.</span>
+          <span>Industrials</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""cb chubb limited financial services neutral"">
+          <span class="t">CB</span><span>Chubb Limited</span>
+          <span>Financial Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""cboe cboe global markets, inc. financial services 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">CBOE</span><span>Cboe Global Markets, Inc.</span>
+          <span>Financial Services</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""cbre cbre group, inc. real estate 12m volatility above 32%"">
+          <span class="t">CBRE</span><span>CBRE Group, Inc.</span>
+          <span>Real Estate</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""cci crown castle inc. real estate neutral"">
+          <span class="t">CCI</span><span>Crown Castle Inc.</span>
+          <span>Real Estate</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""ccl carnival corporation ltd. consumer cyclical 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">CCL</span><span>Carnival Corporation Ltd.</span>
+          <span>Consumer Cyclical</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""cdns cadence design systems, inc. technology 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">CDNS</span><span>Cadence Design Systems, Inc.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""cdw cdw corporation technology 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">CDW</span><span>CDW Corporation</span>
+          <span>Technology</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""cf cf industries holdings, inc. basic materials 12m volatility above 32%"">
+          <span class="t">CF</span><span>CF Industries Holdings, Inc.</span>
+          <span>Basic Materials</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""cfg citizens financial group, inc. financial services neutral"">
+          <span class="t">CFG</span><span>Citizens Financial Group, Inc.</span>
+          <span>Financial Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""chd church \u0026 dwight co., inc. consumer defensive neutral"">
+          <span class="t">CHD</span><span>Church & Dwight Co., Inc.</span>
+          <span>Consumer Defensive</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""chrw c.h. robinson worldwide, inc. industrials 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">CHRW</span><span>C.H. Robinson Worldwide, Inc.</span>
+          <span>Industrials</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""chtr charter communications, inc. communication services 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">CHTR</span><span>Charter Communications, Inc.</span>
+          <span>Communication Services</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""ci the cigna group healthcare 12m volatility above 32%"">
+          <span class="t">CI</span><span>The Cigna Group</span>
+          <span>Healthcare</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""cien ciena corporation technology 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">CIEN</span><span>Ciena Corporation</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""cinf cincinnati financial corporation financial services neutral"">
+          <span class="t">CINF</span><span>Cincinnati Financial Corporation</span>
+          <span>Financial Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""cl colgate-palmolive company consumer defensive neutral"">
+          <span class="t">CL</span><span>Colgate-Palmolive Company</span>
+          <span>Consumer Defensive</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""clx the clorox company consumer defensive 12m max drawdown below -30%"">
+          <span class="t">CLX</span><span>The Clorox Company</span>
+          <span>Consumer Defensive</span><span class="r">12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""cmcsa comcast corporation communication services 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">CMCSA</span><span>Comcast Corporation</span>
+          <span>Communication Services</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""cme cme group inc. financial services 12m max drawdown below -30%"">
+          <span class="t">CME</span><span>CME Group Inc.</span>
+          <span>Financial Services</span><span class="r">12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""cmg chipotle mexican grill, inc. consumer cyclical 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">CMG</span><span>Chipotle Mexican Grill, Inc.</span>
+          <span>Consumer Cyclical</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""cmi cummins inc. industrials 12m volatility above 32%"">
+          <span class="t">CMI</span><span>Cummins Inc.</span>
+          <span>Industrials</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""cms cms energy corporation utilities neutral"">
+          <span class="t">CMS</span><span>CMS Energy Corporation</span>
+          <span>Utilities</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""cnc centene corporation healthcare 12m volatility above 32%; 12m max drawdown below -30%; negative profit margin"">
+          <span class="t">CNC</span><span>Centene Corporation</span>
+          <span>Healthcare</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%; Negative profit margin</span>
+        </div>
+        <div class="out-row" data-search=""cnp centerpoint energy, inc. utilities neutral"">
+          <span class="t">CNP</span><span>CenterPoint Energy, Inc.</span>
+          <span>Utilities</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""cof capital one financial corporation financial services 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">COF</span><span>Capital One Financial Corporation</span>
+          <span>Financial Services</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""cohr coherent corp. technology 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">COHR</span><span>Coherent Corp.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""coin coinbase global, inc. financial services 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%; negative profit margin"">
+          <span class="t">COIN</span><span>Coinbase Global, Inc.</span>
+          <span>Financial Services</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%; Negative profit margin</span>
+        </div>
+        <div class="out-row" data-search=""coo the cooper companies, inc. healthcare 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">COO</span><span>The Cooper Companies, Inc.</span>
+          <span>Healthcare</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""cop conocophillips energy neutral"">
+          <span class="t">COP</span><span>ConocoPhillips</span>
+          <span>Energy</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""cor cencora, inc. healthcare 12m max drawdown below -30%"">
+          <span class="t">COR</span><span>Cencora, Inc.</span>
+          <span>Healthcare</span><span class="r">12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""cost costco wholesale corporation consumer defensive neutral"">
+          <span class="t">COST</span><span>Costco Wholesale Corporation</span>
+          <span>Consumer Defensive</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""cpay corpay, inc. technology 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">CPAY</span><span>Corpay, Inc.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""cprt copart, inc. industrials 12m max drawdown below -30%"">
+          <span class="t">CPRT</span><span>Copart, Inc.</span>
+          <span>Industrials</span><span class="r">12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""cpt camden property trust real estate market cap below $10b"">
+          <span class="t">CPT</span><span>Camden Property Trust</span>
+          <span>Real Estate</span><span class="r">Market cap below $10B</span>
+        </div>
+        <div class="out-row" data-search=""crh crh plc basic materials 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">CRH</span><span>CRH plc</span>
+          <span>Basic Materials</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""crl charles river laboratories international, inc. healthcare 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%; negative profit margin"">
+          <span class="t">CRL</span><span>Charles River Laboratories International, Inc.</span>
+          <span>Healthcare</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%; Negative profit margin</span>
+        </div>
+        <div class="out-row" data-search=""crm salesforce, inc. technology 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">CRM</span><span>Salesforce, Inc.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""crwd crowdstrike holdings, inc. technology 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">CRWD</span><span>CrowdStrike Holdings, Inc.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""csco cisco systems, inc. technology 12m volatility above 32%"">
+          <span class="t">CSCO</span><span>Cisco Systems, Inc.</span>
+          <span>Technology</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""csgp costar group, inc. real estate 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">CSGP</span><span>CoStar Group, Inc.</span>
+          <span>Real Estate</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""ctas cintas corporation industrials neutral"">
+          <span class="t">CTAS</span><span>Cintas Corporation</span>
+          <span>Industrials</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""ctsh cognizant technology solutions corporation technology 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">CTSH</span><span>Cognizant Technology Solutions Corporation</span>
+          <span>Technology</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""ctva corteva, inc. basic materials neutral"">
+          <span class="t">CTVA</span><span>Corteva, Inc.</span>
+          <span>Basic Materials</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""cvna carvana co. consumer cyclical 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">CVNA</span><span>Carvana Co.</span>
+          <span>Consumer Cyclical</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""cvx chevron corporation energy neutral"">
+          <span class="t">CVX</span><span>Chevron Corporation</span>
+          <span>Energy</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""d dominion energy, inc. utilities neutral"">
+          <span class="t">D</span><span>Dominion Energy, Inc.</span>
+          <span>Utilities</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""dal delta air lines, inc. industrials 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">DAL</span><span>Delta Air Lines, Inc.</span>
+          <span>Industrials</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""dash doordash, inc. consumer cyclical 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">DASH</span><span>DoorDash, Inc.</span>
+          <span>Consumer Cyclical</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""ddog datadog, inc. technology 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">DDOG</span><span>Datadog, Inc.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""de deere \u0026 company industrials 12m volatility above 32%"">
+          <span class="t">DE</span><span>Deere & Company</span>
+          <span>Industrials</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""deck deckers outdoor corporation consumer cyclical 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">DECK</span><span>Deckers Outdoor Corporation</span>
+          <span>Consumer Cyclical</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""dell dell technologies inc. technology 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">DELL</span><span>Dell Technologies Inc.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""dg dollar general corporation consumer defensive 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">DG</span><span>Dollar General Corporation</span>
+          <span>Consumer Defensive</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""dgx quest diagnostics incorporated healthcare neutral"">
+          <span class="t">DGX</span><span>Quest Diagnostics Incorporated</span>
+          <span>Healthcare</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""dhi d.r. horton, inc. consumer cyclical 12m volatility above 32%"">
+          <span class="t">DHI</span><span>D.R. Horton, Inc.</span>
+          <span>Consumer Cyclical</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""dhr danaher corporation healthcare 12m max drawdown below -30%"">
+          <span class="t">DHR</span><span>Danaher Corporation</span>
+          <span>Healthcare</span><span class="r">12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""dis the walt disney company communication services neutral"">
+          <span class="t">DIS</span><span>The Walt Disney Company</span>
+          <span>Communication Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""dltr dollar tree, inc. consumer defensive 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">DLTR</span><span>Dollar Tree, Inc.</span>
+          <span>Consumer Defensive</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""doc healthpeak properties, inc. real estate neutral"">
+          <span class="t">DOC</span><span>Healthpeak Properties, Inc.</span>
+          <span>Real Estate</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""dow dow inc. basic materials 12m volatility above 32%; 12m max drawdown below -30%; negative profit margin"">
+          <span class="t">DOW</span><span>Dow Inc.</span>
+          <span>Basic Materials</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%; Negative profit margin</span>
+        </div>
+        <div class="out-row" data-search=""dpz domino's pizza, inc. consumer cyclical 12m max drawdown below -30%; market cap below $10b"">
+          <span class="t">DPZ</span><span>Domino's Pizza, Inc.</span>
+          <span>Consumer Cyclical</span><span class="r">12M max drawdown below -30%; Market cap below $10B</span>
+        </div>
+        <div class="out-row" data-search=""dri darden restaurants, inc. consumer cyclical neutral"">
+          <span class="t">DRI</span><span>Darden Restaurants, Inc.</span>
+          <span>Consumer Cyclical</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""dte dte energy company utilities neutral"">
+          <span class="t">DTE</span><span>DTE Energy Company</span>
+          <span>Utilities</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""duk duke energy corporation utilities neutral"">
+          <span class="t">DUK</span><span>Duke Energy Corporation</span>
+          <span>Utilities</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""dva davita inc. healthcare 12m volatility above 32%"">
+          <span class="t">DVA</span><span>DaVita Inc.</span>
+          <span>Healthcare</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""dvn devon energy corporation energy 12m volatility above 32%"">
+          <span class="t">DVN</span><span>Devon Energy Corporation</span>
+          <span>Energy</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""dxcm dexcom, inc. healthcare 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">DXCM</span><span>DexCom, Inc.</span>
+          <span>Healthcare</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""ebay ebay inc. consumer cyclical 12m volatility above 32%"">
+          <span class="t">EBAY</span><span>eBay Inc.</span>
+          <span>Consumer Cyclical</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""echo echostar corporation communication services 12m volatility above 32%; 12m max drawdown below -30%; negative profit margin"">
+          <span class="t">ECHO</span><span>EchoStar Corporation</span>
+          <span>Communication Services</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%; Negative profit margin</span>
+        </div>
+        <div class="out-row" data-search=""ecl ecolab inc. basic materials neutral"">
+          <span class="t">ECL</span><span>Ecolab Inc.</span>
+          <span>Basic Materials</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""ed consolidated edison, inc. utilities neutral"">
+          <span class="t">ED</span><span>Consolidated Edison, Inc.</span>
+          <span>Utilities</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""efx equifax inc. industrials 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">EFX</span><span>Equifax Inc.</span>
+          <span>Industrials</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""eg everest group, ltd. financial services neutral"">
+          <span class="t">EG</span><span>Everest Group, Ltd.</span>
+          <span>Financial Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""eix edison international utilities 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">EIX</span><span>Edison International</span>
+          <span>Utilities</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""el the estée lauder companies inc. consumer defensive 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">EL</span><span>The Estée Lauder Companies Inc.</span>
+          <span>Consumer Defensive</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""elv elevance health, inc. healthcare 12m volatility above 32%"">
+          <span class="t">ELV</span><span>Elevance Health, Inc.</span>
+          <span>Healthcare</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""eme emcor group, inc. industrials 12m volatility above 32%"">
+          <span class="t">EME</span><span>EMCOR Group, Inc.</span>
+          <span>Industrials</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""emr emerson electric co. industrials neutral"">
+          <span class="t">EMR</span><span>Emerson Electric Co.</span>
+          <span>Industrials</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""eog eog resources, inc. energy neutral"">
+          <span class="t">EOG</span><span>EOG Resources, Inc.</span>
+          <span>Energy</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""eqix equinix, inc. real estate neutral"">
+          <span class="t">EQIX</span><span>Equinix, Inc.</span>
+          <span>Real Estate</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""eqt eqt corporation energy neutral"">
+          <span class="t">EQT</span><span>EQT Corporation</span>
+          <span>Energy</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""erie erie indemnity company financial services 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">ERIE</span><span>Erie Indemnity Company</span>
+          <span>Financial Services</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""es eversource energy utilities neutral"">
+          <span class="t">ES</span><span>Eversource Energy</span>
+          <span>Utilities</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""ess essex property trust, inc. real estate neutral"">
+          <span class="t">ESS</span><span>Essex Property Trust, Inc.</span>
+          <span>Real Estate</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""etn eaton corporation plc industrials 12m volatility above 32%"">
+          <span class="t">ETN</span><span>Eaton Corporation plc</span>
+          <span>Industrials</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""etr entergy corporation utilities neutral"">
+          <span class="t">ETR</span><span>Entergy Corporation</span>
+          <span>Utilities</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""evrg evergy, inc. utilities neutral"">
+          <span class="t">EVRG</span><span>Evergy, Inc.</span>
+          <span>Utilities</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""ew edwards lifesciences corporation healthcare neutral"">
+          <span class="t">EW</span><span>Edwards Lifesciences Corporation</span>
+          <span>Healthcare</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""exc exelon corporation utilities neutral"">
+          <span class="t">EXC</span><span>Exelon Corporation</span>
+          <span>Utilities</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""exe expand energy corporation energy neutral"">
+          <span class="t">EXE</span><span>Expand Energy Corporation</span>
+          <span>Energy</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""expd expeditors international of washington, inc. industrials neutral"">
+          <span class="t">EXPD</span><span>Expeditors International of Washington, Inc.</span>
+          <span>Industrials</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""expe expedia group, inc. consumer cyclical 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">EXPE</span><span>Expedia Group, Inc.</span>
+          <span>Consumer Cyclical</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""exr extra space storage inc. real estate neutral"">
+          <span class="t">EXR</span><span>Extra Space Storage Inc.</span>
+          <span>Real Estate</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""f ford motor company consumer cyclical 3y weekly blume beta above 1.10; 12m volatility above 32%; negative profit margin"">
+          <span class="t">F</span><span>Ford Motor Company</span>
+          <span>Consumer Cyclical</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; Negative profit margin</span>
+        </div>
+        <div class="out-row" data-search=""fang diamondback energy, inc. energy 12m volatility above 32%"">
+          <span class="t">FANG</span><span>Diamondback Energy, Inc.</span>
+          <span>Energy</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""fast fastenal company industrials neutral"">
+          <span class="t">FAST</span><span>Fastenal Company</span>
+          <span>Industrials</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""fcx freeport-mcmoran inc. basic materials 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">FCX</span><span>Freeport-McMoRan Inc.</span>
+          <span>Basic Materials</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""fds factset research systems inc. financial services 12m volatility above 32%; 12m max drawdown below -30%; market cap below $10b"">
+          <span class="t">FDS</span><span>FactSet Research Systems Inc.</span>
+          <span>Financial Services</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%; Market cap below $10B</span>
+        </div>
+        <div class="out-row" data-search=""fe firstenergy corp. utilities neutral"">
+          <span class="t">FE</span><span>FirstEnergy Corp.</span>
+          <span>Utilities</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""ffiv f5, inc. technology 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">FFIV</span><span>F5, Inc.</span>
+          <span>Technology</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""fico fair isaac corporation technology 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">FICO</span><span>Fair Isaac Corporation</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""fis fidelity national information services, inc. technology 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">FIS</span><span>Fidelity National Information Services, Inc.</span>
+          <span>Technology</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""fisv fiserv, inc. nan 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">FISV</span><span>Fiserv, Inc.</span>
+          <span>nan</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""fix comfort systems usa, inc. industrials 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">FIX</span><span>Comfort Systems USA, Inc.</span>
+          <span>Industrials</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""flex flex ltd. technology 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">FLEX</span><span>Flex Ltd.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""fox fox corporation communication services 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">FOX</span><span>Fox Corporation</span>
+          <span>Communication Services</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""foxa fox corporation communication services 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">FOXA</span><span>Fox Corporation</span>
+          <span>Communication Services</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""frt federal realty investment trust real estate market cap below $10b"">
+          <span class="t">FRT</span><span>Federal Realty Investment Trust</span>
+          <span>Real Estate</span><span class="r">Market cap below $10B</span>
+        </div>
+        <div class="out-row" data-search=""fslr first solar, inc. technology 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">FSLR</span><span>First Solar, Inc.</span>
+          <span>Technology</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""ftnt fortinet, inc. technology 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">FTNT</span><span>Fortinet, Inc.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""ftv fortive corporation technology neutral"">
+          <span class="t">FTV</span><span>Fortive Corporation</span>
+          <span>Technology</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""gd general dynamics corporation industrials neutral"">
+          <span class="t">GD</span><span>General Dynamics Corporation</span>
+          <span>Industrials</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""gddy godaddy inc. technology 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">GDDY</span><span>GoDaddy Inc.</span>
+          <span>Technology</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""ge ge aerospace industrials 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">GE</span><span>GE Aerospace</span>
+          <span>Industrials</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""gen gen digital inc. technology 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">GEN</span><span>Gen Digital Inc.</span>
+          <span>Technology</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""gild gilead sciences, inc. healthcare negative profit margin"">
+          <span class="t">GILD</span><span>Gilead Sciences, Inc.</span>
+          <span>Healthcare</span><span class="r">Negative profit margin</span>
+        </div>
+        <div class="out-row" data-search=""gis general mills, inc. consumer defensive 12m max drawdown below -30%; negative profit margin"">
+          <span class="t">GIS</span><span>General Mills, Inc.</span>
+          <span>Consumer Defensive</span><span class="r">12M max drawdown below -30%; Negative profit margin</span>
+        </div>
+        <div class="out-row" data-search=""gl globe life inc. financial services neutral"">
+          <span class="t">GL</span><span>Globe Life Inc.</span>
+          <span>Financial Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""glw corning incorporated technology 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">GLW</span><span>Corning Incorporated</span>
+          <span>Technology</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""gm general motors company consumer cyclical 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">GM</span><span>General Motors Company</span>
+          <span>Consumer Cyclical</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""gnrc generac holdings inc. industrials 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">GNRC</span><span>Generac Holdings Inc.</span>
+          <span>Industrials</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""goog alphabet inc. communication services 3y weekly blume beta above 1.10"">
+          <span class="t">GOOG</span><span>Alphabet Inc.</span>
+          <span>Communication Services</span><span class="r">3Y weekly Blume beta above 1.10</span>
+        </div>
+        <div class="out-row" data-search=""googl alphabet inc. communication services 3y weekly blume beta above 1.10"">
+          <span class="t">GOOGL</span><span>Alphabet Inc.</span>
+          <span>Communication Services</span><span class="r">3Y weekly Blume beta above 1.10</span>
+        </div>
+        <div class="out-row" data-search=""gpc genuine parts company consumer cyclical 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">GPC</span><span>Genuine Parts Company</span>
+          <span>Consumer Cyclical</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""gpn global payments inc. industrials 3y weekly blume beta above 1.10; 12m volatility above 32%; negative profit margin"">
+          <span class="t">GPN</span><span>Global Payments Inc.</span>
+          <span>Industrials</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; Negative profit margin</span>
+        </div>
+        <div class="out-row" data-search=""grmn garmin ltd. technology 12m volatility above 32%"">
+          <span class="t">GRMN</span><span>Garmin Ltd.</span>
+          <span>Technology</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""gs the goldman sachs group, inc. financial services 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">GS</span><span>The Goldman Sachs Group, Inc.</span>
+          <span>Financial Services</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""gww w.w. grainger, inc. industrials neutral"">
+          <span class="t">GWW</span><span>W.W. Grainger, Inc.</span>
+          <span>Industrials</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""hal halliburton company energy 12m volatility above 32%"">
+          <span class="t">HAL</span><span>Halliburton Company</span>
+          <span>Energy</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""hca hca healthcare, inc. healthcare 12m max drawdown below -30%"">
+          <span class="t">HCA</span><span>HCA Healthcare, Inc.</span>
+          <span>Healthcare</span><span class="r">12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""hd the home depot, inc. consumer cyclical neutral"">
+          <span class="t">HD</span><span>The Home Depot, Inc.</span>
+          <span>Consumer Cyclical</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""hig the hartford insurance group, inc. financial services neutral"">
+          <span class="t">HIG</span><span>The Hartford Insurance Group, Inc.</span>
+          <span>Financial Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""hii huntington ingalls industries, inc. industrials 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">HII</span><span>Huntington Ingalls Industries, Inc.</span>
+          <span>Industrials</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""hlt hilton worldwide holdings inc. consumer cyclical neutral"">
+          <span class="t">HLT</span><span>Hilton Worldwide Holdings Inc.</span>
+          <span>Consumer Cyclical</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""hon honeywell international inc. industrials neutral"">
+          <span class="t">HON</span><span>Honeywell International Inc.</span>
+          <span>Industrials</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""hood robinhood markets, inc. financial services 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">HOOD</span><span>Robinhood Markets, Inc.</span>
+          <span>Financial Services</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""hpe hewlett packard enterprise company technology 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">HPE</span><span>Hewlett Packard Enterprise Company</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""hpq hp inc. technology 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">HPQ</span><span>HP Inc.</span>
+          <span>Technology</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""hrl hormel foods corporation consumer defensive neutral"">
+          <span class="t">HRL</span><span>Hormel Foods Corporation</span>
+          <span>Consumer Defensive</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""hsic henry schein, inc. healthcare market cap below $10b"">
+          <span class="t">HSIC</span><span>Henry Schein, Inc.</span>
+          <span>Healthcare</span><span class="r">Market cap below $10B</span>
+        </div>
+        <div class="out-row" data-search=""hsy the hershey company consumer defensive neutral"">
+          <span class="t">HSY</span><span>The Hershey Company</span>
+          <span>Consumer Defensive</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""hum humana inc. healthcare 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">HUM</span><span>Humana Inc.</span>
+          <span>Healthcare</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""hwm howmet aerospace inc. industrials 12m volatility above 32%"">
+          <span class="t">HWM</span><span>Howmet Aerospace Inc.</span>
+          <span>Industrials</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""ibkr interactive brokers group, inc. financial services 12m volatility above 32%"">
+          <span class="t">IBKR</span><span>Interactive Brokers Group, Inc.</span>
+          <span>Financial Services</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""ibm international business machines corporation technology 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">IBM</span><span>International Business Machines Corporation</span>
+          <span>Technology</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""ice intercontinental exchange, inc. financial services neutral"">
+          <span class="t">ICE</span><span>Intercontinental Exchange, Inc.</span>
+          <span>Financial Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""idxx idexx laboratories, inc. healthcare 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">IDXX</span><span>IDEXX Laboratories, Inc.</span>
+          <span>Healthcare</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""iex idex corporation industrials neutral"">
+          <span class="t">IEX</span><span>IDEX Corporation</span>
+          <span>Industrials</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""iff international flavors \u0026 fragrances inc. basic materials 12m volatility above 32%"">
+          <span class="t">IFF</span><span>International Flavors & Fragrances Inc.</span>
+          <span>Basic Materials</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""ilmn illumina, inc. healthcare 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">ILMN</span><span>Illumina, Inc.</span>
+          <span>Healthcare</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""incy incyte corporation healthcare 12m volatility above 32%"">
+          <span class="t">INCY</span><span>Incyte Corporation</span>
+          <span>Healthcare</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""intc intel corporation technology 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%; negative profit margin"">
+          <span class="t">INTC</span><span>Intel Corporation</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%; Negative profit margin</span>
+        </div>
+        <div class="out-row" data-search=""intu intuit inc. technology 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">INTU</span><span>Intuit Inc.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""invh invitation homes inc. real estate neutral"">
+          <span class="t">INVH</span><span>Invitation Homes Inc.</span>
+          <span>Real Estate</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""ip international paper company consumer cyclical 12m volatility above 32%; 12m max drawdown below -30%; negative profit margin"">
+          <span class="t">IP</span><span>International Paper Company</span>
+          <span>Consumer Cyclical</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%; Negative profit margin</span>
+        </div>
+        <div class="out-row" data-search=""iqv iqvia holdings inc. healthcare 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">IQV</span><span>IQVIA Holdings Inc.</span>
+          <span>Healthcare</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""ir ingersoll rand inc. industrials 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">IR</span><span>Ingersoll Rand Inc.</span>
+          <span>Industrials</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""irm iron mountain incorporated real estate 12m volatility above 32%"">
+          <span class="t">IRM</span><span>Iron Mountain Incorporated</span>
+          <span>Real Estate</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""isrg intuitive surgical, inc. healthcare 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">ISRG</span><span>Intuitive Surgical, Inc.</span>
+          <span>Healthcare</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""it gartner, inc. technology 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">IT</span><span>Gartner, Inc.</span>
+          <span>Technology</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""itw illinois tool works inc. industrials neutral"">
+          <span class="t">ITW</span><span>Illinois Tool Works Inc.</span>
+          <span>Industrials</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""ivz invesco ltd. financial services 3y weekly blume beta above 1.10; 12m volatility above 32%; negative profit margin"">
+          <span class="t">IVZ</span><span>Invesco Ltd.</span>
+          <span>Financial Services</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; Negative profit margin</span>
+        </div>
+        <div class="out-row" data-search=""j jacobs solutions inc. industrials 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">J</span><span>Jacobs Solutions Inc.</span>
+          <span>Industrials</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""jbht j.b. hunt transport services, inc. industrials 12m volatility above 32%"">
+          <span class="t">JBHT</span><span>J.B. Hunt Transport Services, Inc.</span>
+          <span>Industrials</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""jbl jabil inc. technology 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">JBL</span><span>Jabil Inc.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""jkhy jack henry \u0026 associates, inc. technology 12m max drawdown below -30%"">
+          <span class="t">JKHY</span><span>Jack Henry & Associates, Inc.</span>
+          <span>Technology</span><span class="r">12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""jnj johnson \u0026 johnson healthcare neutral"">
+          <span class="t">JNJ</span><span>Johnson & Johnson</span>
+          <span>Healthcare</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""jpm jpmorgan chase \u0026 co. financial services neutral"">
+          <span class="t">JPM</span><span>JPMorgan Chase & Co.</span>
+          <span>Financial Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""kdp keurig dr pepper inc. consumer defensive neutral"">
+          <span class="t">KDP</span><span>Keurig Dr Pepper Inc.</span>
+          <span>Consumer Defensive</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""key keycorp financial services 3y weekly blume beta above 1.10"">
+          <span class="t">KEY</span><span>KeyCorp</span>
+          <span>Financial Services</span><span class="r">3Y weekly Blume beta above 1.10</span>
+        </div>
+        <div class="out-row" data-search=""keys keysight technologies, inc. technology 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">KEYS</span><span>Keysight Technologies, Inc.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""khc the kraft heinz company consumer defensive negative profit margin"">
+          <span class="t">KHC</span><span>The Kraft Heinz Company</span>
+          <span>Consumer Defensive</span><span class="r">Negative profit margin</span>
+        </div>
+        <div class="out-row" data-search=""klac kla corporation technology 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">KLAC</span><span>KLA Corporation</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""kmb kimberly-clark corporation consumer defensive neutral"">
+          <span class="t">KMB</span><span>Kimberly-Clark Corporation</span>
+          <span>Consumer Defensive</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""kmi kinder morgan, inc. energy neutral"">
+          <span class="t">KMI</span><span>Kinder Morgan, Inc.</span>
+          <span>Energy</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""ko the coca-cola company consumer defensive neutral"">
+          <span class="t">KO</span><span>The Coca-Cola Company</span>
+          <span>Consumer Defensive</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""len lennar corporation consumer cyclical 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">LEN</span><span>Lennar Corporation</span>
+          <span>Consumer Cyclical</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""lin linde plc basic materials neutral"">
+          <span class="t">LIN</span><span>Linde plc</span>
+          <span>Basic Materials</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""lite lumentum holdings inc. technology 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%; negative profit margin"">
+          <span class="t">LITE</span><span>Lumentum Holdings Inc.</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%; Negative profit margin</span>
+        </div>
+        <div class="out-row" data-search=""lly eli lilly and company healthcare 12m volatility above 32%"">
+          <span class="t">LLY</span><span>Eli Lilly and Company</span>
+          <span>Healthcare</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""low lowe's companies, inc. consumer cyclical 12m max drawdown below -30%"">
+          <span class="t">LOW</span><span>Lowe's Companies, Inc.</span>
+          <span>Consumer Cyclical</span><span class="r">12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""lrcx lam research corporation technology 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">LRCX</span><span>Lam Research Corporation</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""lulu lululemon athletica inc. consumer cyclical 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">LULU</span><span>lululemon athletica inc.</span>
+          <span>Consumer Cyclical</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""lyv live nation entertainment, inc. communication services 3y weekly blume beta above 1.10"">
+          <span class="t">LYV</span><span>Live Nation Entertainment, Inc.</span>
+          <span>Communication Services</span><span class="r">3Y weekly Blume beta above 1.10</span>
+        </div>
+        <div class="out-row" data-search=""ma mastercard incorporated financial services neutral"">
+          <span class="t">MA</span><span>Mastercard Incorporated</span>
+          <span>Financial Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""mcd mcdonald's corporation consumer cyclical neutral"">
+          <span class="t">MCD</span><span>McDonald's Corporation</span>
+          <span>Consumer Cyclical</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""mchp microchip technology incorporated technology 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">MCHP</span><span>Microchip Technology Incorporated</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""meta meta platforms, inc. communication services 3y weekly blume beta above 1.10; 12m volatility above 32%"">
+          <span class="t">META</span><span>Meta Platforms, Inc.</span>
+          <span>Communication Services</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""mrk merck \u0026 co., inc. healthcare neutral"">
+          <span class="t">MRK</span><span>Merck & Co., Inc.</span>
+          <span>Healthcare</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""msft microsoft corporation technology 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">MSFT</span><span>Microsoft Corporation</span>
+          <span>Technology</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""nee nextera energy, inc. utilities neutral"">
+          <span class="t">NEE</span><span>NextEra Energy, Inc.</span>
+          <span>Utilities</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""nflx netflix, inc. communication services 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">NFLX</span><span>Netflix, Inc.</span>
+          <span>Communication Services</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""nke nike, inc. consumer cyclical 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">NKE</span><span>NIKE, Inc.</span>
+          <span>Consumer Cyclical</span><span class="r">12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""o realty income corporation real estate neutral"">
+          <span class="t">O</span><span>Realty Income Corporation</span>
+          <span>Real Estate</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""orcl oracle corporation technology 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">ORCL</span><span>Oracle Corporation</span>
+          <span>Technology</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""pep pepsico, inc. consumer defensive neutral"">
+          <span class="t">PEP</span><span>PepsiCo, Inc.</span>
+          <span>Consumer Defensive</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""pg the procter \u0026 gamble company consumer defensive neutral"">
+          <span class="t">PG</span><span>The Procter & Gamble Company</span>
+          <span>Consumer Defensive</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""pld prologis, inc. real estate neutral"">
+          <span class="t">PLD</span><span>Prologis, Inc.</span>
+          <span>Real Estate</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""rtx rtx corporation industrials neutral"">
+          <span class="t">RTX</span><span>RTX Corporation</span>
+          <span>Industrials</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""shw the sherwin-williams company basic materials neutral"">
+          <span class="t">SHW</span><span>The Sherwin-Williams Company</span>
+          <span>Basic Materials</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""slb slb n.v. energy 12m volatility above 32%"">
+          <span class="t">SLB</span><span>SLB N.V.</span>
+          <span>Energy</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""so the southern company utilities neutral"">
+          <span class="t">SO</span><span>The Southern Company</span>
+          <span>Utilities</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""spg simon property group, inc. real estate neutral"">
+          <span class="t">SPG</span><span>Simon Property Group, Inc.</span>
+          <span>Real Estate</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""tsla tesla, inc. consumer cyclical 3y weekly blume beta above 1.10; 12m volatility above 32%; 12m max drawdown below -30%"">
+          <span class="t">TSLA</span><span>Tesla, Inc.</span>
+          <span>Consumer Cyclical</span><span class="r">3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%</span>
+        </div>
+        <div class="out-row" data-search=""unh unitedhealth group incorporated healthcare 12m volatility above 32%"">
+          <span class="t">UNH</span><span>UnitedHealth Group Incorporated</span>
+          <span>Healthcare</span><span class="r">12M volatility above 32%</span>
+        </div>
+        <div class="out-row" data-search=""unp union pacific corporation industrials neutral"">
+          <span class="t">UNP</span><span>Union Pacific Corporation</span>
+          <span>Industrials</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""v visa inc. financial services neutral"">
+          <span class="t">V</span><span>Visa Inc.</span>
+          <span>Financial Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""vz verizon communications inc. communication services neutral"">
+          <span class="t">VZ</span><span>Verizon Communications Inc.</span>
+          <span>Communication Services</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""wmt walmart inc. consumer defensive neutral"">
+          <span class="t">WMT</span><span>Walmart Inc.</span>
+          <span>Consumer Defensive</span><span class="r">Neutral</span>
+        </div>
+        <div class="out-row" data-search=""xom exxonmobil holdings corporation energy neutral"">
+          <span class="t">XOM</span><span>ExxonMobil Holdings Corporation</span>
+          <span>Energy</span><span class="r">Neutral</span>
+        </div></div>
+  </details>
+</main>
+<footer>
+  Weighting: "convex LP on the 15 picks: maximize model-score-weighted return subject to sum(w)=1, 3-10% per name, \u003c=30% per sector, portfolio Blume beta \u003c= 1.0, weighted 12M vol \u003c= 28%, and Strong-Buy weight \u003e= t \u003e= Buy weight."
+  <br>Screening and weights are a research tool, not investment advice. Output reflects cost-unaware,
+  tax-unaware, mean-variance-constrained modeling on price-only historical data; past returns do not guarantee future results.
+</footer>
+<script id="app-data" type="application/json">{"as_of": "2026-09-25", "model": {"decision": "ridge", "val_mean_ic": 0.0316, "val_tstat": 0.962, "holdout_mean_ic": 0.0549, "holdout_n_dates": 9}, "kpis": {"beta": 0.9422, "weighted_vol": 28.000000000000004, "picks": 15, "passing": 116, "max_sector": 30.0}, "picks": [{"ticker": "CVS", "company": "CVS Health Corporation", "sector": "Healthcare", "rating": "Strong Buy", "score": 71.0, "weight": 10.0, "beta": 0.66, "vol": 31.3, "mdd": -22.6, "price": 89.13, "trailing_pe": 23.5, "forward_pe": 10.4, "price_book": 142.9, "dividend_yield": 3.0, "roe": 6.2, "profit_margin": 1.2, "revenue_growth": 7.1, "debt_equity": 95.5, "market_cap_b": 114.0, "ret_3m": -14.0, "ret_12m": 27.4, "notes": []}, {"ticker": "HUBB", "company": "Hubbell Incorporated", "sector": "Industrials", "rating": "Strong Buy", "score": 64.7, "weight": 9.0, "beta": 0.99, "vol": 32.0, "mdd": -20.9, "price": 466.62, "trailing_pe": 27.6, "forward_pe": 20.4, "price_book": 6.3, "dividend_yield": 1.2, "roe": 24.4, "profit_margin": 14.5, "revenue_growth": 15.3, "debt_equity": 141.6, "market_cap_b": 24.7, "ret_3m": -9.5, "ret_12m": 10.6, "notes": []}, {"ticker": "FDX", "company": "FedEx Corporation", "sector": "Industrials", "rating": "Strong Buy", "score": 64.0, "weight": 9.0, "beta": 0.95, "vol": 28.9, "mdd": -17.3, "price": 285.85, "trailing_pe": 15.4, "forward_pe": 13.7, "price_book": 216.8, "dividend_yield": 1.7, "roe": 14.8, "profit_margin": 4.7, "revenue_growth": 12.5, "debt_equity": 135.7, "market_cap_b": 67.7, "ret_3m": -9.9, "ret_12m": 80.7, "notes": []}, {"ticker": "DLR", "company": "Digital Realty Trust, Inc.", "sector": "Real Estate", "rating": "Buy", "score": 45.0, "weight": 5.1, "beta": 0.94, "vol": 27.2, "mdd": -16.8, "price": 178.61, "trailing_pe": 87.1, "forward_pe": 64.7, "price_book": 247.5, "dividend_yield": 2.7, "roe": 2.9, "profit_margin": 11.8, "revenue_growth": 29.9, "debt_equity": 67.9, "market_cap_b": 67.5, "ret_3m": -6.8, "ret_12m": 14.9, "notes": []}, {"ticker": "JCI", "company": "Johnson Controls International plc", "sector": "Industrials", "rating": "Buy", "score": 46.7, "weight": 3.0, "beta": 1.01, "vol": 30.3, "mdd": -12.7, "price": 150.2, "trailing_pe": 42.4, "forward_pe": 24.7, "price_book": 6.8, "dividend_yield": 1.1, "roe": 14.3, "profit_margin": 14.3, "revenue_growth": 9.3, "debt_equity": 70.1, "market_cap_b": 91.0, "ret_3m": 8.8, "ret_12m": 36.3, "notes": []}, {"ticker": "FITB", "company": "Fifth Third Bancorp", "sector": "Financial Services", "rating": "Strong Buy", "score": 59.7, "weight": 10.0, "beta": 1.02, "vol": 26.5, "mdd": -21.2, "price": 52.1, "trailing_pe": 17.5, "forward_pe": 10.5, "price_book": 146.2, "dividend_yield": 3.2, "roe": 8.4, "profit_margin": 23.2, "revenue_growth": 51.8, "debt_equity": null, "market_cap_b": 47.2, "ret_3m": -6.8, "ret_12m": 26.1, "notes": []}, {"ticker": "DD", "company": "DuPont de Nemours, Inc.", "sector": "Basic Materials", "rating": "Strong Buy", "score": 58.3, "weight": 10.0, "beta": 1.06, "vol": 30.9, "mdd": -18.6, "price": 131.71, "trailing_pe": 56.5, "forward_pe": 16.5, "price_book": 129.2, "dividend_yield": 1.8, "roe": 1.8, "profit_margin": 0.8, "revenue_growth": 4.0, "debt_equity": 22.9, "market_cap_b": 17.8, "ret_3m": -3.6, "ret_12m": 46.9, "notes": []}, {"ticker": "HST", "company": "Host Hotels \u0026 Resorts, Inc.", "sector": "Real Estate", "rating": "Buy", "score": 56.3, "weight": 9.0, "beta": 0.99, "vol": 24.7, "mdd": -15.3, "price": 22.42, "trailing_pe": 15.1, "forward_pe": 21.2, "price_book": 240.4, "dividend_yield": 3.6, "roe": 15.6, "profit_margin": 16.5, "revenue_growth": 3.6, "debt_equity": 85.3, "market_cap_b": 15.6, "ret_3m": -7.1, "ret_12m": 39.8, "notes": []}, {"ticker": "AMCR", "company": "Amcor plc", "sector": "Consumer Cyclical", "rating": "Buy", "score": 44.7, "weight": 3.0, "beta": 0.74, "vol": 31.3, "mdd": -26.5, "price": 42.51, "trailing_pe": 17.9, "forward_pe": 9.8, "price_book": 166.6, "dividend_yield": 6.1, "roe": 9.4, "profit_margin": 4.7, "revenue_growth": 25.9, "debt_equity": 128.3, "market_cap_b": 19.7, "ret_3m": 0.2, "ret_12m": 23.6, "notes": []}, {"ticker": "DOV", "company": "Dover Corporation", "sector": "Industrials", "rating": "Buy", "score": 53.7, "weight": 3.0, "beta": 1.0, "vol": 26.1, "mdd": -19.6, "price": 191.88, "trailing_pe": 23.2, "forward_pe": 16.5, "price_book": 3.4, "dividend_yield": 1.1, "roe": 14.9, "profit_margin": 13.5, "revenue_growth": 6.9, "debt_equity": 42.3, "market_cap_b": 25.8, "ret_3m": -14.9, "ret_12m": 23.3, "notes": []}, {"ticker": "BNY", "company": "The Bank of New York Mellon Corporation", "sector": "Financial Services", "rating": "Buy", "score": 53.0, "weight": 9.0, "beta": 0.95, "vol": 21.6, "mdd": -10.1, "price": 150.15, "trailing_pe": 17.5, "forward_pe": 14.7, "price_book": 255.3, "dividend_yield": 1.5, "roe": 14.1, "profit_margin": 29.4, "revenue_growth": 13.1, "debt_equity": null, "market_cap_b": 101.9, "ret_3m": 5.0, "ret_12m": 53.6, "notes": []}, {"ticker": "FERG", "company": "Ferguson Enterprises Inc.", "sector": "Industrials", "rating": "Buy", "score": 52.0, "weight": 3.0, "beta": 0.96, "vol": 29.6, "mdd": -19.4, "price": 222.74, "trailing_pe": 21.9, "forward_pe": 17.8, "price_book": 7.0, "dividend_yield": 1.6, "roe": null, "profit_margin": 6.3, "revenue_growth": 4.6, "debt_equity": 111.1, "market_cap_b": 43.1, "ret_3m": -6.3, "ret_12m": 6.1, "notes": ["Missing fundamentals: roe"]}, {"ticker": "HAS", "company": "Hasbro, Inc.", "sector": "Consumer Cyclical", "rating": "Buy", "score": 50.3, "weight": 4.9, "beta": 0.91, "vol": 30.3, "mdd": -27.3, "price": 88.09, "trailing_pe": 15.7, "forward_pe": 13.5, "price_book": 17.6, "dividend_yield": 3.2, "roe": 159.6, "profit_margin": 16.0, "revenue_growth": 16.2, "debt_equity": 531.0, "market_cap_b": 12.4, "ret_3m": 4.0, "ret_12m": 32.1, "notes": []}, {"ticker": "HBAN", "company": "Huntington Bancshares Incorporated", "sector": "Financial Services", "rating": "Buy", "score": 49.0, "weight": 9.0, "beta": 0.99, "vol": 27.0, "mdd": -21.3, "price": 15.64, "trailing_pe": 12.0, "forward_pe": 8.8, "price_book": 106.2, "dividend_yield": 4.0, "roe": 9.0, "profit_margin": 26.1, "revenue_growth": 47.6, "debt_equity": null, "market_cap_b": 31.6, "ret_3m": -11.2, "ret_12m": 0.9, "notes": []}, {"ticker": "CSX", "company": "CSX Corporation", "sector": "Industrials", "rating": "Buy", "score": 47.7, "weight": 3.0, "beta": 0.84, "vol": 22.2, "mdd": -13.4, "price": 46.78, "trailing_pe": 27.2, "forward_pe": 20.6, "price_book": 6.2, "dividend_yield": 1.2, "roe": 24.4, "profit_margin": 22.2, "revenue_growth": 10.1, "debt_equity": 138.1, "market_cap_b": 86.7, "ret_3m": -1.6, "ret_12m": 54.6, "notes": []}], "screened_out": [{"ticker": "A", "company": "Agilent Technologies, Inc.", "sector": "Healthcare", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 57.0}, {"ticker": "AAPL", "company": "Apple Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10", "score": 29.7}, {"ticker": "ABBV", "company": "AbbVie Inc.", "sector": "Healthcare", "rating": "Neutral", "reason": null, "score": 6.7}, {"ticker": "ABNB", "company": "Airbnb, Inc.", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 80.0}, {"ticker": "ABT", "company": "Abbott Laboratories", "sector": "Healthcare", "rating": "Filtered Out", "reason": "12M max drawdown below -30%", "score": 26.0}, {"ticker": "ACGL", "company": "Arch Capital Group Ltd.", "sector": "Financial Services", "rating": "Neutral", "reason": null, "score": 8.0}, {"ticker": "ACN", "company": "Accenture plc", "sector": "Technology", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 69.0}, {"ticker": "ADBE", "company": "Adobe Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 59.0}, {"ticker": "ADI", "company": "Analog Devices, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 83.7}, {"ticker": "ADM", "company": "Archer-Daniels-Midland Company", "sector": "Consumer Defensive", "rating": "Neutral", "reason": null, "score": 20.0}, {"ticker": "ADP", "company": "Automatic Data Processing, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "12M max drawdown below -30%", "score": 12.0}, {"ticker": "ADSK", "company": "Autodesk, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 46.3}, {"ticker": "AEE", "company": "Ameren Corporation", "sector": "Utilities", "rating": "Neutral", "reason": null, "score": 15.0}, {"ticker": "AEP", "company": "American Electric Power Company, Inc.", "sector": "Utilities", "rating": "Neutral", "reason": null, "score": 19.3}, {"ticker": "AES", "company": "The AES Corporation", "sector": "Utilities", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 36.0}, {"ticker": "AFL", "company": "Aflac Incorporated", "sector": "Financial Services", "rating": "Neutral", "reason": null, "score": 1.7}, {"ticker": "AIG", "company": "American International Group, Inc.", "sector": "Financial Services", "rating": "Neutral", "reason": null, "score": 14.0}, {"ticker": "AIZ", "company": "Assurant, Inc.", "sector": "Financial Services", "rating": "Neutral", "reason": null, "score": 40.0}, {"ticker": "AJG", "company": "Arthur J. Gallagher \u0026 Co.", "sector": "Financial Services", "rating": "Filtered Out", "reason": "12M max drawdown below -30%", "score": 31.0}, {"ticker": "AKAM", "company": "Akamai Technologies, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 92.0}, {"ticker": "ALB", "company": "Albemarle Corporation", "sector": "Basic Materials", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 94.7}, {"ticker": "ALGN", "company": "Align Technology, Inc.", "sector": "Healthcare", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 85.7}, {"ticker": "ALL", "company": "The Allstate Corporation", "sector": "Financial Services", "rating": "Neutral", "reason": null, "score": 26.7}, {"ticker": "ALLE", "company": "Allegion plc", "sector": "Industrials", "rating": "Neutral", "reason": null, "score": 41.3}, {"ticker": "AMAT", "company": "Applied Materials, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 99.0}, {"ticker": "AMD", "company": "Advanced Micro Devices, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 83.0}, {"ticker": "AME", "company": "AMETEK, Inc.", "sector": "Industrials", "rating": "Neutral", "reason": null, "score": 43.0}, {"ticker": "AMGN", "company": "Amgen Inc.", "sector": "Healthcare", "rating": "Neutral", "reason": null, "score": 42.3}, {"ticker": "AMP", "company": "Ameriprise Financial, Inc.", "sector": "Financial Services", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10", "score": 43.3}, {"ticker": "AMT", "company": "American Tower Corporation", "sector": "Real Estate", "rating": "Neutral", "reason": null, "score": 10.0}, {"ticker": "AMZN", "company": "Amazon.com, Inc.", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 71.3}, {"ticker": "ANET", "company": "Arista Networks, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 78.3}, {"ticker": "AON", "company": "Aon plc", "sector": "Financial Services", "rating": "Neutral", "reason": null, "score": 21.0}, {"ticker": "AOS", "company": "A. O. Smith Corporation", "sector": "Industrials", "rating": "Filtered Out", "reason": "12M max drawdown below -30%; Market cap below $10B", "score": 31.3}, {"ticker": "APA", "company": "APA Corporation", "sector": "Energy", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 32.7}, {"ticker": "APD", "company": "Air Products and Chemicals, Inc.", "sector": "Basic Materials", "rating": "Filtered Out", "reason": "Negative profit margin", "score": 8.3}, {"ticker": "APH", "company": "Amphenol Corporation", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 77.0}, {"ticker": "APO", "company": "Apollo Global Management, Inc.", "sector": "Financial Services", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 70.0}, {"ticker": "APP", "company": "AppLovin Corporation", "sector": "Communication Services", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 96.7}, {"ticker": "APTV", "company": "Aptiv PLC", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%; Market cap below $10B", "score": 88.3}, {"ticker": "ARE", "company": "Alexandria Real Estate Equities, Inc.", "sector": "Real Estate", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%; Market cap below $10B; Negative profit margin", "score": 75.7}, {"ticker": "ARES", "company": "Ares Management Corporation", "sector": "Financial Services", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 91.7}, {"ticker": "ATO", "company": "Atmos Energy Corporation", "sector": "Utilities", "rating": "Neutral", "reason": null, "score": 10.7}, {"ticker": "AVGO", "company": "Broadcom Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 89.0}, {"ticker": "AVY", "company": "Avery Dennison Corporation", "sector": "Consumer Cyclical", "rating": "Neutral", "reason": null, "score": 12.7}, {"ticker": "AWK", "company": "American Water Works Company, Inc.", "sector": "Utilities", "rating": "Neutral", "reason": null, "score": 0.3}, {"ticker": "AXON", "company": "Axon Enterprise, Inc.", "sector": "Industrials", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 90.7}, {"ticker": "AXP", "company": "American Express Company", "sector": "Financial Services", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10", "score": 56.7}, {"ticker": "AZO", "company": "AutoZone, Inc.", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "12M max drawdown below -30%", "score": 38.7}, {"ticker": "BA", "company": "The Boeing Company", "sector": "Industrials", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 67.3}, {"ticker": "BAC", "company": "Bank of America Corporation", "sector": "Financial Services", "rating": "Neutral", "reason": null, "score": 44.0}, {"ticker": "BALL", "company": "Ball Corporation", "sector": "Consumer Cyclical", "rating": "Neutral", "reason": null, "score": 39.3}, {"ticker": "BAX", "company": "Baxter International Inc.", "sector": "Healthcare", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%; Negative profit margin", "score": 84.3}, {"ticker": "BBY", "company": "Best Buy Co., Inc.", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 52.3}, {"ticker": "BDX", "company": "Becton, Dickinson and Company", "sector": "Healthcare", "rating": "Neutral", "reason": null, "score": 7.3}, {"ticker": "BE", "company": "Bloom Energy Corporation", "sector": "Industrials", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 96.3}, {"ticker": "BEN", "company": "Franklin Templeton Inc.", "sector": "Financial Services", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10", "score": 70.3}, {"ticker": "BF-B", "company": "Brown-Forman Corporation", "sector": "Consumer Defensive", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 45.7}, {"ticker": "BG", "company": "Bunge Global SA", "sector": "Consumer Defensive", "rating": "Neutral", "reason": null, "score": 15.7}, {"ticker": "BIIB", "company": "Biogen Inc.", "sector": "Healthcare", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 37.0}, {"ticker": "BKNG", "company": "Booking Holdings Inc.", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 65.3}, {"ticker": "BKR", "company": "Baker Hughes Company", "sector": "Energy", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 54.3}, {"ticker": "BLK", "company": "BlackRock, Inc.", "sector": "Financial Services", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10", "score": 38.0}, {"ticker": "BMY", "company": "Bristol-Myers Squibb Company", "sector": "Healthcare", "rating": "Neutral", "reason": null, "score": 24.0}, {"ticker": "BR", "company": "Broadridge Financial Solutions, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "12M max drawdown below -30%", "score": 34.0}, {"ticker": "BRK-B", "company": "Berkshire Hathaway Inc.", "sector": "Financial Services", "rating": "Neutral", "reason": null, "score": 0.7}, {"ticker": "BRO", "company": "Brown \u0026 Brown, Inc.", "sector": "Financial Services", "rating": "Filtered Out", "reason": "12M max drawdown below -30%", "score": 29.3}, {"ticker": "BSX", "company": "Boston Scientific Corporation", "sector": "Healthcare", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 73.0}, {"ticker": "BX", "company": "Blackstone Inc.", "sector": "Financial Services", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 78.0}, {"ticker": "BXP", "company": "BXP, Inc.", "sector": "Real Estate", "rating": "Filtered Out", "reason": "12M max drawdown below -30%", "score": 54.7}, {"ticker": "C", "company": "Citigroup Inc.", "sector": "Financial Services", "rating": "Neutral", "reason": null, "score": 60.3}, {"ticker": "CAH", "company": "Cardinal Health, Inc.", "sector": "Healthcare", "rating": "Neutral", "reason": null, "score": 35.7}, {"ticker": "CARR", "company": "Carrier Global Corporation", "sector": "Industrials", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 80.7}, {"ticker": "CASY", "company": "Casey's General Stores, Inc.", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 65.0}, {"ticker": "CAT", "company": "Caterpillar Inc.", "sector": "Industrials", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 93.3}, {"ticker": "CB", "company": "Chubb Limited", "sector": "Financial Services", "rating": "Neutral", "reason": null, "score": 6.3}, {"ticker": "CBOE", "company": "Cboe Global Markets, Inc.", "sector": "Financial Services", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 39.7}, {"ticker": "CBRE", "company": "CBRE Group, Inc.", "sector": "Real Estate", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 62.7}, {"ticker": "CCI", "company": "Crown Castle Inc.", "sector": "Real Estate", "rating": "Neutral", "reason": null, "score": 41.0}, {"ticker": "CCL", "company": "Carnival Corporation Ltd.", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 90.0}, {"ticker": "CDNS", "company": "Cadence Design Systems, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 92.3}, {"ticker": "CDW", "company": "CDW Corporation", "sector": "Technology", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 81.3}, {"ticker": "CF", "company": "CF Industries Holdings, Inc.", "sector": "Basic Materials", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 24.7}, {"ticker": "CFG", "company": "Citizens Financial Group, Inc.", "sector": "Financial Services", "rating": "Neutral", "reason": null, "score": 63.7}, {"ticker": "CHD", "company": "Church \u0026 Dwight Co., Inc.", "sector": "Consumer Defensive", "rating": "Neutral", "reason": null, "score": 2.0}, {"ticker": "CHRW", "company": "C.H. Robinson Worldwide, Inc.", "sector": "Industrials", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 66.7}, {"ticker": "CHTR", "company": "Charter Communications, Inc.", "sector": "Communication Services", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 90.3}, {"ticker": "CI", "company": "The Cigna Group", "sector": "Healthcare", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 38.3}, {"ticker": "CIEN", "company": "Ciena Corporation", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 98.3}, {"ticker": "CINF", "company": "Cincinnati Financial Corporation", "sector": "Financial Services", "rating": "Neutral", "reason": null, "score": 23.7}, {"ticker": "CL", "company": "Colgate-Palmolive Company", "sector": "Consumer Defensive", "rating": "Neutral", "reason": null, "score": 16.7}, {"ticker": "CLX", "company": "The Clorox Company", "sector": "Consumer Defensive", "rating": "Filtered Out", "reason": "12M max drawdown below -30%", "score": 51.7}, {"ticker": "CMCSA", "company": "Comcast Corporation", "sector": "Communication Services", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 36.7}, {"ticker": "CME", "company": "CME Group Inc.", "sector": "Financial Services", "rating": "Filtered Out", "reason": "12M max drawdown below -30%", "score": 17.7}, {"ticker": "CMG", "company": "Chipotle Mexican Grill, Inc.", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 76.0}, {"ticker": "CMI", "company": "Cummins Inc.", "sector": "Industrials", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 91.0}, {"ticker": "CMS", "company": "CMS Energy Corporation", "sector": "Utilities", "rating": "Neutral", "reason": null, "score": 18.7}, {"ticker": "CNC", "company": "Centene Corporation", "sector": "Healthcare", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%; Negative profit margin", "score": 77.3}, {"ticker": "CNP", "company": "CenterPoint Energy, Inc.", "sector": "Utilities", "rating": "Neutral", "reason": null, "score": 15.3}, {"ticker": "COF", "company": "Capital One Financial Corporation", "sector": "Financial Services", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 68.3}, {"ticker": "COHR", "company": "Coherent Corp.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 100.0}, {"ticker": "COIN", "company": "Coinbase Global, Inc.", "sector": "Financial Services", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%; Negative profit margin", "score": 97.0}, {"ticker": "COO", "company": "The Cooper Companies, Inc.", "sector": "Healthcare", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 58.7}, {"ticker": "COP", "company": "ConocoPhillips", "sector": "Energy", "rating": "Neutral", "reason": null, "score": 13.0}, {"ticker": "COR", "company": "Cencora, Inc.", "sector": "Healthcare", "rating": "Filtered Out", "reason": "12M max drawdown below -30%", "score": 24.3}, {"ticker": "COST", "company": "Costco Wholesale Corporation", "sector": "Consumer Defensive", "rating": "Neutral", "reason": null, "score": 2.3}, {"ticker": "CPAY", "company": "Corpay, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 49.3}, {"ticker": "CPRT", "company": "Copart, Inc.", "sector": "Industrials", "rating": "Filtered Out", "reason": "12M max drawdown below -30%", "score": 41.7}, {"ticker": "CPT", "company": "Camden Property Trust", "sector": "Real Estate", "rating": "Filtered Out", "reason": "Market cap below $10B", "score": 25.3}, {"ticker": "CRH", "company": "CRH plc", "sector": "Basic Materials", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 61.0}, {"ticker": "CRL", "company": "Charles River Laboratories International, Inc.", "sector": "Healthcare", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%; Negative profit margin", "score": 79.3}, {"ticker": "CRM", "company": "Salesforce, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 69.7}, {"ticker": "CRWD", "company": "CrowdStrike Holdings, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 81.7}, {"ticker": "CSCO", "company": "Cisco Systems, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 82.3}, {"ticker": "CSGP", "company": "CoStar Group, Inc.", "sector": "Real Estate", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 76.7}, {"ticker": "CTAS", "company": "Cintas Corporation", "sector": "Industrials", "rating": "Neutral", "reason": null, "score": 7.7}, {"ticker": "CTSH", "company": "Cognizant Technology Solutions Corporation", "sector": "Technology", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 47.3}, {"ticker": "CTVA", "company": "Corteva, Inc.", "sector": "Basic Materials", "rating": "Neutral", "reason": null, "score": 18.3}, {"ticker": "CVNA", "company": "Carvana Co.", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 86.0}, {"ticker": "CVX", "company": "Chevron Corporation", "sector": "Energy", "rating": "Neutral", "reason": null, "score": 12.3}, {"ticker": "D", "company": "Dominion Energy, Inc.", "sector": "Utilities", "rating": "Neutral", "reason": null, "score": 2.7}, {"ticker": "DAL", "company": "Delta Air Lines, Inc.", "sector": "Industrials", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 80.3}, {"ticker": "DASH", "company": "DoorDash, Inc.", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 93.0}, {"ticker": "DDOG", "company": "Datadog, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 96.0}, {"ticker": "DE", "company": "Deere \u0026 Company", "sector": "Industrials", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 48.3}, {"ticker": "DECK", "company": "Deckers Outdoor Corporation", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 86.3}, {"ticker": "DELL", "company": "Dell Technologies Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 87.7}, {"ticker": "DG", "company": "Dollar General Corporation", "sector": "Consumer Defensive", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 64.3}, {"ticker": "DGX", "company": "Quest Diagnostics Incorporated", "sector": "Healthcare", "rating": "Neutral", "reason": null, "score": 4.3}, {"ticker": "DHI", "company": "D.R. Horton, Inc.", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 54.0}, {"ticker": "DHR", "company": "Danaher Corporation", "sector": "Healthcare", "rating": "Filtered Out", "reason": "12M max drawdown below -30%", "score": 49.7}, {"ticker": "DIS", "company": "The Walt Disney Company", "sector": "Communication Services", "rating": "Neutral", "reason": null, "score": 13.3}, {"ticker": "DLTR", "company": "Dollar Tree, Inc.", "sector": "Consumer Defensive", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 75.3}, {"ticker": "DOC", "company": "Healthpeak Properties, Inc.", "sector": "Real Estate", "rating": "Neutral", "reason": null, "score": 39.0}, {"ticker": "DOW", "company": "Dow Inc.", "sector": "Basic Materials", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%; Negative profit margin", "score": 60.0}, {"ticker": "DPZ", "company": "Domino's Pizza, Inc.", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "12M max drawdown below -30%; Market cap below $10B", "score": 27.0}, {"ticker": "DRI", "company": "Darden Restaurants, Inc.", "sector": "Consumer Cyclical", "rating": "Neutral", "reason": null, "score": 20.7}, {"ticker": "DTE", "company": "DTE Energy Company", "sector": "Utilities", "rating": "Neutral", "reason": null, "score": 21.7}, {"ticker": "DUK", "company": "Duke Energy Corporation", "sector": "Utilities", "rating": "Neutral", "reason": null, "score": 5.7}, {"ticker": "DVA", "company": "DaVita Inc.", "sector": "Healthcare", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 67.7}, {"ticker": "DVN", "company": "Devon Energy Corporation", "sector": "Energy", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 14.3}, {"ticker": "DXCM", "company": "DexCom, Inc.", "sector": "Healthcare", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 50.0}, {"ticker": "EBAY", "company": "eBay Inc.", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 48.7}, {"ticker": "ECHO", "company": "EchoStar Corporation", "sector": "Communication Services", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%; Negative profit margin", "score": 79.0}, {"ticker": "ECL", "company": "Ecolab Inc.", "sector": "Basic Materials", "rating": "Neutral", "reason": null, "score": 30.7}, {"ticker": "ED", "company": "Consolidated Edison, Inc.", "sector": "Utilities", "rating": "Neutral", "reason": null, "score": 3.3}, {"ticker": "EFX", "company": "Equifax Inc.", "sector": "Industrials", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 70.7}, {"ticker": "EG", "company": "Everest Group, Ltd.", "sector": "Financial Services", "rating": "Neutral", "reason": null, "score": 14.7}, {"ticker": "EIX", "company": "Edison International", "sector": "Utilities", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 60.7}, {"ticker": "EL", "company": "The Estée Lauder Companies Inc.", "sector": "Consumer Defensive", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 91.3}, {"ticker": "ELV", "company": "Elevance Health, Inc.", "sector": "Healthcare", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 57.3}, {"ticker": "EME", "company": "EMCOR Group, Inc.", "sector": "Industrials", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 88.7}, {"ticker": "EMR", "company": "Emerson Electric Co.", "sector": "Industrials", "rating": "Neutral", "reason": null, "score": 56.0}, {"ticker": "EOG", "company": "EOG Resources, Inc.", "sector": "Energy", "rating": "Neutral", "reason": null, "score": 6.0}, {"ticker": "EQIX", "company": "Equinix, Inc.", "sector": "Real Estate", "rating": "Neutral", "reason": null, "score": 40.3}, {"ticker": "EQT", "company": "EQT Corporation", "sector": "Energy", "rating": "Neutral", "reason": null, "score": 29.0}, {"ticker": "ERIE", "company": "Erie Indemnity Company", "sector": "Financial Services", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 47.0}, {"ticker": "ES", "company": "Eversource Energy", "sector": "Utilities", "rating": "Neutral", "reason": null, "score": 21.3}, {"ticker": "ESS", "company": "Essex Property Trust, Inc.", "sector": "Real Estate", "rating": "Neutral", "reason": null, "score": 17.0}, {"ticker": "ETN", "company": "Eaton Corporation plc", "sector": "Industrials", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 62.3}, {"ticker": "ETR", "company": "Entergy Corporation", "sector": "Utilities", "rating": "Neutral", "reason": null, "score": 32.0}, {"ticker": "EVRG", "company": "Evergy, Inc.", "sector": "Utilities", "rating": "Neutral", "reason": null, "score": 11.3}, {"ticker": "EW", "company": "Edwards Lifesciences Corporation", "sector": "Healthcare", "rating": "Neutral", "reason": null, "score": 28.3}, {"ticker": "EXC", "company": "Exelon Corporation", "sector": "Utilities", "rating": "Neutral", "reason": null, "score": 16.3}, {"ticker": "EXE", "company": "Expand Energy Corporation", "sector": "Energy", "rating": "Neutral", "reason": null, "score": 19.0}, {"ticker": "EXPD", "company": "Expeditors International of Washington, Inc.", "sector": "Industrials", "rating": "Neutral", "reason": null, "score": 42.7}, {"ticker": "EXPE", "company": "Expedia Group, Inc.", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 89.3}, {"ticker": "EXR", "company": "Extra Space Storage Inc.", "sector": "Real Estate", "rating": "Neutral", "reason": null, "score": 33.0}, {"ticker": "F", "company": "Ford Motor Company", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; Negative profit margin", "score": 77.7}, {"ticker": "FANG", "company": "Diamondback Energy, Inc.", "sector": "Energy", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 19.7}, {"ticker": "FAST", "company": "Fastenal Company", "sector": "Industrials", "rating": "Neutral", "reason": null, "score": 23.3}, {"ticker": "FCX", "company": "Freeport-McMoRan Inc.", "sector": "Basic Materials", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 85.3}, {"ticker": "FDS", "company": "FactSet Research Systems Inc.", "sector": "Financial Services", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%; Market cap below $10B", "score": 48.0}, {"ticker": "FE", "company": "FirstEnergy Corp.", "sector": "Utilities", "rating": "Neutral", "reason": null, "score": 13.7}, {"ticker": "FFIV", "company": "F5, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 59.3}, {"ticker": "FICO", "company": "Fair Isaac Corporation", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 61.3}, {"ticker": "FIS", "company": "Fidelity National Information Services, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 66.0}, {"ticker": "FISV", "company": "Fiserv, Inc.", "sector": NaN, "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 72.3}, {"ticker": "FIX", "company": "Comfort Systems USA, Inc.", "sector": "Industrials", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 95.7}, {"ticker": "FLEX", "company": "Flex Ltd.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 98.0}, {"ticker": "FOX", "company": "Fox Corporation", "sector": "Communication Services", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 42.0}, {"ticker": "FOXA", "company": "Fox Corporation", "sector": "Communication Services", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 46.0}, {"ticker": "FRT", "company": "Federal Realty Investment Trust", "sector": "Real Estate", "rating": "Filtered Out", "reason": "Market cap below $10B", "score": 31.7}, {"ticker": "FSLR", "company": "First Solar, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 97.3}, {"ticker": "FTNT", "company": "Fortinet, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 45.3}, {"ticker": "FTV", "company": "Fortive Corporation", "sector": "Technology", "rating": "Neutral", "reason": null, "score": 43.7}, {"ticker": "GD", "company": "General Dynamics Corporation", "sector": "Industrials", "rating": "Neutral", "reason": null, "score": 23.0}, {"ticker": "GDDY", "company": "GoDaddy Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 63.3}, {"ticker": "GE", "company": "GE Aerospace", "sector": "Industrials", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 67.0}, {"ticker": "GEN", "company": "Gen Digital Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 87.3}, {"ticker": "GILD", "company": "Gilead Sciences, Inc.", "sector": "Healthcare", "rating": "Filtered Out", "reason": "Negative profit margin", "score": 28.0}, {"ticker": "GIS", "company": "General Mills, Inc.", "sector": "Consumer Defensive", "rating": "Filtered Out", "reason": "12M max drawdown below -30%; Negative profit margin", "score": 16.0}, {"ticker": "GL", "company": "Globe Life Inc.", "sector": "Financial Services", "rating": "Neutral", "reason": null, "score": 28.7}, {"ticker": "GLW", "company": "Corning Incorporated", "sector": "Technology", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 98.7}, {"ticker": "GM", "company": "General Motors Company", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 52.7}, {"ticker": "GNRC", "company": "Generac Holdings Inc.", "sector": "Industrials", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 95.0}, {"ticker": "GOOG", "company": "Alphabet Inc.", "sector": "Communication Services", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10", "score": 71.7}, {"ticker": "GOOGL", "company": "Alphabet Inc.", "sector": "Communication Services", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10", "score": 82.0}, {"ticker": "GPC", "company": "Genuine Parts Company", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 66.3}, {"ticker": "GPN", "company": "Global Payments Inc.", "sector": "Industrials", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; Negative profit margin", "score": 65.7}, {"ticker": "GRMN", "company": "Garmin Ltd.", "sector": "Technology", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 63.0}, {"ticker": "GS", "company": "The Goldman Sachs Group, Inc.", "sector": "Financial Services", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 82.7}, {"ticker": "GWW", "company": "W.W. Grainger, Inc.", "sector": "Industrials", "rating": "Neutral", "reason": null, "score": 25.0}, {"ticker": "HAL", "company": "Halliburton Company", "sector": "Energy", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 55.0}, {"ticker": "HCA", "company": "HCA Healthcare, Inc.", "sector": "Healthcare", "rating": "Filtered Out", "reason": "12M max drawdown below -30%", "score": 35.3}, {"ticker": "HD", "company": "The Home Depot, Inc.", "sector": "Consumer Cyclical", "rating": "Neutral", "reason": null, "score": 22.0}, {"ticker": "HIG", "company": "The Hartford Insurance Group, Inc.", "sector": "Financial Services", "rating": "Neutral", "reason": null, "score": 1.3}, {"ticker": "HII", "company": "Huntington Ingalls Industries, Inc.", "sector": "Industrials", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 86.7}, {"ticker": "HLT", "company": "Hilton Worldwide Holdings Inc.", "sector": "Consumer Cyclical", "rating": "Neutral", "reason": null, "score": 18.0}, {"ticker": "HON", "company": "Honeywell International Inc.", "sector": "Industrials", "rating": "Neutral", "reason": null, "score": 37.3}, {"ticker": "HOOD", "company": "Robinhood Markets, Inc.", "sector": "Financial Services", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 94.3}, {"ticker": "HPE", "company": "Hewlett Packard Enterprise Company", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 79.7}, {"ticker": "HPQ", "company": "HP Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 68.0}, {"ticker": "HRL", "company": "Hormel Foods Corporation", "sector": "Consumer Defensive", "rating": "Neutral", "reason": null, "score": 22.3}, {"ticker": "HSIC", "company": "Henry Schein, Inc.", "sector": "Healthcare", "rating": "Filtered Out", "reason": "Market cap below $10B", "score": 33.3}, {"ticker": "HSY", "company": "The Hershey Company", "sector": "Consumer Defensive", "rating": "Neutral", "reason": null, "score": 9.3}, {"ticker": "HUM", "company": "Humana Inc.", "sector": "Healthcare", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 73.3}, {"ticker": "HWM", "company": "Howmet Aerospace Inc.", "sector": "Industrials", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 73.7}, {"ticker": "IBKR", "company": "Interactive Brokers Group, Inc.", "sector": "Financial Services", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 84.0}, {"ticker": "IBM", "company": "International Business Machines Corporation", "sector": "Technology", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 68.7}, {"ticker": "ICE", "company": "Intercontinental Exchange, Inc.", "sector": "Financial Services", "rating": "Neutral", "reason": null, "score": 20.3}, {"ticker": "IDXX", "company": "IDEXX Laboratories, Inc.", "sector": "Healthcare", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 58.0}, {"ticker": "IEX", "company": "IDEX Corporation", "sector": "Industrials", "rating": "Neutral", "reason": null, "score": 37.7}, {"ticker": "IFF", "company": "International Flavors \u0026 Fragrances Inc.", "sector": "Basic Materials", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 40.7}, {"ticker": "ILMN", "company": "Illumina, Inc.", "sector": "Healthcare", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 72.0}, {"ticker": "INCY", "company": "Incyte Corporation", "sector": "Healthcare", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 50.7}, {"ticker": "INTC", "company": "Intel Corporation", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%; Negative profit margin", "score": 95.3}, {"ticker": "INTU", "company": "Intuit Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 75.0}, {"ticker": "INVH", "company": "Invitation Homes Inc.", "sector": "Real Estate", "rating": "Neutral", "reason": null, "score": 7.0}, {"ticker": "IP", "company": "International Paper Company", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%; Negative profit margin", "score": 88.0}, {"ticker": "IQV", "company": "IQVIA Holdings Inc.", "sector": "Healthcare", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 69.3}, {"ticker": "IR", "company": "Ingersoll Rand Inc.", "sector": "Industrials", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 55.3}, {"ticker": "IRM", "company": "Iron Mountain Incorporated", "sector": "Real Estate", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 74.0}, {"ticker": "ISRG", "company": "Intuitive Surgical, Inc.", "sector": "Healthcare", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 76.3}, {"ticker": "IT", "company": "Gartner, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 83.3}, {"ticker": "ITW", "company": "Illinois Tool Works Inc.", "sector": "Industrials", "rating": "Neutral", "reason": null, "score": 25.7}, {"ticker": "IVZ", "company": "Invesco Ltd.", "sector": "Financial Services", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; Negative profit margin", "score": 72.7}, {"ticker": "J", "company": "Jacobs Solutions Inc.", "sector": "Industrials", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 55.7}, {"ticker": "JBHT", "company": "J.B. Hunt Transport Services, Inc.", "sector": "Industrials", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 87.0}, {"ticker": "JBL", "company": "Jabil Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 93.7}, {"ticker": "JKHY", "company": "Jack Henry \u0026 Associates, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "12M max drawdown below -30%", "score": 32.3}, {"ticker": "JNJ", "company": "Johnson \u0026 Johnson", "sector": "Healthcare", "rating": "Neutral", "reason": null, "score": 8.7}, {"ticker": "JPM", "company": "JPMorgan Chase \u0026 Co.", "sector": "Financial Services", "rating": "Neutral", "reason": null, "score": 27.3}, {"ticker": "KDP", "company": "Keurig Dr Pepper Inc.", "sector": "Consumer Defensive", "rating": "Neutral", "reason": null, "score": 30.0}, {"ticker": "KEY", "company": "KeyCorp", "sector": "Financial Services", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10", "score": 51.3}, {"ticker": "KEYS", "company": "Keysight Technologies, Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 81.0}, {"ticker": "KHC", "company": "The Kraft Heinz Company", "sector": "Consumer Defensive", "rating": "Filtered Out", "reason": "Negative profit margin", "score": 17.3}, {"ticker": "KLAC", "company": "KLA Corporation", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 99.7}, {"ticker": "KMB", "company": "Kimberly-Clark Corporation", "sector": "Consumer Defensive", "rating": "Neutral", "reason": null, "score": 34.3}, {"ticker": "KMI", "company": "Kinder Morgan, Inc.", "sector": "Energy", "rating": "Neutral", "reason": null, "score": 5.3}, {"ticker": "KO", "company": "The Coca-Cola Company", "sector": "Consumer Defensive", "rating": "Neutral", "reason": null, "score": 11.7}, {"ticker": "LEN", "company": "Lennar Corporation", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 74.3}, {"ticker": "LIN", "company": "Linde plc", "sector": "Basic Materials", "rating": "Neutral", "reason": null, "score": 5.0}, {"ticker": "LITE", "company": "Lumentum Holdings Inc.", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%; Negative profit margin", "score": 92.7}, {"ticker": "LLY", "company": "Eli Lilly and Company", "sector": "Healthcare", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 57.7}, {"ticker": "LOW", "company": "Lowe's Companies, Inc.", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "12M max drawdown below -30%", "score": 30.3}, {"ticker": "LRCX", "company": "Lam Research Corporation", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 99.3}, {"ticker": "LULU", "company": "lululemon athletica inc.", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 89.7}, {"ticker": "LYV", "company": "Live Nation Entertainment, Inc.", "sector": "Communication Services", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10", "score": 51.0}, {"ticker": "MA", "company": "Mastercard Incorporated", "sector": "Financial Services", "rating": "Neutral", "reason": null, "score": 4.0}, {"ticker": "MCD", "company": "McDonald's Corporation", "sector": "Consumer Cyclical", "rating": "Neutral", "reason": null, "score": 11.0}, {"ticker": "MCHP", "company": "Microchip Technology Incorporated", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 97.7}, {"ticker": "META", "company": "Meta Platforms, Inc.", "sector": "Communication Services", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%", "score": 74.7}, {"ticker": "MRK", "company": "Merck \u0026 Co., Inc.", "sector": "Healthcare", "rating": "Neutral", "reason": null, "score": 33.7}, {"ticker": "MSFT", "company": "Microsoft Corporation", "sector": "Technology", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 53.3}, {"ticker": "NEE", "company": "NextEra Energy, Inc.", "sector": "Utilities", "rating": "Neutral", "reason": null, "score": 34.7}, {"ticker": "NFLX", "company": "Netflix, Inc.", "sector": "Communication Services", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 61.7}, {"ticker": "NKE", "company": "NIKE, Inc.", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "12M volatility above 32%; 12M max drawdown below -30%", "score": 78.7}, {"ticker": "O", "company": "Realty Income Corporation", "sector": "Real Estate", "rating": "Neutral", "reason": null, "score": 3.0}, {"ticker": "ORCL", "company": "Oracle Corporation", "sector": "Technology", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 94.0}, {"ticker": "PEP", "company": "PepsiCo, Inc.", "sector": "Consumer Defensive", "rating": "Neutral", "reason": null, "score": 4.7}, {"ticker": "PG", "company": "The Procter \u0026 Gamble Company", "sector": "Consumer Defensive", "rating": "Neutral", "reason": null, "score": 9.7}, {"ticker": "PLD", "company": "Prologis, Inc.", "sector": "Real Estate", "rating": "Neutral", "reason": null, "score": 36.3}, {"ticker": "RTX", "company": "RTX Corporation", "sector": "Industrials", "rating": "Neutral", "reason": null, "score": 44.3}, {"ticker": "SHW", "company": "The Sherwin-Williams Company", "sector": "Basic Materials", "rating": "Neutral", "reason": null, "score": 26.3}, {"ticker": "SLB", "company": "SLB N.V.", "sector": "Energy", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 62.0}, {"ticker": "SO", "company": "The Southern Company", "sector": "Utilities", "rating": "Neutral", "reason": null, "score": 1.0}, {"ticker": "SPG", "company": "Simon Property Group, Inc.", "sector": "Real Estate", "rating": "Neutral", "reason": null, "score": 35.0}, {"ticker": "TSLA", "company": "Tesla, Inc.", "sector": "Consumer Cyclical", "rating": "Filtered Out", "reason": "3Y weekly Blume beta above 1.10; 12M volatility above 32%; 12M max drawdown below -30%", "score": 85.0}, {"ticker": "UNH", "company": "UnitedHealth Group Incorporated", "sector": "Healthcare", "rating": "Filtered Out", "reason": "12M volatility above 32%", "score": 84.7}, {"ticker": "UNP", "company": "Union Pacific Corporation", "sector": "Industrials", "rating": "Neutral", "reason": null, "score": 27.7}, {"ticker": "V", "company": "Visa Inc.", "sector": "Financial Services", "rating": "Neutral", "reason": null, "score": 3.7}, {"ticker": "VZ", "company": "Verizon Communications Inc.", "sector": "Communication Services", "rating": "Neutral", "reason": null, "score": 9.0}, {"ticker": "WMT", "company": "Walmart Inc.", "sector": "Consumer Defensive", "rating": "Neutral", "reason": null, "score": 22.7}, {"ticker": "XOM", "company": "ExxonMobil Holdings Corporation", "sector": "Energy", "rating": "Neutral", "reason": null, "score": 10.3}], "sector_weights": {"Real Estate": 14.09, "Healthcare": 10.0, "Consumer Cyclical": 7.91, "Financial Services": 28.0, "Industrials": 30.0, "Basic Materials": 10.0}, "negative_blume_count": 0, "notes": ["All 116 passing names met the strict screen (Blume beta \u003c= 1.10, vol \u003c= 32%, drawdown \u003e= -30%)."], "weight_method": "convex LP on the 15 picks: maximize model-score-weighted return subject to sum(w)=1, 3-10% per name, \u003c=30% per sector, portfolio Blume beta \u003c= 1.0, weighted 12M vol \u003c= 28%, and Strong-Buy weight \u003e= t \u003e= Buy weight."}</script>
+<script>
+document.getElementById('theme-btn').addEventListener('click', function () {
+  document.documentElement.classList.toggle('light');
+});
+function toggleMore(id) {
+  document.getElementById('more-' + id).classList.toggle('open');
+}
+function filterOut() {
+  var q = document.getElementById('out-search').value.trim().toLowerCase();
+  document.querySelectorAll('.out-row').forEach(function (r) {
+    var show = !q || r.getAttribute('data-search').indexOf(q) !== -1;
+    r.style.display = show ? '' : 'none';
+  });
+}
+document.getElementById('out-search').addEventListener('input', filterOut);
+var D = JSON.parse(document.getElementById('app-data').textContent);
+var COLORS = {"Strong Buy": "#22c55e", "Buy": "#0ea5e9", "Neutral": "#f59e0b", "Filtered Out": "#64748b"};
+var MUTED = getComputedStyle(document.documentElement).getPropertyValue('--muted').trim();
+var GRID = getComputedStyle(document.documentElement).getPropertyValue('--line').trim();
+Chart.defaults.color = MUTED;
+Chart.defaults.borderColor = GRID;
+Chart.defaults.font.family = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif";
+var sectors = Object.keys(D.sector_weights).sort(function (a, b) { return D.sector_weights[b] - D.sector_weights[a]; });
+new Chart(document.getElementById('chart-sector'), {
+  type: 'doughnut',
+  data: { labels: sectors, datasets: [{ data: sectors.map(function (s) { return D.sector_weights[s] * 100; }),
+    backgroundColor: ['#0ea5e9','#22c55e','#f59e0b','#f97316','#a855f7','#06b6d4','#ec4899','#84cc16','#ef4444','#14b8a6','#eab308','#8b5cf6'] }] },
+  options: { responsive: true, plugins: { legend: { position: 'right' },
+    tooltip: { callbacks: { label: function (c) { return ' ' + c.label + ': ' + c.parsed.toFixed(1) + '%'; } } } } }
+});
+new Chart(document.getElementById('chart-weights'), {
+  type: 'bar',
+  data: { labels: D.picks.map(function (p) { return p.ticker; }),
+    datasets: [{ data: D.picks.map(function (p) { return p.weight; }), backgroundColor: D.picks.map(function (p) { return (COLORS[p.rating] || '#94a3b8'); }) }] },
+  options: { indexAxis: 'y', responsive: true, plugins: { legend: { display: false },
+    tooltip: { callbacks: { label: function (c) { return ' ' + c.parsed.x.toFixed(1) + '%'; } } } },
+    scales: { x: { max: 12, title: { display: true, text: 'Weight %' } } } }
+});
+new Chart(document.getElementById('chart-beta'), {
+  type: 'bubble',
+  data: { datasets: [{
+    data: D.picks.map(function (p) { return { x: p.score, y: p.beta, r: Math.max(4, p.weight * 2.2) }; }),
+    backgroundColor: D.picks.map(function (p) { return (COLORS[p.rating] || '#94a3b8'); }),
+    label: 'Picks' }] },
+  options: { responsive: true, plugins: { legend: { display: false } },
+    scales: { x: { title: { display: true, text: 'Model score (percentile 0-100)' } },
+              y: { title: { display: true, text: 'Blume 3Y weekly beta' } } } }
+});
+</script>
+</body>
+</html>
