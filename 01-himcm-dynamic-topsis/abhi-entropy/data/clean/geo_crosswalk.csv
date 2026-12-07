@@ -1,0 +1,595 @@
+geo_id,name,state,state_fips,population,county_fips,county_pop_share,n_counties,all_counties,cbsa_code,cbsa_title,cbsa_type,FUNCSTAT
+3651000,"New York city, New York",NY,36,8483844,36047,0.3101872217358075,5,36047;36081;36061;36005;36085,35620,"New York-Newark-Jersey City, NY-NJ",Metropolitan Statistical Area,A
+0644000,"Los Angeles city, California",CA,06,3857263,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+1714000,"Chicago city, Illinois",IL,17,2711226,17031,1.0,2,17031;17043,16980,"Chicago-Naperville-Elgin, IL-IN",Metropolitan Statistical Area,A
+4835000,"Houston city, Texas",TX,48,2328253,48201,0.9788785840714046,4,48201;48157;48339;48473,26420,"Houston-Pasadena-The Woodlands, TX",Metropolitan Statistical Area,A
+0455000,"Phoenix city, Arizona",AZ,04,1642323,04013,1.0,1,04013,38060,"Phoenix-Mesa-Chandler, AZ",Metropolitan Statistical Area,A
+4260000,"Philadelphia city, Pennsylvania",PA,42,1579706,42101,1.0,1,42101,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",Metropolitan Statistical Area,A
+4865000,"San Antonio city, Texas",TX,48,1479835,48029,1.0,3,48029;48091;48325,41700,"San Antonio-New Braunfels, TX",Metropolitan Statistical Area,A
+0666000,"San Diego city, California",CA,06,1389526,06073,1.0,1,06073,41740,"San Diego-Chula Vista-Carlsbad, CA",Metropolitan Statistical Area,A
+4819000,"Dallas city, Texas",TX,48,1307930,48113,0.9370233881018097,5,48113;48085;48121;48257;48397,19100,"Dallas-Fort Worth-Arlington, TX",Metropolitan Statistical Area,A
+0668000,"San Jose city, California",CA,06,990138,06085,1.0,1,06085,41940,"San Jose-Sunnyvale-Santa Clara, CA",Metropolitan Statistical Area,A
+4805000,"Austin city, Texas",TX,48,979539,48453,0.9319383914269876,4,48453;48491;48209;48021,12420,"Austin-Round Rock-San Marcos, TX",Metropolitan Statistical Area,A
+1235000,"Jacksonville city, Florida",FL,12,977670,12031,1.0,1,12031,27260,"Jacksonville, FL",Metropolitan Statistical Area,A
+4827000,"Fort Worth city, Texas",TX,48,963194,48439,0.9792606681520026,5,48439;48121;48367;48251;48497,19100,"Dallas-Fort Worth-Arlington, TX",Metropolitan Statistical Area,A
+3918000,"Columbus city, Ohio",OH,39,914802,39049,0.9711008502386309,3,39049;39041;39045,18140,"Columbus, OH",Metropolitan Statistical Area,A
+3712000,"Charlotte city, North Carolina",NC,37,903844,37119,1.0,1,37119,16740,"Charlotte-Concord-Gastonia, NC-SC",Metropolitan Statistical Area,A
+1836003,"Indianapolis city (balance), Indiana",IN,18,885860,18097,1.0,1,18097,26900,"Indianapolis-Carmel-Greenwood, IN",Metropolitan Statistical Area,F
+0667000,"San Francisco city, California",CA,06,830235,06075,1.0,1,06075,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+5363000,"Seattle city, Washington",WA,53,754195,53033,1.0,1,53033,42660,"Seattle-Tacoma-Bellevue, WA",Metropolitan Statistical Area,A
+0820000,"Denver city, Colorado",CO,08,718877,08031,1.0,1,08031,19740,"Denver-Aurora-Centennial, CO",Metropolitan Statistical Area,A
+4055000,"Oklahoma City city, Oklahoma",OK,40,697125,40109,0.76511099157253,4,40109;40017;40027;40125,36420,"Oklahoma City, OK",Metropolitan Statistical Area,A
+4752006,"Nashville-Davidson metropolitan government (balance), Tennessee",TN,47,690130,47037,1.0,1,47037,34980,"Nashville-Davidson--Murfreesboro--Franklin, TN",Metropolitan Statistical Area,F
+1150000,"Washington city, District of Columbia",DC,11,681294,11001,1.0,1,11001,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Metropolitan Statistical Area,N
+4824000,"El Paso city, Texas",TX,48,680130,48141,1.0,1,48141,21340,"El Paso, TX",Metropolitan Statistical Area,A
+2507000,"Boston city, Massachusetts",MA,25,666442,25025,1.0,1,25025,14460,"Boston-Cambridge-Newton, MA-NH",Metropolitan Statistical Area,A
+3240000,"Las Vegas city, Nevada",NV,32,660400,32003,1.0,1,32003,29820,"Las Vegas-Henderson-North Las Vegas, NV",Metropolitan Statistical Area,A
+4159000,"Portland city, Oregon",OR,41,641165,41051,0.9949404599440081,3,41051;41067;41005,38900,"Portland-Vancouver-Hillsboro, OR-WA",Metropolitan Statistical Area,A
+2622000,"Detroit city, Michigan",MI,26,638530,26163,1.0,1,26163,19820,"Detroit-Warren-Dearborn, MI",Metropolitan Statistical Area,A
+2148006,"Louisville/Jefferson County metro government (balance), Kentucky",KY,21,631818,21111,1.0,1,21111,31140,"Louisville/Jefferson County, KY-IN",Metropolitan Statistical Area,F
+4748000,"Memphis city, Tennessee",TN,47,618980,47157,1.0,1,47157,32820,"Memphis, TN-MS-AR",Metropolitan Statistical Area,A
+2404000,"Baltimore city, Maryland",MD,24,573243,24510,1.0,1,24510,12580,"Baltimore-Columbia-Towson, MD",Metropolitan Statistical Area,A
+5553000,"Milwaukee city, Wisconsin",WI,55,566973,55079,1.0,3,55079;55131;55133,33340,"Milwaukee-Waukesha, WI",Metropolitan Statistical Area,A
+3502000,"Albuquerque city, New Mexico",NM,35,562218,35001,1.0,1,35001,10740,"Albuquerque, NM",Metropolitan Statistical Area,A
+0477000,"Tucson city, Arizona",AZ,04,547073,04019,1.0,1,04019,46060,"Tucson, AZ",Metropolitan Statistical Area,A
+0627000,"Fresno city, California",CA,06,545970,06019,1.0,1,06019,23420,"Fresno, CA",Metropolitan Statistical Area,A
+0664000,"Sacramento city, California",CA,06,528706,06067,1.0,1,06067,40900,"Sacramento-Roseville-Folsom, CA",Metropolitan Statistical Area,A
+0446000,"Mesa city, Arizona",AZ,04,511764,04013,1.0,1,04013,38060,"Phoenix-Mesa-Chandler, AZ",Metropolitan Statistical Area,A
+2938000,"Kansas City city, Missouri",MO,29,510612,29095,0.617995660109829,4,29095;29047;29165;29037,28140,"Kansas City, MO-KS",Metropolitan Statistical Area,A
+1304000,"Atlanta city, Georgia",GA,13,505268,13121,0.9192982733915467,2,13121;13089,12060,"Atlanta-Sandy Springs-Roswell, GA",Metropolitan Statistical Area,A
+3137000,"Omaha city, Nebraska",NE,31,488837,31055,1.0,1,31055,36540,"Omaha, NE-IA",Metropolitan Statistical Area,A
+0816000,"Colorado Springs city, Colorado",CO,08,487887,08041,1.0,1,08041,17820,"Colorado Springs, CO",Metropolitan Statistical Area,A
+3755000,"Raleigh city, North Carolina",NC,37,481031,37183,0.9959566015495883,2,37183;37063,39580,"Raleigh-Cary, NC",Metropolitan Statistical Area,A
+1245000,"Miami city, Florida",FL,12,459745,12086,1.0,1,12086,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+5182000,"Virginia Beach city, Virginia",VA,51,456349,51810,1.0,1,51810,47260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",Metropolitan Statistical Area,A
+0643000,"Long Beach city, California",CA,06,455548,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+0653000,"Oakland city, California",CA,06,439418,06001,1.0,1,06001,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+2743000,"Minneapolis city, Minnesota",MN,27,427246,27053,1.0,1,27053,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",Metropolitan Statistical Area,A
+4075000,"Tulsa city, Oklahoma",OK,40,413794,40143,0.9858335306940168,4,40143;40113;40145;40131,46140,"Tulsa, OK",Metropolitan Statistical Area,A
+0603526,"Bakersfield city, California",CA,06,411986,06029,1.0,1,06029,12540,"Bakersfield-Delano, CA",Metropolitan Statistical Area,A
+1271000,"Tampa city, Florida",FL,12,401618,12057,1.0,1,12057,45300,"Tampa-St. Petersburg-Clearwater, FL",Metropolitan Statistical Area,A
+2079000,"Wichita city, Kansas",KS,20,397945,20173,1.0,1,20173,48620,"Wichita, KS",Metropolitan Statistical Area,A
+4804000,"Arlington city, Texas",TX,48,397742,48439,1.0,1,48439,19100,"Dallas-Fort Worth-Arlington, TX",Metropolitan Statistical Area,A
+0804000,"Aurora city, Colorado",CO,08,394432,08005,0.8588197712153172,3,08005;08001;08035,19740,"Denver-Aurora-Centennial, CO",Metropolitan Statistical Area,A
+2255000,"New Orleans city, Louisiana",LA,22,371853,22071,1.0,1,22071,35380,"New Orleans-Metairie, LA",Metropolitan Statistical Area,A
+3916000,"Cleveland city, Ohio",OH,39,366097,39035,1.0,1,39035,17410,"Cleveland, OH",Metropolitan Statistical Area,A
+0602000,"Anaheim city, California",CA,06,344521,06059,1.0,1,06059,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+3231900,"Henderson city, Nevada",NV,32,332141,32003,1.0,1,32003,29820,"Las Vegas-Henderson-North Las Vegas, NV",Metropolitan Statistical Area,A
+2146027,"Lexington-Fayette urban county, Kentucky",KY,21,323725,21067,1.0,1,21067,30460,"Lexington-Fayette, KY",Metropolitan Statistical Area,A
+0675000,"Stockton city, California",CA,06,322326,06077,1.0,1,06077,44700,"Stockton-Lodi, CA",Metropolitan Statistical Area,A
+1253000,"Orlando city, Florida",FL,12,319758,12095,1.0,1,12095,36740,"Orlando-Kissimmee-Sanford, FL",Metropolitan Statistical Area,A
+0662000,"Riverside city, California",CA,06,319069,06065,1.0,1,06065,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+4817000,"Corpus Christi city, Texas",TX,48,317419,48355,1.0,4,48355;48007;48273;48409,18580,"Corpus Christi, TX",Metropolitan Statistical Area,A
+0669000,"Santa Ana city, California",CA,06,312534,06059,1.0,1,06059,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+0636770,"Irvine city, California",CA,06,311690,06059,1.0,1,06059,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+3915000,"Cincinnati city, Ohio",OH,39,311224,39061,1.0,1,39061,17140,"Cincinnati, OH-KY-IN",Metropolitan Statistical Area,A
+3451000,"Newark city, New Jersey",NJ,34,310178,34013,1.0,1,34013,35620,"New York-Newark-Jersey City, NY-NJ",Metropolitan Statistical Area,A
+2758000,"St. Paul city, Minnesota",MN,27,307284,27123,1.0,1,27123,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",Metropolitan Statistical Area,A
+4261000,"Pittsburgh city, Pennsylvania",PA,42,304759,42003,1.0,1,42003,38300,"Pittsburgh, PA",Metropolitan Statistical Area,A
+3728000,"Greensboro city, North Carolina",NC,37,301198,37081,1.0,1,37081,24660,"Greensboro-High Point, NC",Metropolitan Statistical Area,A
+3128000,"Lincoln city, Nebraska",NE,31,294856,31109,1.0,1,31109,30700,"Lincoln, NE",Metropolitan Statistical Area,A
+3436000,"Jersey City city, New Jersey",NJ,34,294078,34017,1.0,1,34017,35620,"New York-Newark-Jersey City, NY-NJ",Metropolitan Statistical Area,A
+3719000,"Durham city, North Carolina",NC,37,291467,37063,0.9986928194272422,3,37063;37183;37135,20500,"Durham-Chapel Hill, NC",Metropolitan Statistical Area,A
+4858016,"Plano city, Texas",TX,48,290594,48085,0.9805708307810898,2,48085;48121,19100,"Dallas-Fort Worth-Arlington, TX",Metropolitan Statistical Area,A
+0203000,"Anchorage municipality, Alaska",AK,02,288976,02020,1.0,1,02020,11260,"Anchorage, AK",Metropolitan Statistical Area,A
+2965000,"St. Louis city, Missouri",MO,29,288512,29510,1.0,1,29510,41180,"St. Louis, MO-IL",Metropolitan Statistical Area,A
+0427400,"Gilbert town, Arizona",AZ,04,280262,04013,1.0,1,04013,38060,"Phoenix-Mesa-Chandler, AZ",Metropolitan Statistical Area,A
+0412000,"Chandler city, Arizona",AZ,04,280136,04013,1.0,1,04013,38060,"Phoenix-Mesa-Chandler, AZ",Metropolitan Statistical Area,A
+3251800,"North Las Vegas city, Nevada",NV,32,278595,32003,1.0,1,32003,29820,"Las Vegas-Henderson-North Las Vegas, NV",Metropolitan Statistical Area,A
+5548000,"Madison city, Wisconsin",WI,55,278001,55025,1.0,1,55025,31540,"Madison, WI",Metropolitan Statistical Area,A
+3611000,"Buffalo city, New York",NY,36,276854,36029,1.0,1,36029,15380,"Buffalo-Cheektowaga, NY",Metropolitan Statistical Area,A
+0613392,"Chula Vista city, California",CA,06,276375,06073,1.0,1,06073,41740,"San Diego-Chula Vista-Carlsbad, CA",Metropolitan Statistical Area,A
+3260600,"Reno city, Nevada",NV,32,273212,32031,1.0,1,32031,39900,"Reno, NV",Metropolitan Statistical Area,A
+1825000,"Fort Wayne city, Indiana",IN,18,268589,18003,1.0,1,18003,23060,"Fort Wayne, IN",Metropolitan Statistical Area,A
+3977000,"Toledo city, Ohio",OH,39,267463,39095,1.0,1,39095,45780,"Toledo, OH",Metropolitan Statistical Area,A
+4845000,"Lubbock city, Texas",TX,48,264814,48303,1.0,1,48303,31180,"Lubbock, TX",Metropolitan Statistical Area,A
+1263000,"St. Petersburg city, Florida",FL,12,262732,12103,1.0,1,12103,45300,"Tampa-St. Petersburg-Clearwater, FL",Metropolitan Statistical Area,A
+4841464,"Laredo city, Texas",TX,48,257619,48479,1.0,1,48479,29700,"Laredo, TX",Metropolitan Statistical Area,A
+4837000,"Irving city, Texas",TX,48,256492,48113,1.0,1,48113,19100,"Dallas-Fort Worth-Arlington, TX",Metropolitan Statistical Area,A
+0427820,"Glendale city, Arizona",AZ,04,252833,04013,1.0,1,04013,38060,"Phoenix-Mesa-Chandler, AZ",Metropolitan Statistical Area,A
+5116000,"Chesapeake city, Virginia",VA,51,252583,51550,1.0,1,51550,47260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",Metropolitan Statistical Area,A
+3775000,"Winston-Salem city, North Carolina",NC,37,252037,37067,1.0,1,37067,49180,"Winston-Salem, NC",Metropolitan Statistical Area,A
+4829000,"Garland city, Texas",TX,48,246844,48113,0.9994976584401485,2,48113;48085,19100,"Dallas-Fort Worth-Arlington, TX",Metropolitan Statistical Area,A
+0465000,"Scottsdale city, Arizona",AZ,04,243821,04013,1.0,1,04013,38060,"Phoenix-Mesa-Chandler, AZ",Metropolitan Statistical Area,A
+1608830,"Boise City city, Idaho",ID,16,237242,16001,1.0,1,16001,14260,"Boise City, ID",Metropolitan Statistical Area,A
+5157000,"Norfolk city, Virginia",VA,51,233596,51710,1.0,1,51710,47260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",Metropolitan Statistical Area,A
+1258715,"Port St. Lucie city, Florida",FL,12,232491,12111,1.0,1,12111,38940,"Port St. Lucie, FL",Metropolitan Statistical Area,A
+5367000,"Spokane city, Washington",WA,53,230293,53063,1.0,1,53063,44060,"Spokane-Spokane Valley, WA",Metropolitan Statistical Area,A
+0669088,"Santa Clarita city, California",CA,06,230221,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+5167000,"Richmond city, Virginia",VA,51,229359,51760,1.0,1,51760,40060,"Richmond, VA",Metropolitan Statistical Area,A
+0626000,"Fremont city, California",CA,06,228295,06001,1.0,1,06001,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+1230000,"Hialeah city, Florida",FL,12,226165,12086,1.0,1,12086,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+0137000,"Huntsville city, Alabama",AL,01,222791,01089,0.9787558743396277,3,01089;01083;01103,26620,"Huntsville, AL",Metropolitan Statistical Area,A
+2205000,"Baton Rouge city, Louisiana",LA,22,222771,22033,1.0,1,22033,12940,"Baton Rouge, LA",Metropolitan Statistical Area,B
+5370000,"Tacoma city, Washington",WA,53,222758,53053,1.0,1,53053,42660,"Seattle-Tacoma-Bellevue, WA",Metropolitan Statistical Area,A
+0665000,"San Bernardino city, California",CA,06,222724,06071,1.0,1,06071,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+4827684,"Frisco city, Texas",TX,48,219304,48085,0.5939836938678729,2,48085;48121,19100,"Dallas-Fort Worth-Arlington, TX",Metropolitan Statistical Area,A
+0648354,"Modesto city, California",CA,06,219215,06099,1.0,1,06099,33700,"Modesto, CA",Metropolitan Statistical Area,A
+1210275,"Cape Coral city, Florida",FL,12,215536,12071,1.0,1,12071,15980,"Cape Coral-Fort Myers, FL",Metropolitan Statistical Area,A
+0624680,"Fontana city, California",CA,06,214169,06071,1.0,1,06071,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+1921000,"Des Moines city, Iowa",IA,19,212421,19153,0.9984888499724603,2,19153;19181,19780,"Des Moines-West Des Moines, IA",Metropolitan Statistical Area,A
+0649270,"Moreno Valley city, California",CA,06,211666,06065,1.0,1,06065,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+3722920,"Fayetteville city, North Carolina",NC,37,210815,37051,1.0,1,37051,22180,"Fayetteville, NC",Metropolitan Statistical Area,A
+4845744,"McKinney city, Texas",TX,48,210600,48085,1.0,1,48085,19100,"Dallas-Fort Worth-Arlington, TX",Metropolitan Statistical Area,A
+3684000,"Yonkers city, New York",NY,36,209978,36119,1.0,1,36119,35620,"New York-Newark-Jersey City, NY-NJ",Metropolitan Statistical Area,A
+3663000,"Rochester city, New York",NY,36,208772,36055,1.0,1,36055,40380,"Rochester, NY",Metropolitan Statistical Area,A
+4967000,"Salt Lake City city, Utah",UT,49,208007,49035,1.0,1,49035,41620,"Salt Lake City-Murray, UT",Metropolitan Statistical Area,A
+2582000,"Worcester city, Massachusetts",MA,25,207055,25027,1.0,1,25027,49340,"Worcester, MA",Metropolitan Statistical Area,A
+1319000,"Columbus city, Georgia",GA,13,203711,13215,1.0,1,13215,17980,"Columbus, GA-AL",Metropolitan Statistical Area,A
+0541000,"Little Rock city, Arkansas",AR,05,203436,05119,1.0,1,05119,30780,"Little Rock-North Little Rock-Conway, AR",Metropolitan Statistical Area,A
+0150000,"Mobile city, Alabama",AL,01,203416,01097,1.0,1,01097,33660,"Mobile, AL",Metropolitan Statistical Area,A
+4803000,"Amarillo city, Texas",TX,48,201885,48381,0.5063823463853184,2,48381;48375,11100,"Amarillo, TX",Metropolitan Statistical Area,A
+4830464,"Grand Prairie city, Texas",TX,48,201883,48113,0.6338473274124121,3,48113;48439;48139,19100,"Dallas-Fort Worth-Arlington, TX",Metropolitan Statistical Area,A
+1270600,"Tallahassee city, Florida",FL,12,201875,12073,1.0,1,12073,45220,"Tallahassee, FL",Metropolitan Statistical Area,A
+1304204,"Augusta-Richmond County consolidated government (balance), Georgia",GA,13,201528,13245,1.0,1,13245,12260,"Augusta-Richmond County, GA-SC",Metropolitan Statistical Area,F
+4659020,"Sioux Falls city, South Dakota",SD,46,201469,46099,0.8087249154956841,2,46099;46083,43620,"Sioux Falls, SD-MN",Metropolitan Statistical Area,A
+0654652,"Oxnard city, California",CA,06,200928,06111,1.0,1,06111,37100,"Oxnard-Thousand Oaks-Ventura, CA",Metropolitan Statistical Area,A
+2053775,"Overland Park city, Kansas",KS,20,200306,20091,1.0,1,20091,28140,"Kansas City, MO-KS",Metropolitan Statistical Area,A
+2634000,"Grand Rapids city, Michigan",MI,26,198535,26081,1.0,1,26081,24340,"Grand Rapids-Wyoming-Kentwood, MI",Metropolitan Statistical Area,A
+0107000,"Birmingham city, Alabama",AL,01,198173,01073,0.9871829159370853,2,01073;01117,13820,"Birmingham, AL",Metropolitan Statistical Area,A
+0151000,"Montgomery city, Alabama",AL,01,197494,01101,1.0,1,01101,33860,"Montgomery, AL",Metropolitan Statistical Area,A
+0454050,"Peoria city, Arizona",AZ,04,196906,04013,1.0,2,04013;04025,38060,"Phoenix-Mesa-Chandler, AZ",Metropolitan Statistical Area,A
+5374060,"Vancouver city, Washington",WA,53,195300,53011,1.0,1,53011,38900,"Portland-Vancouver-Hillsboro, OR-WA",Metropolitan Statistical Area,A
+0636000,"Huntington Beach city, California",CA,06,195240,06059,1.0,1,06059,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+4740000,"Knoxville city, Tennessee",TN,47,195185,47093,1.0,1,47093,28940,"Knoxville, TN",Metropolitan Statistical Area,A
+4459000,"Providence city, Rhode Island",RI,44,191767,44007,1.0,1,44007,39300,"Providence-Warwick, RI-MA",Metropolitan Statistical Area,A
+0630000,"Glendale city, California",CA,06,190748,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+3901000,"Akron city, Ohio",OH,39,189247,39153,1.0,1,39153,10420,"Akron, OH",Metropolitan Statistical Area,A
+4810768,"Brownsville city, Texas",TX,48,189177,48061,1.0,1,48061,15180,"Brownsville-Harlingen, TX",Metropolitan Statistical Area,A
+0473000,"Tempe city, Arizona",AZ,04,188065,04013,1.0,1,04013,38060,"Phoenix-Mesa-Chandler, AZ",Metropolitan Statistical Area,A
+4714000,"Chattanooga city, Tennessee",TN,47,185783,47065,1.0,1,47065,16860,"Chattanooga, TN-GA",Metropolitan Statistical Area,A
+1224000,"Fort Lauderdale city, Florida",FL,12,185604,12011,1.0,1,12011,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+5156000,"Newport News city, Virginia",VA,51,184216,51700,1.0,1,51700,47260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",Metropolitan Statistical Area,A
+2270000,"Shreveport city, Louisiana",LA,22,180982,22017,0.9840757644406626,2,22017;22015,43340,"Shreveport-Bossier City, LA",Metropolitan Statistical Area,A
+0653896,"Ontario city, California",CA,06,180547,06071,1.0,1,06071,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+1703012,"Aurora city, Illinois",IL,17,179898,17089,0.6120857374734572,4,17089;17043;17197;17093,16980,"Chicago-Naperville-Elgin, IL-IN",Metropolitan Statistical Area,A
+4123850,"Eugene city, Oregon",OR,41,179591,41039,1.0,1,41039,21660,"Eugene-Springfield, OR",Metropolitan Statistical Area,A
+3710740,"Cary town, North Carolina",NC,37,179306,37183,0.9779092724169854,3,37183;37037;37063,39580,"Raleigh-Cary, NC",Metropolitan Statistical Area,A
+0622020,"Elk Grove city, California",CA,06,179155,06067,1.0,1,06067,40900,"Sacramento-Roseville-Folsom, CA",Metropolitan Statistical Area,A
+4164900,"Salem city, Oregon",OR,41,178865,41047,0.8313700276745031,2,41047;41053,41420,"Salem, OR",Metropolitan Statistical Area,A
+0670098,"Santa Rosa city, California",CA,06,177090,06097,1.0,1,06097,42220,"Santa Rosa-Petaluma, CA",Metropolitan Statistical Area,A
+4715160,"Clarksville city, Tennessee",TN,47,176456,47125,1.0,1,47125,17300,"Clarksville, TN-KY",Metropolitan Statistical Area,A
+0659451,"Rancho Cucamonga city, California",CA,06,175411,06071,1.0,1,06071,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+1255775,"Pembroke Pines city, Florida",FL,12,173194,12011,1.0,1,12011,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+0653322,"Oceanside city, California",CA,06,172242,06073,1.0,1,06073,41740,"San Diego-Chula Vista-Carlsbad, CA",Metropolitan Statistical Area,A
+0629000,"Garden Grove city, California",CA,06,170964,06059,1.0,1,06059,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+0827425,"Fort Collins city, Colorado",CO,08,170229,08069,1.0,1,08069,22660,"Fort Collins-Loveland, CO",Metropolitan Statistical Area,A
+2970000,"Springfield city, Missouri",MO,29,169954,29077,0.9998352495381103,2,29077;29043,44180,"Springfield, MO",Metropolitan Statistical Area,A
+0640130,"Lancaster city, California",CA,06,169169,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+0655156,"Palmdale city, California",CA,06,164634,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+0664224,"Salinas city, California",CA,06,161761,06053,1.0,1,06053,41500,"Salinas, CA",Metropolitan Statistical Area,A
+4751560,"Murfreesboro city, Tennessee",TN,47,161445,47149,1.0,1,47149,34980,"Nashville-Davidson--Murfreesboro--Franklin, TN",Metropolitan Statistical Area,A
+0616350,"Corona city, California",CA,06,159670,06065,1.0,1,06065,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+0633000,"Hayward city, California",CA,06,158801,06001,1.0,1,06001,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+3457000,"Paterson city, New Jersey",NJ,34,158735,34031,1.0,1,34031,35620,"New York-Newark-Jersey City, NY-NJ",Metropolitan Statistical Area,A
+4839148,"Killeen city, Texas",TX,48,158159,48027,1.0,1,48027,28660,"Killeen-Temple, TX",Metropolitan Statistical Area,A
+5101000,"Alexandria city, Virginia",VA,51,156976,51510,1.0,1,51510,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Metropolitan Statistical Area,A
+0843000,"Lakewood city, Colorado",CO,08,156583,08059,1.0,1,08059,19740,"Denver-Aurora-Centennial, CO",Metropolitan Statistical Area,A
+1349008,"Macon-Bibb County, Georgia",GA,13,156578,13021,1.0,1,13021,31420,"Macon-Bibb County, GA",Metropolitan Statistical Area,A
+0662938,"Roseville city, California",CA,06,155955,06061,1.0,1,06061,40900,"Sacramento-Roseville-Folsom, CA",Metropolitan Statistical Area,A
+2036000,"Kansas City city, Kansas",KS,20,155135,20209,1.0,1,20209,28140,"Kansas City, MO-KS",Metropolitan Statistical Area,A
+1232000,"Hollywood city, Florida",FL,12,155082,12011,1.0,1,12011,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+0471510,"Surprise city, Arizona",AZ,04,154948,04013,1.0,1,04013,38060,"Phoenix-Mesa-Chandler, AZ",Metropolitan Statistical Area,A
+2567000,"Springfield city, Massachusetts",MA,25,154749,25013,1.0,1,25013,44140,"Springfield, MA",Metropolitan Statistical Area,A
+4513330,"Charleston city, South Carolina",SC,45,154338,45019,0.8980808355686869,2,45019;45015,16700,"Charleston-North Charleston, SC",Metropolitan Statistical Area,A
+0677000,"Sunnyvale city, California",CA,06,154236,06085,1.0,1,06085,41940,"San Jose-Sunnyvale-Santa Clara, CA",Metropolitan Statistical Area,A
+4819972,"Denton city, Texas",TX,48,152866,48121,1.0,1,48121,19100,"Dallas-Fort Worth-Arlington, TX",Metropolitan Statistical Area,A
+5305210,"Bellevue city, Washington",WA,53,151847,53033,1.0,1,53033,42660,"Seattle-Tacoma-Bellevue, WA",Metropolitan Statistical Area,A
+1751622,"Naperville city, Illinois",IL,17,150692,17043,0.6571151753245029,2,17043;17197,16980,"Chicago-Naperville-Elgin, IL-IN",Metropolitan Statistical Area,A
+1738570,"Joliet city, Illinois",IL,17,150445,17197,0.9079131908670943,2,17197;17093,16980,"Chicago-Naperville-Elgin, IL-IN",Metropolitan Statistical Area,A
+0622804,"Escondido city, California",CA,06,149668,06073,1.0,1,06073,41740,"San Diego-Chula Vista-Carlsbad, CA",Metropolitan Statistical Area,A
+4856000,"Pasadena city, Texas",TX,48,149433,48201,1.0,1,48201,26420,"Houston-Pasadena-The Woodlands, TX",Metropolitan Statistical Area,A
+4847892,"Mesquite city, Texas",TX,48,149299,48113,0.9964701705972578,2,48113;48257,19100,"Dallas-Fort Worth-Arlington, TX",Metropolitan Statistical Area,A
+0908000,"Bridgeport city, Connecticut",CT,09,149153,09120,1.0,1,09120,14860,"Bridgeport-Stamford-Danbury, CT",Metropolitan Statistical Area,A
+0658072,"Pomona city, California",CA,06,147943,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+1369000,"Savannah city, Georgia",GA,13,147898,13051,1.0,1,13051,42340,"Savannah, GA",Metropolitan Statistical Area,A
+1765000,"Rockford city, Illinois",IL,17,147521,17201,1.0,2,17201;17141,40420,"Rockford, IL",Metropolitan Statistical Area,A
+2836000,"Jackson city, Mississippi",MS,28,146631,28049,0.9965491608186536,3,28049;28089;28121,27140,"Jackson, MS",Metropolitan Statistical Area,A
+3673000,"Syracuse city, New York",NY,36,146384,36067,1.0,1,36067,45060,"Syracuse, NY",Metropolitan Statistical Area,A
+1225175,"Gainesville city, Florida",FL,12,145702,12001,1.0,1,12001,23540,"Gainesville, FL",Metropolitan Statistical Area,A
+4845384,"McAllen city, Texas",TX,48,145385,48215,1.0,1,48215,32580,"McAllen-Edinburg-Mission, TX",Metropolitan Statistical Area,A
+2052575,"Olathe city, Kansas",KS,20,145057,20091,1.0,1,20091,28140,"Kansas City, MO-KS",Metropolitan Statistical Area,A
+0877290,"Thornton city, Colorado",CO,08,144187,08001,1.0,2,08001;08123,19740,"Denver-Aurora-Centennial, CO",Metropolitan Statistical Area,A
+0682954,"Visalia city, California",CA,06,143939,06107,1.0,1,06107,47300,"Visalia, CA",Metropolitan Statistical Area,A
+4876000,"Waco city, Texas",TX,48,143570,48309,1.0,1,48309,47380,"Waco, TX",Metropolitan Statistical Area,A
+0680000,"Torrance city, California",CA,06,142130,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+0628000,"Fullerton city, California",CA,06,140968,06059,1.0,1,06059,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+4516000,"Columbia city, South Carolina",SC,45,139643,45079,0.9970639416225661,2,45079;45063,17900,"Columbia, SC",Metropolitan Statistical Area,A
+1245975,"Miramar city, Florida",FL,12,138600,12011,1.0,1,12011,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+4983470,"West Valley City city, Utah",UT,49,138437,49035,1.0,1,49035,41620,"Salt Lake City-Murray, UT",Metropolitan Statistical Area,A
+0653980,"Orange city, California",CA,06,138266,06059,1.0,1,06059,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+2684000,"Warren city, Michigan",MI,26,137928,26099,1.0,1,26099,19820,"Detroit-Warren-Dearborn, MI",Metropolitan Statistical Area,A
+0682590,"Victorville city, California",CA,06,137627,06071,1.0,1,06071,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+5135000,"Hampton city, Virginia",VA,51,137557,51650,1.0,1,51650,47260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",Metropolitan Statistical Area,A
+3421000,"Elizabeth city, New Jersey",NJ,34,137302,34039,1.0,1,34039,35620,"New York-Newark-Jersey City, NY-NJ",Metropolitan Statistical Area,A
+1912000,"Cedar Rapids city, Iowa",IA,19,137264,19113,1.0,1,19113,16300,"Cedar Rapids, IA",Metropolitan Statistical Area,A
+0973000,"Stamford city, Connecticut",CT,09,137144,09190,1.0,1,09190,14860,"Bridgeport-Stamford-Danbury, CT",Metropolitan Statistical Area,A
+0656000,"Pasadena city, California",CA,06,136969,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+4848072,"Midland city, Texas",TX,48,136640,48329,1.0,2,48329;48317,33260,"Midland, TX",Metropolitan Statistical Area,A
+3921000,"Dayton city, Ohio",OH,39,136579,39113,1.0,2,39113;39057,19430,"Dayton-Kettering-Beavercreek, OH",Metropolitan Statistical Area,A
+1214400,"Coral Springs city, Florida",FL,12,136103,12011,1.0,1,12011,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+5335415,"Kent city, Washington",WA,53,135603,53033,1.0,1,53033,42660,"Seattle-Tacoma-Bellevue, WA",Metropolitan Statistical Area,A
+0952000,"New Haven city, Connecticut",CT,09,134349,09170,1.0,1,09170,35300,"New Haven, CT",Metropolitan Statistical Area,A
+4813024,"Carrollton city, Texas",TX,48,133740,48121,0.6171078211455062,3,48121;48113;48085,19100,"Dallas-Fort Worth-Arlington, TX",Metropolitan Statistical Area,A
+2676460,"Sterling Heights city, Michigan",MI,26,133573,26099,1.0,1,26099,19820,"Detroit-Warren-Dearborn, MI",Metropolitan Statistical Area,A
+3825700,"Fargo city, North Dakota",ND,38,131627,38017,1.0,1,38017,22020,"Fargo, ND-MN",Metropolitan Statistical Area,A
+4842508,"Lewisville city, Texas",TX,48,131080,48121,0.9900289899298138,2,48121;48113,19100,"Dallas-Fort Worth-Arlington, TX",Metropolitan Statistical Area,A
+0669084,"Santa Clara city, California",CA,06,130256,06085,1.0,1,06085,41940,"San Jose-Sunnyvale-Santa Clara, CA",Metropolitan Statistical Area,A
+1652120,"Meridian city, Idaho",ID,16,130138,16001,1.0,1,16001,14260,"Boise City, ID",Metropolitan Statistical Area,A
+1254000,"Palm Bay city, Florida",FL,12,130132,12009,1.0,1,12009,37340,"Palm Bay-Melbourne-Titusville, FL",Metropolitan Statistical Area,A
+4052500,"Norman city, Oklahoma",OK,40,129672,40027,1.0,1,40027,36420,"Oklahoma City, OK",Metropolitan Statistical Area,A
+2915670,"Columbia city, Missouri",MO,29,128548,29019,1.0,1,29019,17860,"Columbia, MO",Metropolitan Statistical Area,A
+4801000,"Abilene city, Texas",TX,48,128053,48441,0.95287888608623,2,48441;48253,10180,"Abilene, TX",Metropolitan Statistical Area,A
+4863500,"Round Rock city, Texas",TX,48,127786,48491,0.9840671122032147,2,48491;48453,12420,"Austin-Round Rock-San Marcos, TX",Metropolitan Statistical Area,A
+4856348,"Pearland city, Texas",TX,48,127514,48039,0.889321956804743,3,48039;48201;48157,26420,"Houston-Pasadena-The Woodlands, TX",Metropolitan Statistical Area,A
+1303440,"Athens-Clarke County unified government (balance), Georgia",GA,13,127345,13059,1.0,1,13059,12020,"Athens-Clarke County, GA",Metropolitan Statistical Area,F
+4202000,"Allentown city, Pennsylvania",PA,42,125976,42077,1.0,1,42077,10900,"Allentown-Bethlehem-Easton, PA-NJ",Metropolitan Statistical Area,A
+2071000,"Topeka city, Kansas",KS,20,125786,20177,1.0,1,20177,45820,"Topeka, KS",Metropolitan Statistical Area,A
+0672016,"Simi Valley city, California",CA,06,125634,06111,1.0,1,06111,37100,"Oxnard-Thousand Oaks-Ventura, CA",Metropolitan Statistical Area,A
+0678582,"Thousand Oaks city, California",CA,06,125205,06111,1.0,1,06111,37100,"Oxnard-Thousand Oaks-Ventura, CA",Metropolitan Statistical Area,A
+0614218,"Clovis city, California",CA,06,124725,06019,1.0,1,06019,23420,"Fresno, CA",Metropolitan Statistical Area,A
+4815976,"College Station city, Texas",TX,48,124570,48041,1.0,1,48041,17780,"College Station-Bryan, TX",Metropolitan Statistical Area,A
+0681666,"Vallejo city, California",CA,06,124268,06095,1.0,1,06095,46700,"Vallejo, CA",Metropolitan Statistical Area,A
+0616000,"Concord city, California",CA,06,124035,06013,1.0,1,06013,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+0803455,"Arvada city, Colorado",CO,08,122634,08059,0.9769313567199961,2,08059;08001,19740,"Denver-Aurora-Centennial, CO",Metropolitan Statistical Area,A
+2754880,"Rochester city, Minnesota",MN,27,122330,27109,1.0,1,27109,40340,"Rochester, MN",Metropolitan Statistical Area,A
+1276600,"West Palm Beach city, Florida",FL,12,122290,12099,1.0,1,12099,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+2603000,"Ann Arbor city, Michigan",MI,26,122036,26161,1.0,1,26161,11460,"Ann Arbor, MI",Metropolitan Statistical Area,A
+2935000,"Independence city, Missouri",MO,29,121740,29095,1.0,2,29095;29047,28140,"Kansas City, MO-KS",Metropolitan Statistical Area,A
+2240735,"Lafayette city, Louisiana",LA,22,121715,22055,1.0,1,22055,29180,"Lafayette, LA",Metropolitan Statistical Area,B
+0937000,"Hartford city, Connecticut",CT,09,121127,09110,1.0,1,09110,25540,"Hartford-West Hartford-East Hartford, CT",Metropolitan Statistical Area,A
+3774440,"Wilmington city, North Carolina",NC,37,120805,37129,1.0,1,37129,48900,"Wilmington, NC",Metropolitan Statistical Area,A
+0623182,"Fairfield city, California",CA,06,120785,06095,1.0,1,06095,46700,"Vallejo, CA",Metropolitan Statistical Area,A
+0606000,"Berkeley city, California",CA,06,120257,06001,1.0,1,06001,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+1238250,"Lakeland city, Florida",FL,12,119961,12105,1.0,1,12105,29460,"Lakeland-Winter Haven, FL",Metropolitan Statistical Area,A
+4550875,"North Charleston city, South Carolina",SC,45,119913,45019,0.7543302227448233,3,45019;45035;45015,16700,"Charleston-North Charleston, SC",Metropolitan Statistical Area,A
+3006550,"Billings city, Montana",MT,30,119434,30111,1.0,1,30111,13740,"Billings, MT",Metropolitan Statistical Area,A
+2511000,"Cambridge city, Massachusetts",MA,25,118796,25017,1.0,1,25017,14460,"Boston-Cambridge-Newton, MA-NH",Metropolitan Statistical Area,A
+4861796,"Richardson city, Texas",TX,48,118731,48113,0.640818320404949,2,48113;48085,19100,"Dallas-Fort Worth-Arlington, TX",Metropolitan Statistical Area,A
+2537000,"Lowell city, Massachusetts",MA,25,118368,25017,1.0,1,25017,14460,"Boston-Cambridge-Newton, MA-NH",Metropolitan Statistical Area,A
+4009050,"Broken Arrow city, Oklahoma",OK,40,118180,40143,0.8168894906075478,2,40143;40145,46140,"Tulsa, OK",Metropolitan Statistical Area,A
+1212875,"Clearwater city, Florida",FL,12,117247,12103,1.0,1,12103,45300,"Tampa-St. Petersburg-Clearwater, FL",Metropolitan Statistical Area,A
+4982950,"West Jordan city, Utah",UT,49,116692,49035,1.0,1,49035,41620,"Salt Lake City-Murray, UT",Metropolitan Statistical Area,A
+0602252,"Antioch city, California",CA,06,116477,06013,1.0,1,06013,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+3731400,"High Point city, North Carolina",NC,37,116245,37081,0.9399027915179148,4,37081;37057;37067;37151,24660,"Greensboro-High Point, NC",Metropolitan Statistical Area,A
+4841980,"League City city, Texas",TX,48,116215,48167,0.978049305167147,2,48167;48201,26420,"Houston-Pasadena-The Woodlands, TX",Metropolitan Statistical Area,A
+1822000,"Evansville city, Indiana",IN,18,116116,18163,1.0,1,18163,21780,"Evansville, IN",Metropolitan Statistical Area,A
+3345140,"Manchester city, New Hampshire",NH,33,115643,33011,1.0,1,33011,31700,"Manchester-Nashua, NH",Metropolitan Statistical Area,A
+0660620,"Richmond city, California",CA,06,115505,06013,1.0,1,06013,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+0883835,"Westminster city, Colorado",CO,08,115484,08001,0.6081708288594091,2,08001;08059,19740,"Denver-Aurora-Centennial, CO",Metropolitan Statistical Area,A
+4853388,"Odessa city, Texas",TX,48,115322,48135,0.9654619240040929,2,48135;48329,36220,"Odessa, TX",Metropolitan Statistical Area,A
+1723074,"Elgin city, Illinois",IL,17,114934,17089,0.7886961212521969,2,17089;17031,16980,"Chicago-Naperville-Elgin, IL-IN",Metropolitan Statistical Area,A
+0980000,"Waterbury city, Connecticut",CT,09,114869,09140,1.0,1,09140,47930,"Waterbury-Shelton, CT",Metropolitan Statistical Area,A
+4962470,"Provo city, Utah",UT,49,114766,49049,1.0,1,49049,39340,"Provo-Orem-Lehi, UT",Metropolitan Statistical Area,A
+0611194,"Carlsbad city, California",CA,06,114373,06073,1.0,1,06073,41740,"San Diego-Chula Vista-Carlsbad, CA",Metropolitan Statistical Area,A
+3539380,"Las Cruces city, New Mexico",NM,35,114197,35013,1.0,1,35013,29740,"Las Cruces, NM",Metropolitan Statistical Area,A
+1258050,"Pompano Beach city, Florida",FL,12,114147,12011,1.0,1,12011,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+1772000,"Springfield city, Illinois",IL,17,113330,17167,1.0,1,17167,44100,"Springfield, IL",Metropolitan Statistical Area,A
+4807000,"Beaumont city, Texas",TX,48,113279,48245,1.0,1,48245,13140,"Beaumont-Port Arthur, TX",Metropolitan Statistical Area,A
+1245060,"Miami Gardens city, Florida",FL,12,113177,12086,1.0,1,12086,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+2646000,"Lansing city, Michigan",MI,26,113023,26065,0.9553188289109297,3,26065;26045;26037,29620,"Lansing-East Lansing, MI",Metropolitan Statistical Area,A
+4131250,"Gresham city, Oregon",OR,41,112378,41051,1.0,1,41051,38900,"Portland-Vancouver-Hillsboro, OR-WA",Metropolitan Statistical Area,A
+1759000,"Peoria city, Illinois",IL,17,112169,17143,1.0,1,17143,37900,"Peoria, IL",Metropolitan Statistical Area,A
+0650076,"Murrieta city, California",CA,06,112064,06065,1.0,1,06065,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+5322640,"Everett city, Washington",WA,53,111845,53061,1.0,1,53061,42660,"Seattle-Tacoma-Bellevue, WA",Metropolitan Statistical Area,A
+0862000,"Pueblo city, Colorado",CO,08,111561,08101,1.0,1,08101,39380,"Pueblo, CO",Metropolitan Statistical Area,A
+0678120,"Temecula city, California",CA,06,111167,06065,1.0,1,06065,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+0177256,"Tuscaloosa city, Alabama",AL,01,111038,01125,1.0,1,01125,46220,"Tuscaloosa, AL",Metropolitan Statistical Area,A
+0619766,"Downey city, California",CA,06,110939,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+0832155,"Greeley city, Colorado",CO,08,110806,08123,1.0,1,08123,24540,"Greeley, CO",Metropolitan Statistical Area,A
+1372122,"South Fulton city, Georgia",GA,13,110471,13121,1.0,1,13121,12060,"Atlanta-Sandy Springs-Roswell, GA",Metropolitan Statistical Area,A
+0669196,"Santa Maria city, California",CA,06,110462,06083,1.0,1,06083,42200,"Santa Maria-Santa Barbara, CA",Metropolitan Statistical Area,A
+0616532,"Costa Mesa city, California",CA,06,110330,06059,1.0,1,06059,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+1656260,"Nampa city, Idaho",ID,16,110319,16027,1.0,1,16027,14260,"Boise City, ID",Metropolitan Statistical Area,A
+0646842,"Menifee city, California",CA,06,110305,06065,1.0,1,06065,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+4801924,"Allen city, Texas",TX,48,110265,48085,1.0,1,48085,19100,"Dallas-Fort Worth-Arlington, TX",Metropolitan Statistical Area,A
+3268400,"Sparks city, Nevada",NV,32,110024,32031,1.0,1,32031,39900,"Reno, NV",Metropolitan Statistical Area,A
+4870808,"Sugar Land city, Texas",TX,48,110016,48157,1.0,1,48157,26420,"Houston-Pasadena-The Woodlands, TX",Metropolitan Statistical Area,A
+0665042,"San Buenaventura (Ventura) city, California",CA,06,109857,06111,1.0,1,06111,37100,"Oxnard-Thousand Oaks-Ventura, CA",Metropolitan Statistical Area,A
+4874144,"Tyler city, Texas",TX,48,109215,48423,1.0,1,48423,46340,"Tyler, TX",Metropolitan Statistical Area,A
+3714100,"Concord city, North Carolina",NC,37,108719,37025,1.0,2,37025;37119,16740,"Charlotte-Concord-Gastonia, NC-SC",Metropolitan Statistical Area,A
+3563460,"Rio Rancho city, New Mexico",NM,35,108515,35043,1.0,2,35043;35001,10740,"Albuquerque, NM",Metropolitan Statistical Area,A
+1216475,"Davie town, Florida",FL,12,108346,12011,1.0,1,12011,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+4134100,"Hillsboro city, Oregon",OR,41,108231,41067,1.0,1,41067,38900,"Portland-Vancouver-Hillsboro, OR-WA",Metropolitan Statistical Area,A
+0812815,"Centennial city, Colorado",CO,08,108201,08005,1.0,1,08005,19740,"Denver-Aurora-Centennial, CO",Metropolitan Statistical Area,A
+0428380,"Goodyear city, Arizona",AZ,04,107645,04013,1.0,1,04013,38060,"Phoenix-Mesa-Chandler, AZ",Metropolitan Statistical Area,A
+2621000,"Dearborn city, Michigan",MI,26,107423,26163,1.0,1,26163,19820,"Detroit-Warren-Dearborn, MI",Metropolitan Statistical Area,A
+1368516,"Sandy Springs city, Georgia",GA,13,107087,13121,1.0,1,13121,12060,"Atlanta-Sandy Springs-Roswell, GA",Metropolitan Statistical Area,A
+0684200,"West Covina city, California",CA,06,107037,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+0637692,"Jurupa Valley city, California",CA,06,107011,06065,1.0,1,06065,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+0807850,"Boulder city, Colorado",CO,08,106433,08013,1.0,1,08013,14500,"Boulder, CO",Metropolitan Statistical Area,A
+5367167,"Spokane Valley city, Washington",WA,53,106365,53063,1.0,1,53063,44060,"Spokane-Spokane Valley, WA",Metropolitan Statistical Area,A
+5531000,"Green Bay city, Wisconsin",WI,55,106253,55009,1.0,1,55009,24580,"Green Bay, WI",Metropolitan Statistical Area,A
+0622230,"El Monte city, California",CA,06,106109,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+2509000,"Brockton city, Massachusetts",MA,25,105386,25023,1.0,1,25023,14460,"Boston-Cambridge-Newton, MA-NH",Metropolitan Statistical Area,A
+5357745,"Renton city, Washington",WA,53,105317,53033,1.0,1,53033,42660,"Seattle-Tacoma-Bellevue, WA",Metropolitan Statistical Area,A
+0407940,"Buckeye city, Arizona",AZ,04,104923,04013,1.0,1,04013,38060,"Phoenix-Mesa-Chandler, AZ",Metropolitan Statistical Area,A
+4850820,"New Braunfels city, Texas",TX,48,104643,48091,0.7719866594038779,2,48091;48187,41700,"San Antonio-New Braunfels, TX",Metropolitan Statistical Area,A
+0636546,"Inglewood city, California",CA,06,104569,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+4822660,"Edinburg city, Texas",TX,48,104550,48215,1.0,1,48215,32580,"McAllen-Edinburg-Mission, TX",Metropolitan Statistical Area,A
+0608954,"Burbank city, California",CA,06,104546,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+0621712,"El Cajon city, California",CA,06,104449,06073,1.0,1,06073,41740,"San Diego-Chula Vista-Carlsbad, CA",Metropolitan Statistical Area,A
+0660466,"Rialto city, California",CA,06,104143,06071,1.0,1,06071,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+2941348,"Lee's Summit city, Missouri",MO,29,103656,29095,0.9738751254148337,2,29095;29037,28140,"Kansas City, MO-KS",Metropolitan Statistical Area,A
+4105800,"Bend city, Oregon",OR,41,103390,41017,1.0,1,41017,13460,"Bend, OR",Metropolitan Statistical Area,A
+0668252,"San Mateo city, California",CA,06,103105,06081,1.0,1,06081,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+1871000,"South Bend city, Indiana",IN,18,103085,18141,1.0,1,18141,43780,"South Bend-Mishawaka, IN-MI",Metropolitan Statistical Area,A
+0681554,"Vacaville city, California",CA,06,102596,06095,1.0,1,06095,46700,"Vallejo, CA",Metropolitan Statistical Area,A
+4879000,"Wichita Falls city, Texas",TX,48,102581,48485,1.0,2,48485;48077,48660,"Wichita Falls, TX",Metropolitan Statistical Area,A
+4816432,"Conroe city, Texas",TX,48,102360,48339,1.0,1,48339,26420,"Houston-Pasadena-The Woodlands, TX",Metropolitan Statistical Area,A
+1823278,"Fishers city, Indiana",IN,18,102337,18057,1.0,1,18057,26900,"Indianapolis-Carmel-Greenwood, IN",Metropolitan Statistical Area,A
+0613014,"Chico city, California",CA,06,102188,06007,1.0,1,06007,17020,"Chico, CA",Metropolitan Statistical Area,A
+2555745,"Quincy city, Massachusetts",MA,25,102114,25021,1.0,1,25021,14460,"Boston-Cambridge-Newton, MA-NH",Metropolitan Statistical Area,A
+4965330,"St. George city, Utah",UT,49,101995,49053,1.0,1,49053,41100,"St. George, UT",Metropolitan Statistical Area,A
+0617918,"Daly City city, California",CA,06,101964,06081,1.0,1,06081,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+2537490,"Lynn city, Massachusetts",MA,25,101709,25009,1.0,1,25009,14460,"Boston-Cambridge-Newton, MA-NH",Metropolitan Statistical Area,A
+1810342,"Carmel city, Indiana",IN,18,101651,18057,1.0,1,18057,26900,"Indianapolis-Carmel-Greenwood, IN",Metropolitan Statistical Area,A
+2545000,"New Bedford city, Massachusetts",MA,25,100998,25005,1.0,1,25005,39300,"Providence-Warwick, RI-MA",Metropolitan Statistical Area,A
+1919000,"Davenport city, Iowa",IA,19,100913,19163,1.0,1,19163,19340,"Davenport-Moline-Rock Island, IA-IL",Metropolitan Statistical Area,A
+0633434,"Hesperia city, California",CA,06,100775,06071,1.0,1,06071,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+3601000,"Albany city, New York",NY,36,100492,36001,1.0,1,36001,10580,"Albany-Schenectady-Troy, NY",Metropolitan Statistical Area,A
+1207300,"Boca Raton city, Florida",FL,12,100234,12099,1.0,1,12099,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+0485540,"Yuma city, Arizona",AZ,04,100139,04027,1.0,1,04027,49740,"Yuma, AZ",Metropolitan Statistical Area,A
+0652526,"Norwalk city, California",CA,06,99789,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+4864472,"San Angelo city, Texas",TX,48,99674,48451,1.0,1,48451,41660,"San Angelo, TX",Metropolitan Statistical Area,A
+5323515,"Federal Way city, Washington",WA,53,99493,53033,1.0,1,53033,42660,"Seattle-Tacoma-Bellevue, WA",Metropolitan Statistical Area,A
+0845970,"Longmont city, Colorado",CO,08,99406,08013,0.9865299881294891,2,08013;08123,14500,"Boulder, CO",Metropolitan Statistical Area,A
+5539225,"Kenosha city, Wisconsin",WI,55,99372,55059,1.0,1,55059,28450,"Kenosha, WI",Metropolitan Statistical Area,A
+0523290,"Fayetteville city, Arkansas",AR,05,99319,05143,1.0,1,05143,22220,"Fayetteville-Springdale-Rogers, AR",Metropolitan Statistical Area,A
+0682996,"Vista city, California",CA,06,99114,06073,1.0,1,06073,41740,"San Diego-Chula Vista-Carlsbad, CA",Metropolitan Statistical Area,A
+5176432,"Suffolk city, Virginia",VA,51,98796,51800,1.0,1,51800,47260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",Metropolitan Statistical Area,A
+5168000,"Roanoke city, Virginia",VA,51,98355,51770,1.0,1,51770,40220,"Roanoke, VA",Metropolitan Statistical Area,A
+1254200,"Palm Coast city, Florida",FL,12,98258,12035,1.0,1,12035,19660,"Deltona-Daytona Beach-Ormond Beach, FL",Metropolitan Statistical Area,A
+1269700,"Sunrise city, Florida",FL,12,97918,12011,1.0,1,12011,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+4105350,"Beaverton city, Oregon",OR,41,97812,41067,1.0,1,41067,38900,"Portland-Vancouver-Hillsboro, OR-WA",Metropolitan Statistical Area,A
+1217200,"Deltona city, Florida",FL,12,97334,12127,1.0,1,12127,19660,"Deltona-Daytona Beach-Ormond Beach, FL",Metropolitan Statistical Area,A
+5164000,"Portsmouth city, Virginia",VA,51,97190,51740,1.0,1,51740,47260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",Metropolitan Statistical Area,A
+4957300,"Orem city, Utah",UT,49,97182,49049,1.0,1,49049,39340,"Provo-Orem-Lehi, UT",Metropolitan Statistical Area,A
+0680238,"Tracy city, California",CA,06,96966,06077,1.0,1,06077,44700,"Stockton-Lodi, CA",Metropolitan Statistical Area,A
+5380010,"Yakima city, Washington",WA,53,96961,53077,1.0,1,53077,49420,"Yakima, WA",Metropolitan Statistical Area,A
+4023200,"Edmond city, Oklahoma",OK,40,96825,40109,1.0,1,40109,36420,"Oklahoma City, OK",Metropolitan Statistical Area,A
+1257425,"Plantation city, Florida",FL,12,96293,12011,1.0,1,12011,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+2038900,"Lawrence city, Kansas",KS,20,96051,20045,1.0,1,20045,29940,"Lawrence, KS",Metropolitan Statistical Area,A
+4263624,"Reading city, Pennsylvania",PA,42,95242,42011,1.0,1,42011,39740,"Reading, PA",Metropolitan Statistical Area,A
+1224125,"Fort Myers city, Florida",FL,12,95051,12071,1.0,1,12071,15980,"Cape Coral-Fort Myers, FL",Metropolitan Statistical Area,A
+0668196,"San Marcos city, California",CA,06,94882,06073,1.0,1,06073,41740,"San Diego-Chula Vista-Carlsbad, CA",Metropolitan Statistical Area,A
+3702140,"Asheville city, North Carolina",NC,37,94535,37021,1.0,1,37021,11700,"Asheville, NC",Metropolitan Statistical Area,A
+4967440,"Sandy city, Utah",UT,49,94291,49035,1.0,1,49035,41620,"Salt Lake City-Murray, UT",Metropolitan Statistical Area,A
+2523000,"Fall River city, Massachusetts",MA,25,94082,25005,1.0,1,25005,39300,"Providence-Warwick, RI-MA",Metropolitan Statistical Area,A
+4548535,"Mount Pleasant town, South Carolina",SC,45,93993,45019,1.0,1,45019,16700,"Charleston-North Charleston, SC",Metropolitan Statistical Area,A
+2649000,"Livonia city, Michigan",MI,26,93851,26163,1.0,1,26163,19820,"Detroit-Warren-Dearborn, MI",Metropolitan Statistical Area,A
+4224000,"Erie city, Pennsylvania",PA,42,93850,42049,1.0,1,42049,21500,"Erie, PA",Metropolitan Statistical Area,A
+2954074,"O'Fallon city, Missouri",MO,29,93801,29183,1.0,1,29183,41180,"St. Louis, MO-IL",Metropolitan Statistical Area,A
+5305280,"Bellingham city, Washington",WA,53,93438,53073,1.0,1,53073,13380,"Bellingham, WA",Metropolitan Statistical Area,A
+0659920,"Redding city, California",CA,06,93409,06089,1.0,1,06089,39820,"Redding, CA",Metropolitan Statistical Area,A
+0611530,"Carson city, California",CA,06,92871,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+3728080,"Greenville city, North Carolina",NC,37,92857,37147,1.0,1,37147,24780,"Greenville, NC",Metropolitan Statistical Area,A
+0615044,"Compton city, California",CA,06,92698,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+0613210,"Chino city, California",CA,06,92652,06071,1.0,1,06071,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+0135896,"Hoover city, Alabama",AL,01,92642,01073,0.7069363787483,2,01073;01117,13820,"Birmingham, AL",Metropolitan Statistical Area,A
+1367284,"Roswell city, Georgia",GA,13,92621,13121,1.0,2,13121;13067,12060,"Atlanta-Sandy Springs-Roswell, GA",Metropolitan Statistical Area,A
+5335940,"Kirkland city, Washington",WA,53,92621,53033,1.0,1,53033,42660,"Seattle-Tacoma-Bellevue, WA",Metropolitan Statistical Area,A
+0404720,"Avondale city, Arizona",AZ,04,92477,04013,1.0,1,04013,38060,"Phoenix-Mesa-Chandler, AZ",Metropolitan Statistical Area,A
+0955990,"Norwalk city, Connecticut",CT,09,92187,09190,1.0,1,09190,14860,"Bridgeport-Stamford-Danbury, CT",Metropolitan Statistical Area,A
+0648256,"Mission Viejo city, California",CA,06,92151,06059,1.0,1,06059,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+0646898,"Merced city, California",CA,06,91953,06047,1.0,1,06047,32900,"Merced, CA",Metropolitan Statistical Area,A
+0636448,"Indio city, California",CA,06,91950,06065,1.0,1,06065,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+0673080,"South Gate city, California",CA,06,91483,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+0633182,"Hemet city, California",CA,06,91326,06065,1.0,1,06065,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+3350260,"Nashua city, New Hampshire",NH,33,91294,33011,1.0,1,33011,31700,"Manchester-Nashua, NH",Metropolitan Statistical Area,A
+0670000,"Santa Monica city, California",CA,06,91169,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+4041850,"Lawton city, Oklahoma",OK,40,90595,40031,1.0,1,40031,30020,"Lawton, OK",Metropolitan Statistical Area,A
+3474000,"Trenton city, New Jersey",NJ,34,90338,34021,1.0,1,34021,45940,"Trenton-Princeton, NJ",Metropolitan Statistical Area,A
+1712385,"Champaign city, Illinois",IL,17,89996,17019,1.0,1,17019,16580,"Champaign-Urbana, IL",Metropolitan Statistical Area,A
+0684550,"Westminster city, California",CA,06,89860,06059,1.0,1,06059,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+0524550,"Fort Smith city, Arkansas",AR,05,89805,05131,1.0,1,05131,22900,"Fort Smith, AR-OK",Metropolitan Statistical Area,A
+4872176,"Temple city, Texas",TX,48,89602,48027,1.0,1,48027,28660,"Killeen-Temple, TX",Metropolitan Statistical Area,A
+3413690,"Clifton city, New Jersey",NJ,34,89379,34031,1.0,1,34031,35620,"New York-Newark-Jersey City, NY-NJ",Metropolitan Statistical Area,A
+1779293,"Waukegan city, Illinois",IL,17,89076,17097,1.0,1,17097,16980,"Chicago-Naperville-Elgin, IL-IN",Metropolitan Statistical Area,A
+2545560,"Newton city, Massachusetts",MA,25,89044,25017,1.0,1,25017,14460,"Boston-Cambridge-Newton, MA-NH",Metropolitan Statistical Area,A
+0645484,"Manteca city, California",CA,06,89043,06077,1.0,1,06077,44700,"Stockton-Lodi, CA",Metropolitan Statistical Area,A
+3570500,"Santa Fe city, New Mexico",NM,35,89019,35049,1.0,1,35049,42140,"Santa Fe, NM",Metropolitan Statistical Area,A
+2534550,"Lawrence city, Massachusetts",MA,25,88736,25009,1.0,1,25009,14460,"Boston-Cambridge-Newton, MA-NH",Metropolitan Statistical Area,A
+2706616,"Bloomington city, Minnesota",MN,27,88665,27053,1.0,1,27053,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",Metropolitan Statistical Area,A
+0566080,"Springdale city, Arkansas",AR,05,88160,05143,0.8626361161524501,2,05143;05007,22220,"Fayetteville-Springdale-Rogers, AR",Metropolitan Statistical Area,A
+1216725,"Deerfield Beach city, Florida",FL,12,88093,12011,1.0,1,12011,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+4810912,"Bryan city, Texas",TX,48,87939,48041,1.0,1,48041,17780,"College Station-Bryan, TX",Metropolitan Statistical Area,A
+2680700,"Troy city, Michigan",MI,26,87898,26125,1.0,1,26125,19820,"Detroit-Warren-Dearborn, MI",Metropolitan Statistical Area,A
+0668084,"San Leandro city, California",CA,06,87826,06001,1.0,1,06001,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+0669070,"Santa Barbara city, California",CA,06,87779,06083,1.0,1,06083,42200,"Santa Maria-Santa Barbara, CA",Metropolitan Statistical Area,A
+4955980,"Ogden city, Utah",UT,49,87413,49057,1.0,1,49057,36260,"Ogden, UT",Metropolitan Statistical Area,A
+0918430,"Danbury city, Connecticut",CT,09,87263,09190,1.0,1,09190,14860,"Bridgeport-Stamford-Danbury, CT",Metropolitan Statistical Area,A
+4727740,"Franklin city, Tennessee",TN,47,87133,47187,1.0,1,47187,34980,"Nashville-Davidson--Murfreesboro--Franklin, TN",Metropolitan Statistical Area,A
+2717000,"Duluth city, Minnesota",MN,27,87093,27137,1.0,1,27137,20260,"Duluth, MN-WI",Metropolitan Statistical Area,A
+4848768,"Mission city, Texas",TX,48,87038,48215,1.0,1,48215,32580,"McAllen-Edinburg-Mission, TX",Metropolitan Statistical Area,A
+0613588,"Citrus Heights city, California",CA,06,86995,06067,1.0,1,06067,40900,"Sacramento-Roseville-Folsom, CA",Metropolitan Statistical Area,A
+1243975,"Melbourne city, Florida",FL,12,86576,12009,1.0,1,12009,37340,"Palm Bay-Melbourne-Titusville, FL",Metropolitan Statistical Area,A
+4147000,"Medford city, Oregon",OR,41,86315,41029,1.0,1,41029,32780,"Medford, OR",Metropolitan Statistical Area,A
+0639496,"Lake Forest city, California",CA,06,86281,06059,1.0,1,06059,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+0685292,"Whittier city, California",CA,06,86165,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+1973335,"Sioux City city, Iowa",IA,19,86101,19193,1.0,2,19193;19149,43580,"Sioux City, IA-NE-SD",Metropolitan Statistical Area,A
+4829336,"Georgetown city, Texas",TX,48,85999,48491,1.0,1,48491,12420,"Austin-Round Rock-San Marcos, TX",Metropolitan Statistical Area,A
+0668378,"San Ramon city, California",CA,06,85993,06013,1.0,1,06013,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+5303180,"Auburn city, Washington",WA,53,85676,53033,0.8853821373546851,2,53033;53053,42660,"Seattle-Tacoma-Bellevue, WA",Metropolitan Statistical Area,A
+0641992,"Livermore city, California",CA,06,85522,06001,1.0,1,06001,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+5335275,"Kennewick city, Washington",WA,53,85295,53005,1.0,1,53005,28420,"Kennewick-Richland, WA",Metropolitan Statistical Area,A
+4806128,"Baytown city, Texas",TX,48,85205,48201,0.9423390646088845,2,48201;48071,26420,"Houston-Pasadena-The Woodlands, TX",Metropolitan Statistical Area,A
+0632548,"Hawthorne city, California",CA,06,85191,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+4944320,"Lehi city, Utah",UT,49,85173,49049,1.0,1,49049,39340,"Provo-Orem-Lehi, UT",Metropolitan Statistical Area,A
+1249675,"North Port city, Florida",FL,12,84605,12115,1.0,1,12115,35840,"North Port-Bradenton-Sarasota, FL",Metropolitan Statistical Area,A
+0624638,"Folsom city, California",CA,06,83916,06067,1.0,1,06067,40900,"Sacramento-Roseville-Folsom, CA",Metropolitan Statistical Area,A
+2707966,"Brooklyn Park city, Minnesota",MN,27,83876,27053,1.0,1,27053,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",Metropolitan Statistical Area,A
+0651182,"Newport Beach city, California",CA,06,83845,06059,1.0,1,06059,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+0649670,"Mountain View city, California",CA,06,83732,06085,1.0,1,06085,41940,"San Jose-Sunnyvale-Santa Clara, CA",Metropolitan Statistical Area,A
+2686000,"Westland city, Michigan",MI,26,83633,26163,1.0,1,26163,19820,"Detroit-Warren-Dearborn, MI",Metropolitan Statistical Area,A
+2627440,"Farmington Hills city, Michigan",MI,26,83515,26125,1.0,1,26125,19820,"Detroit-Warren-Dearborn, MI",Metropolitan Statistical Area,A
+2430325,"Frederick city, Maryland",MD,24,83395,24021,1.0,1,24021,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Metropolitan Statistical Area,A
+4943660,"Layton city, Utah",UT,49,83286,49011,1.0,1,49011,36260,"Ogden, UT",Metropolitan Statistical Area,A
+4419180,"Cranston city, Rhode Island",RI,44,83250,44007,1.0,1,44007,39300,"Providence-Warwick, RI-MA",Metropolitan Statistical Area,A
+4474300,"Warwick city, Rhode Island",RI,44,83175,44003,1.0,1,44003,39300,"Providence-Warwick, RI-MA",Metropolitan Statistical Area,A
+1380508,"Warner Robins city, Georgia",GA,13,82990,13153,0.9932280997710567,2,13153;13225,47580,"Warner Robins, GA",Metropolitan Statistical Area,A
+4843888,"Longview city, Texas",TX,48,82923,48183,0.9683803046199486,2,48183;48203,30980,"Longview, TX",Metropolitan Statistical Area,A
+3725580,"Gastonia city, North Carolina",NC,37,82884,37071,1.0,1,37071,16740,"Charlotte-Concord-Gastonia, NC-SC",Metropolitan Statistical Area,A
+0608786,"Buena Park city, California",CA,06,82871,06059,1.0,1,06059,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+1232275,"Homestead city, Florida",FL,12,82807,12086,1.0,1,12086,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+1714351,"Cicero town, Illinois",IL,17,82797,17031,1.0,1,17031,16980,"Chicago-Naperville-Elgin, IL-IN",Metropolitan Statistical Area,A
+3650617,"New Rochelle city, New York",NY,36,82769,36119,1.0,1,36119,35620,"New York-Newark-Jersey City, NY-NJ",Metropolitan Statistical Area,A
+4970850,"South Jordan city, Utah",UT,49,82686,49035,1.0,1,49035,41620,"Salt Lake City-Murray, UT",Metropolitan Statistical Area,A
+1239425,"Largo city, Florida",FL,12,82617,12103,1.0,1,12103,45300,"Tampa-St. Petersburg-Clearwater, FL",Metropolitan Statistical Area,A
+0660102,"Redwood City city, California",CA,06,82447,06081,1.0,1,06081,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+1245025,"Miami Beach city, Florida",FL,12,82031,12086,1.0,1,12086,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+1342425,"Johns Creek city, Georgia",GA,13,81988,13121,1.0,1,13121,12060,"Atlanta-Sandy Springs-Roswell, GA",Metropolitan Statistical Area,A
+0659444,"Rancho Cordova city, California",CA,06,81849,06067,1.0,1,06067,40900,"Sacramento-Roseville-Folsom, CA",Metropolitan Statistical Area,A
+1236950,"Kissimmee city, Florida",FL,12,81479,12097,1.0,1,12097,36740,"Orlando-Kissimmee-Sanford, FL",Metropolitan Statistical Area,A
+1207875,"Boynton Beach city, Florida",FL,12,81435,12099,1.0,1,12099,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+2241155,"Lake Charles city, Louisiana",LA,22,81143,22019,1.0,1,22019,29340,"Lake Charles, LA",Metropolitan Statistical Area,A
+2562535,"Somerville city, Massachusetts",MA,25,81036,25017,1.0,1,25017,14460,"Boston-Cambridge-Newton, MA-NH",Metropolitan Statistical Area,A
+0600884,"Alhambra city, California",CA,06,81022,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+0103076,"Auburn city, Alabama",AL,01,80594,01081,1.0,1,01081,12220,"Auburn-Opelika, AL",Metropolitan Statistical Area,A
+0656700,"Perris city, California",CA,06,80511,06065,1.0,1,06065,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+4857200,"Pharr city, Texas",TX,48,80333,48215,1.0,1,48215,32580,"McAllen-Edinburg-Mission, TX",Metropolitan Statistical Area,A
+2629000,"Flint city, Michigan",MI,26,80175,26049,1.0,1,26049,22420,"Flint, MI",Metropolitan Statistical Area,A
+0535710,"Jonesboro city, Arkansas",AR,05,80137,05031,1.0,1,05031,27860,"Jonesboro, AR",Metropolitan Statistical Area,A
+1805860,"Bloomington city, Indiana",IN,18,80049,18105,1.0,1,18105,14020,"Bloomington, IN",Metropolitan Statistical Area,A
+3961000,"Parma city, Ohio",OH,39,79870,39035,1.0,1,39035,17410,"Cleveland, OH",Metropolitan Statistical Area,A
+0639892,"Lakewood city, California",CA,06,79850,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+5353545,"Pasco city, Washington",WA,53,79575,53021,1.0,1,53021,28420,"Kennewick-Richland, WA",Metropolitan Statistical Area,A
+5147672,"Lynchburg city, Virginia",VA,51,79497,51680,1.0,1,51680,31340,"Lynchburg, VA",Metropolitan Statistical Area,A
+0681344,"Upland city, California",CA,06,79257,06071,1.0,1,06071,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+2751730,"Plymouth city, Minnesota",MN,27,79220,27053,1.0,1,27053,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",Metropolitan Statistical Area,A
+1217935,"Doral city, Florida",FL,12,79216,12086,1.0,1,12086,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+0812415,"Castle Rock town, Colorado",CO,08,79123,08035,1.0,1,08035,19740,"Denver-Aurora-Centennial, CO",Metropolitan Statistical Area,A
+1216525,"Daytona Beach city, Florida",FL,12,78992,12127,1.0,1,12127,19660,"Deltona-Daytona Beach-Ormond Beach, FL",Metropolitan Statistical Area,A
+0680854,"Tustin city, California",CA,06,78981,06059,1.0,1,06059,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+1706613,"Bloomington city, Illinois",IL,17,78907,17113,1.0,1,17113,14010,"Bloomington, IL",Metropolitan Statistical Area,A
+0647766,"Milpitas city, California",CA,06,78578,06085,1.0,1,06085,41940,"San Jose-Sunnyvale-Santa Clara, CA",Metropolitan Statistical Area,A
+0846465,"Loveland city, Colorado",CO,08,78410,08069,1.0,1,08069,22660,"Fort Collins-Loveland, CO",Metropolitan Statistical Area,A
+4826232,"Flower Mound town, Texas",TX,48,78389,48121,0.9936980953960377,2,48121;48439,19100,"Dallas-Fort Worth-Arlington, TX",Metropolitan Statistical Area,A
+2771428,"Woodbury city, Minnesota",MN,27,78305,27163,1.0,1,27163,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",Metropolitan Statistical Area,A
+4813552,"Cedar Park city, Texas",TX,48,78301,48491,0.9093242742749135,2,48491;48453,12420,"Austin-Round Rock-San Marcos, TX",Metropolitan Statistical Area,A
+0650258,"Napa city, California",CA,06,78239,06055,1.0,1,06055,34900,"Napa, CA",Metropolitan Statistical Area,A
+4206088,"Bethlehem city, Pennsylvania",PA,42,77956,42095,0.7436246087536559,2,42095;42077,10900,"Allentown-Bethlehem-Easton, PA-NJ",Metropolitan Statistical Area,A
+4652980,"Rapid City city, South Dakota",SD,46,77946,46103,1.0,1,46103,39660,"Rapid City, SD",Metropolitan Statistical Area,A
+0613214,"Chino Hills city, California",CA,06,77927,06071,1.0,1,06071,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+1348288,"Mableton city, Georgia",GA,13,77678,13067,1.0,1,13067,12060,"Atlanta-Sandy Springs-Roswell, GA",Metropolitan Statistical Area,A
+5566000,"Racine city, Wisconsin",WI,55,77633,55101,1.0,1,55101,39540,"Racine-Mount Pleasant, WI",Metropolitan Statistical Area,A
+4846452,"Mansfield city, Texas",TX,48,77510,48439,0.9183073151851374,3,48439;48251;48139,19100,"Dallas-Fort Worth-Arlington, TX",Metropolitan Statistical Area,A
+2688940,"Wyoming city, Michigan",MI,26,77353,26081,1.0,1,26081,24340,"Grand Rapids-Wyoming-Kentwood, MI",Metropolitan Statistical Area,A
+5357535,"Redmond city, Washington",WA,53,77353,53033,1.0,1,53033,42660,"Seattle-Tacoma-Bellevue, WA",Metropolitan Statistical Area,A
+0600562,"Alameda city, California",CA,06,77238,06001,1.0,1,06001,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+2669035,"Rochester Hills city, Michigan",MI,26,77089,26125,1.0,1,26125,19820,"Detroit-Warren-Dearborn, MI",Metropolitan Statistical Area,A
+0657792,"Pleasanton city, California",CA,06,76960,06001,1.0,1,06001,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+1768003,"Schaumburg village, Illinois",IL,17,76868,17031,1.0,2,17031;17043,16980,"Chicago-Naperville-Elgin, IL-IN",Metropolitan Statistical Area,A
+0604982,"Bellflower city, California",CA,06,76819,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+1831000,"Hammond city, Indiana",IN,18,76768,18089,1.0,1,18089,16980,"Chicago-Naperville-Elgin, IL-IN",Metropolitan Statistical Area,A
+4848804,"Missouri City city, Texas",TX,48,76558,48157,0.9231562997988453,2,48157;48201,26420,"Houston-Pasadena-The Woodlands, TX",Metropolitan Statistical Area,A
+3050200,"Missoula city, Montana",MT,30,76514,30063,1.0,1,30063,33540,"Missoula, MT",Metropolitan Statistical Area,A
+0423620,"Flagstaff city, Arizona",AZ,04,76445,04005,1.0,1,04005,22380,"Flagstaff, AZ",Metropolitan Statistical Area,A
+1724582,"Evanston city, Illinois",IL,17,76340,17031,1.0,1,17031,16980,"Chicago-Naperville-Elgin, IL-IN",Metropolitan Statistical Area,A
+0809280,"Broomfield city, Colorado",CO,08,76304,08014,1.0,1,08014,19740,"Denver-Aurora-Centennial, CO",Metropolitan Statistical Area,A
+0657456,"Pittsburg city, California",CA,06,76257,06013,1.0,1,06013,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+2674900,"Southfield city, Michigan",MI,26,76236,26125,1.0,1,26125,19820,"Detroit-Warren-Dearborn, MI",Metropolitan Statistical Area,A
+4269000,"Scranton city, Pennsylvania",PA,42,76033,42069,1.0,1,42069,42540,"Scranton--Wilkes-Barre, PA",Metropolitan Statistical Area,A
+1702154,"Arlington Heights village, Illinois",IL,17,76005,17031,1.0,1,17031,16980,"Chicago-Naperville-Elgin, IL-IN",Metropolitan Statistical Area,A
+4454640,"Pawtucket city, Rhode Island",RI,44,75893,44007,1.0,1,44007,39300,"Providence-Warwick, RI-MA",Metropolitan Statistical Area,A
+1938595,"Iowa City city, Iowa",IA,19,75752,19103,1.0,1,19103,26980,"Iowa City, IA",Metropolitan Statistical Area,A
+3807200,"Bismarck city, North Dakota",ND,38,75556,38015,1.0,1,38015,13900,"Bismarck, ND",Metropolitan Statistical Area,A
+0602364,"Apple Valley town, California",CA,06,75473,06071,1.0,1,06071,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+2108902,"Bowling Green city, Kentucky",KY,21,75388,21227,1.0,1,21227,14540,"Bowling Green, KY",Metropolitan Statistical Area,A
+4561405,"Rock Hill city, South Carolina",SC,45,75259,45091,1.0,1,45091,16740,"Charlotte-Concord-Gastonia, NC-SC",Metropolitan Statistical Area,A
+5502375,"Appleton city, Wisconsin",WI,55,75023,55087,0.8379030430667929,3,55087;55015;55139,11540,"Appleton, WI",Metropolitan Statistical Area,A
+1239550,"Lauderhill city, Florida",FL,12,74896,12011,1.0,1,12011,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+2735180,"Lakeville city, Minnesota",MN,27,74354,27037,1.0,1,27037,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",Metropolitan Statistical Area,A
+0950370,"New Britain city, Connecticut",CT,09,74223,09110,1.0,1,09110,25540,"Hartford-West Hartford-East Hartford, CT",Metropolitan Statistical Area,A
+1707133,"Bolingbrook village, Illinois",IL,17,74096,17197,0.9812810408119197,2,17197;17043,16980,"Chicago-Naperville-Elgin, IL-IN",Metropolitan Statistical Area,A
+4842016,"Leander city, Texas",TX,48,74067,48491,0.8549556482644093,2,48491;48453,12420,"Austin-Round Rock-San Marcos, TX",Metropolitan Statistical Area,A
+0659962,"Redlands city, California",CA,06,73375,06071,1.0,1,06071,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+1854180,"Noblesville city, Indiana",IN,18,73362,18057,1.0,1,18057,26900,"Indianapolis-Carmel-Greenwood, IN",Metropolitan Statistical Area,A
+0662364,"Rocklin city, California",CA,06,73327,06061,1.0,1,06061,40900,"Sacramento-Roseville-Folsom, CA",Metropolitan Statistical Area,A
+2642160,"Kalamazoo city, Michigan",MI,26,73076,26077,1.0,1,26077,28020,"Kalamazoo-Portage, MI",Metropolitan Statistical Area,A
+1270675,"Tamarac city, Florida",FL,12,73019,12011,1.0,1,12011,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+2829700,"Gulfport city, Mississippi",MS,28,73003,28047,1.0,1,28047,25060,"Gulfport-Biloxi, MS",Metropolitan Statistical Area,A
+5343955,"Marysville city, Washington",WA,53,73002,53061,1.0,1,53061,42660,"Seattle-Tacoma-Bellevue, WA",Metropolitan Statistical Area,A
+0560410,"Rogers city, Arkansas",AR,05,72981,05007,1.0,1,05007,22220,"Fayetteville-Springdale-Rogers, AR",Metropolitan Statistical Area,A
+4530850,"Greenville city, South Carolina",SC,45,72935,45045,1.0,1,45045,24860,"Greenville-Anderson-Greer, SC",Metropolitan Statistical Area,A
+1902305,"Ankeny city, Iowa",IA,19,72615,19153,1.0,1,19153,19780,"Des Moines-West Des Moines, IA",Metropolitan Statistical Area,A
+0680812,"Turlock city, California",CA,06,72502,06099,1.0,1,06099,33700,"Modesto, CA",Metropolitan Statistical Area,A
+2706382,"Blaine city, Minnesota",MN,27,72488,27003,1.0,2,27003;27123,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",Metropolitan Statistical Area,A
+0639486,"Lake Elsinore city, California",CA,06,72461,06065,1.0,1,06065,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+3649121,"Mount Vernon city, New York",NY,36,72427,36119,1.0,1,36119,35620,"New York-Newark-Jersey City, NY-NJ",Metropolitan Statistical Area,A
+2524960,"Framingham city, Massachusetts",MA,25,72399,25017,1.0,1,25017,14460,"Boston-Cambridge-Newton, MA-NH",Metropolitan Statistical Area,A
+4738320,"Johnson City city, Tennessee",TN,47,72222,47179,0.971933759796184,3,47179;47019;47163,27740,"Johnson City, TN",Metropolitan Statistical Area,A
+4832372,"Harlingen city, Texas",TX,48,72087,48061,1.0,1,48061,15180,"Brownsville-Harlingen, TX",Metropolitan Statistical Area,A
+0458150,"Queen Creek town, Arizona",AZ,04,71867,04013,0.8421389511180375,2,04013;04021,38060,"Phoenix-Mesa-Chandler, AZ",Metropolitan Statistical Area,A
+1077580,"Wilmington city, Delaware",DE,10,71727,10003,1.0,1,10003,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",Metropolitan Statistical Area,A
+3403580,"Bayonne city, New Jersey",NJ,34,71553,34017,1.0,1,34017,35620,"New York-Newark-Jersey City, NY-NJ",Metropolitan Statistical Area,A
+0121184,"Dothan city, Alabama",AL,01,71514,01069,0.9747881533685712,3,01069;01045;01067,20020,"Dothan, AL",Metropolitan Statistical Area,A
+2964082,"St. Charles city, Missouri",MO,29,71508,29183,1.0,1,29183,41180,"St. Louis, MO-IL",Metropolitan Statistical Area,A
+3410000,"Camden city, New Jersey",NJ,34,71496,34007,1.0,1,34007,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",Metropolitan Statistical Area,A
+3734200,"Jacksonville city, North Carolina",NC,37,71279,37133,1.0,1,37133,27340,"Jacksonville, NC",Metropolitan Statistical Area,A
+2964550,"St. Joseph city, Missouri",MO,29,71236,29021,1.0,1,29021,41140,"St. Joseph, MO-KS",Metropolitan Statistical Area,A
+5584250,"Waukesha city, Wisconsin",WI,55,71233,55133,1.0,1,55133,33340,"Milwaukee-Waukesha, WI",Metropolitan Statistical Area,A
+2740166,"Maple Grove city, Minnesota",MN,27,71173,27053,1.0,1,27053,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",Metropolitan Statistical Area,A
+1840788,"Lafayette city, Indiana",IN,18,71159,18157,1.0,1,18157,29200,"Lafayette-West Lafayette, IN",Metropolitan Statistical Area,A
+1983910,"West Des Moines city, Iowa",IA,19,71083,19153,0.6610159953856759,4,19153;19049;19181;19121,19780,"Des Moines-West Des Moines, IA",Metropolitan Statistical Area,A
+0680644,"Tulare city, California",CA,06,70945,06107,1.0,1,06107,47300,"Visalia, CA",Metropolitan Statistical Area,A
+4865600,"San Marcos city, Texas",TX,48,70897,48209,1.0,3,48209;48055;48187,12420,"Austin-Round Rock-San Marcos, TX",Metropolitan Statistical Area,A
+0620018,"Dublin city, California",CA,06,70803,06001,1.0,1,06001,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+4852356,"North Richland Hills city, Texas",TX,48,70780,48439,1.0,1,48439,19100,"Dallas-Fort Worth-Arlington, TX",Metropolitan Statistical Area,A
+0621230,"Eastvale city, California",CA,06,70633,06065,1.0,1,06065,40140,"Riverside-San Bernardino-Ontario, CA",Metropolitan Statistical Area,A
+3701520,"Apex town, North Carolina",NC,37,70630,37183,1.0,2,37183;37037,39580,"Raleigh-Cary, NC",Metropolitan Statistical Area,A
+2756896,"St. Cloud city, Minnesota",MN,27,70629,27145,0.7937674326409832,3,27145;27141;27009,41060,"St. Cloud, MN",Metropolitan Statistical Area,A
+5522300,"Eau Claire city, Wisconsin",WI,55,70322,55035,0.9718580245157987,2,55035;55017,20740,"Eau Claire, WI",Metropolitan Statistical Area,A
+0610046,"Camarillo city, California",CA,06,70186,06111,1.0,1,06111,37100,"Oxnard-Thousand Oaks-Ventura, CA",Metropolitan Statistical Area,A
+0603666,"Baldwin Park city, California",CA,06,70138,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+3419390,"East Orange city, New Jersey",NJ,34,70090,34013,1.0,1,34013,35620,"New York-Newark-Jersey City, NY-NJ",Metropolitan Statistical Area,A
+0683346,"Walnut Creek city, California",CA,06,70088,06013,1.0,1,06013,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+3456550,"Passaic city, New Jersey",NJ,34,70002,34031,1.0,1,34031,35620,"New York-Newark-Jersey City, NY-NJ",Metropolitan Statistical Area,A
+2431175,"Gaithersburg city, Maryland",MD,24,69825,24031,1.0,1,24031,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Metropolitan Statistical Area,A
+1718823,"Decatur city, Illinois",IL,17,69815,17115,1.0,1,17115,19500,"Decatur, IL",Metropolitan Statistical Area,A
+3912000,"Canton city, Ohio",OH,39,69755,39151,1.0,1,39151,15940,"Canton-Massillon, OH",Metropolitan Statistical Area,A
+0686972,"Yuba City city, California",CA,06,69471,06101,1.0,1,06101,49700,"Yuba City, CA",Metropolitan Statistical Area,A
+0660018,"Redondo Beach city, California",CA,06,69291,06037,1.0,1,06037,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+2360545,"Portland city, Maine",ME,23,68854,23005,1.0,1,23005,38860,"Portland-South Portland, ME",Metropolitan Statistical Area,A
+3665508,"Schenectady city, New York",NY,36,68847,36093,1.0,1,36093,10580,"Albany-Schenectady-Troy, NY",Metropolitan Statistical Area,A
+1276582,"Weston city, Florida",FL,12,68837,12011,1.0,1,12011,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+2064500,"Shawnee city, Kansas",KS,20,68542,20091,1.0,1,20091,28140,"Kansas City, MO-KS",Metropolitan Statistical Area,A
+4737640,"Jackson city, Tennessee",TN,47,68435,47113,1.0,1,47113,27180,"Jackson, TN",Metropolitan Statistical Area,A
+0831660,"Grand Junction city, Colorado",CO,08,68142,08077,1.0,1,08077,24300,"Grand Junction, CO",Metropolitan Statistical Area,A
+1827000,"Gary city, Indiana",IN,18,68113,18089,1.0,1,18089,16980,"Chicago-Naperville-Elgin, IL-IN",Metropolitan Statistical Area,A
+2717288,"Eagan city, Minnesota",MN,27,68000,27037,1.0,1,27037,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",Metropolitan Statistical Area,A
+1217100,"Delray Beach city, Florida",FL,12,67979,12099,1.0,1,12099,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Metropolitan Statistical Area,A
+0645022,"Madera city, California",CA,06,67831,06039,1.0,1,06039,23420,"Fresno, CA",Metropolitan Statistical Area,A
+1639700,"Idaho Falls city, Idaho",ID,16,67725,16019,1.0,1,16019,26820,"Idaho Falls, ID",Metropolitan Statistical Area,A
+2529405,"Haverhill city, Massachusetts",MA,25,67698,25009,1.0,1,25009,14460,"Boston-Cambridge-Newton, MA-NH",Metropolitan Statistical Area,A
+2467675,"Rockville city, Maryland",MD,24,67671,24031,1.0,1,24031,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Metropolitan Statistical Area,A
+1901855,"Ames city, Iowa",IA,19,67669,19169,1.0,1,19169,11180,"Ames, IA",Metropolitan Statistical Area,A
+0515190,"Conway city, Arkansas",AR,05,67642,05045,1.0,1,05045,30780,"Little Rock-North Little Rock-Conway, AR",Metropolitan Statistical Area,A
+0642202,"Lodi city, California",CA,06,67607,06077,1.0,1,06077,44700,"Stockton-Lodi, CA",Metropolitan Statistical Area,A
+0681204,"Union City city, California",CA,06,67464,06001,1.0,1,06001,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+0655282,"Palo Alto city, California",CA,06,67237,06085,1.0,1,06085,41940,"San Jose-Sunnyvale-Santa Clara, CA",Metropolitan Statistical Area,A
+1301052,"Albany city, Georgia",GA,13,67224,13095,1.0,1,13095,10500,"Albany, GA",Metropolitan Statistical Area,A
+0686832,"Yorba Linda city, California",CA,06,67170,06059,1.0,1,06059,31080,"Los Angeles-Long Beach-Anaheim, CA",Metropolitan Statistical Area,A
+0444410,"Maricopa city, Arizona",AZ,04,67163,04021,1.0,1,04021,38060,"Phoenix-Mesa-Chandler, AZ",Metropolitan Statistical Area,A
+1982425,"Waterloo city, Iowa",IA,19,67008,19013,1.0,1,19013,47940,"Waterloo-Cedar Falls, IA",Metropolitan Statistical Area,A
+0618100,"Davis city, California",CA,06,66978,06113,1.0,1,06113,40900,"Sacramento-Roseville-Folsom, CA",Metropolitan Statistical Area,A
+1301696,"Alpharetta city, Georgia",GA,13,66855,13121,1.0,1,13121,12060,"Atlanta-Sandy Springs-Roswell, GA",Metropolitan Statistical Area,A
+5560500,"Oshkosh city, Wisconsin",WI,55,66729,55139,1.0,1,55139,36780,"Oshkosh-Neenah, WI",Metropolitan Statistical Area,A
+2659440,"Novi city, Michigan",MI,26,66717,26125,1.0,1,26125,19820,"Detroit-Warren-Dearborn, MI",Metropolitan Statistical Area,A
+1250750,"Ocala city, Florida",FL,12,66584,12083,1.0,1,12083,36100,"Ocala, FL",Metropolitan Statistical Area,A
+1612250,"Caldwell city, Idaho",ID,16,66516,16027,1.0,1,16027,14260,"Boise City, ID",Metropolitan Statistical Area,A
+5361115,"Sammamish city, Washington",WA,53,66463,53033,1.0,1,53033,42660,"Seattle-Tacoma-Bellevue, WA",Metropolitan Statistical Area,A
+3474630,"Union City city, New Jersey",NJ,34,66463,34017,1.0,1,34017,35620,"New York-Newark-Jersey City, NY-NJ",Metropolitan Statistical Area,A
+0816495,"Commerce City city, Colorado",CO,08,66445,08001,1.0,1,08001,19740,"Denver-Aurora-Centennial, CO",Metropolitan Statistical Area,A
+1757225,"Palatine village, Illinois",IL,17,66293,17031,1.0,1,17031,16980,"Chicago-Naperville-Elgin, IL-IN",Metropolitan Statistical Area,A
+1770122,"Skokie village, Illinois",IL,17,66219,17031,1.0,1,17031,16980,"Chicago-Naperville-Elgin, IL-IN",Metropolitan Statistical Area,A
+5537825,"Janesville city, Wisconsin",WI,55,66030,55105,1.0,1,55105,27500,"Janesville-Beloit, WI",Metropolitan Statistical Area,A
+1829898,"Greenwood city, Indiana",IN,18,66029,18081,1.0,1,18081,26900,"Indianapolis-Carmel-Greenwood, IN",Metropolitan Statistical Area,A
+4857176,"Pflugerville city, Texas",TX,48,65971,48453,1.0,2,48453;48491,12420,"Austin-Round Rock-San Marcos, TX",Metropolitan Statistical Area,A
+2537875,"Malden city, Massachusetts",MA,25,65906,25017,1.0,1,25017,14460,"Boston-Cambridge-Newton, MA-NH",Metropolitan Statistical Area,A
+4875428,"Victoria city, Texas",TX,48,65625,48469,1.0,1,48469,47020,"Victoria, TX",Metropolitan Statistical Area,A
+4863572,"Rowlett city, Texas",TX,48,65463,48113,0.8772436338084109,2,48113;48397,19100,"Dallas-Fort Worth-Arlington, TX",Metropolitan Statistical Area,A
+3944856,"Lorain city, Ohio",OH,39,65395,39093,1.0,1,39093,17410,"Cleveland, OH",Metropolitan Statistical Area,A
+5613900,"Cheyenne city, Wyoming",WY,56,65239,56021,1.0,1,56021,16940,"Cheyenne, WY",Metropolitan Statistical Area,A
+0608142,"Brentwood city, California",CA,06,65208,06013,1.0,1,06013,41860,"San Francisco-Oakland-Fremont, CA",Metropolitan Statistical Area,A
+1262625,"St. Cloud city, Florida",FL,12,65130,12097,1.0,1,12097,36740,"Orlando-Kissimmee-Sanford, FL",Metropolitan Statistical Area,A

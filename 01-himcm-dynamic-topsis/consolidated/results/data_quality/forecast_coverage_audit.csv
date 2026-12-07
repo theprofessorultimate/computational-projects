@@ -1,0 +1,157 @@
+year,subcategory,feature,expected_cities,existing_forecast,model_generated,imputed,unresolved
+2026,City investment,inv_library_spending_per_capita,594,0,568,0,26
+2026,City investment,inv_parks_spending_per_capita,594,0,568,0,26
+2026,City investment,inv_safety_spending_per_capita,594,0,568,26,0
+2026,City investment,inv_total_spending_per_capita,594,0,568,26,0
+2026,City investment,inv_transport_infrastructure_spending_per_capita,594,0,568,0,26
+2026,Economic,eco_epop_16_19,594,0,594,0,0
+2026,Economic,eco_home_value_to_income,594,0,594,0,0
+2026,Economic,eco_median_hh_income,594,0,594,0,0
+2026,Economic,eco_poverty_rate,594,0,594,0,0
+2026,Economic,eco_rent_pct_income,594,0,594,0,0
+2026,Economic,eco_unemployment_rate,594,0,588,0,6
+2026,Education,edu_bachelors_plus_pct,594,0,594,0,0
+2026,Education,edu_hs_grad_plus_pct,594,0,594,0,0
+2026,Education,edu_pupil_teacher_ratio,594,0,579,15,0
+2026,Education,edu_teen_dropout_pct,594,0,594,0,0
+2026,Environment,clm_air_pm2_5_annual_98th_percentile_24_hour,594,0,446,148,0
+2026,Environment,clm_air_pm2_5_weighted_annual_mean,594,0,446,148,0
+2026,Healthcare,hlt_dentists_per100k,594,0,586,0,8
+2026,Healthcare,hlt_mental_health_providers_per100k,594,0,586,8,0
+2026,Healthcare,hlt_premature_death_ypll,594,0,586,8,0
+2026,Healthcare,hlt_preventable_hosp_stays,594,0,586,8,0
+2026,Healthcare,hlt_primary_care_per100k,594,0,586,8,0
+2026,Healthcare,hlt_uninsured_pct,594,0,594,0,0
+2026,Personal Safety and Community Stability,saf_owner_occupied_pct,594,0,594,0,0
+2026,Personal Safety and Community Stability,saf_property_crime_per100k,594,0,580,0,14
+2026,Personal Safety and Community Stability,saf_same_house_1yr_pct,594,0,594,0,0
+2026,Personal Safety and Community Stability,saf_traffic_fatalities_per100k,594,0,577,17,0
+2026,Personal Safety and Community Stability,saf_vacancy_pct,594,0,594,0,0
+2026,Personal Safety and Community Stability,saf_violent_crime_per100k,594,0,580,0,14
+2026,Transportation,trn_commute_bike_pct,594,0,594,0,0
+2026,Transportation,trn_commute_transit_pct,594,0,594,0,0
+2026,Transportation,trn_commute_walk_pct,594,0,594,0,0
+2026,Transportation,trn_households_no_vehicle_pct,594,0,594,0,0
+2026,Youth,yth_child_poverty_pct,594,0,594,0,0
+2026,Youth,yth_high_school_enrollment_per_1000_residents,594,0,594,0,0
+2026,Youth,yth_households_children_pct,594,0,594,0,0
+2026,Youth,yth_median_age,594,0,594,0,0
+2026,Youth,yth_share_10_19_pct,594,0,594,0,0
+2026,Youth,yth_share_15_19_pct,594,0,594,0,0
+2031,City investment,inv_library_spending_per_capita,594,323,245,0,26
+2031,City investment,inv_parks_spending_per_capita,594,323,245,0,26
+2031,City investment,inv_safety_spending_per_capita,594,323,245,26,0
+2031,City investment,inv_total_spending_per_capita,594,323,245,26,0
+2031,City investment,inv_transport_infrastructure_spending_per_capita,594,323,245,0,26
+2031,Economic,eco_epop_16_19,594,569,25,0,0
+2031,Economic,eco_home_value_to_income,594,569,25,0,0
+2031,Economic,eco_median_hh_income,594,569,25,0,0
+2031,Economic,eco_poverty_rate,594,569,25,0,0
+2031,Economic,eco_rent_pct_income,594,569,25,0,0
+2031,Economic,eco_unemployment_rate,594,569,19,0,6
+2031,Education,edu_bachelors_plus_pct,594,310,284,0,0
+2031,Education,edu_hs_grad_plus_pct,594,310,284,0,0
+2031,Education,edu_pupil_teacher_ratio,594,310,269,15,0
+2031,Education,edu_teen_dropout_pct,594,310,284,0,0
+2031,Environment,clm_air_pm2_5_annual_98th_percentile_24_hour,594,323,123,148,0
+2031,Environment,clm_air_pm2_5_weighted_annual_mean,594,323,123,148,0
+2031,Healthcare,hlt_dentists_per100k,594,585,1,0,8
+2031,Healthcare,hlt_mental_health_providers_per100k,594,585,1,8,0
+2031,Healthcare,hlt_premature_death_ypll,594,585,1,8,0
+2031,Healthcare,hlt_preventable_hosp_stays,594,585,1,8,0
+2031,Healthcare,hlt_primary_care_per100k,594,585,1,8,0
+2031,Healthcare,hlt_uninsured_pct,594,585,9,0,0
+2031,Personal Safety and Community Stability,saf_owner_occupied_pct,594,259,335,0,0
+2031,Personal Safety and Community Stability,saf_property_crime_per100k,594,259,321,0,14
+2031,Personal Safety and Community Stability,saf_same_house_1yr_pct,594,259,335,0,0
+2031,Personal Safety and Community Stability,saf_traffic_fatalities_per100k,594,259,318,17,0
+2031,Personal Safety and Community Stability,saf_vacancy_pct,594,259,335,0,0
+2031,Personal Safety and Community Stability,saf_violent_crime_per100k,594,259,321,0,14
+2031,Transportation,trn_commute_bike_pct,594,323,271,0,0
+2031,Transportation,trn_commute_transit_pct,594,323,271,0,0
+2031,Transportation,trn_commute_walk_pct,594,323,271,0,0
+2031,Transportation,trn_households_no_vehicle_pct,594,323,271,0,0
+2031,Youth,yth_child_poverty_pct,594,323,271,0,0
+2031,Youth,yth_high_school_enrollment_per_1000_residents,594,323,271,0,0
+2031,Youth,yth_households_children_pct,594,323,271,0,0
+2031,Youth,yth_median_age,594,323,271,0,0
+2031,Youth,yth_share_10_19_pct,594,323,271,0,0
+2031,Youth,yth_share_15_19_pct,594,323,271,0,0
+2036,City investment,inv_library_spending_per_capita,594,323,245,0,26
+2036,City investment,inv_parks_spending_per_capita,594,323,245,0,26
+2036,City investment,inv_safety_spending_per_capita,594,323,245,26,0
+2036,City investment,inv_total_spending_per_capita,594,323,245,26,0
+2036,City investment,inv_transport_infrastructure_spending_per_capita,594,323,245,0,26
+2036,Economic,eco_epop_16_19,594,569,25,0,0
+2036,Economic,eco_home_value_to_income,594,569,25,0,0
+2036,Economic,eco_median_hh_income,594,569,25,0,0
+2036,Economic,eco_poverty_rate,594,569,25,0,0
+2036,Economic,eco_rent_pct_income,594,569,25,0,0
+2036,Economic,eco_unemployment_rate,594,569,19,0,6
+2036,Education,edu_bachelors_plus_pct,594,310,284,0,0
+2036,Education,edu_hs_grad_plus_pct,594,310,284,0,0
+2036,Education,edu_pupil_teacher_ratio,594,310,269,15,0
+2036,Education,edu_teen_dropout_pct,594,310,284,0,0
+2036,Environment,clm_air_pm2_5_annual_98th_percentile_24_hour,594,323,123,148,0
+2036,Environment,clm_air_pm2_5_weighted_annual_mean,594,323,123,148,0
+2036,Healthcare,hlt_dentists_per100k,594,585,1,0,8
+2036,Healthcare,hlt_mental_health_providers_per100k,594,585,1,8,0
+2036,Healthcare,hlt_premature_death_ypll,594,585,1,8,0
+2036,Healthcare,hlt_preventable_hosp_stays,594,585,1,8,0
+2036,Healthcare,hlt_primary_care_per100k,594,585,1,8,0
+2036,Healthcare,hlt_uninsured_pct,594,585,9,0,0
+2036,Personal Safety and Community Stability,saf_owner_occupied_pct,594,259,335,0,0
+2036,Personal Safety and Community Stability,saf_property_crime_per100k,594,259,321,0,14
+2036,Personal Safety and Community Stability,saf_same_house_1yr_pct,594,259,335,0,0
+2036,Personal Safety and Community Stability,saf_traffic_fatalities_per100k,594,259,318,17,0
+2036,Personal Safety and Community Stability,saf_vacancy_pct,594,259,335,0,0
+2036,Personal Safety and Community Stability,saf_violent_crime_per100k,594,259,321,0,14
+2036,Transportation,trn_commute_bike_pct,594,323,271,0,0
+2036,Transportation,trn_commute_transit_pct,594,323,271,0,0
+2036,Transportation,trn_commute_walk_pct,594,323,271,0,0
+2036,Transportation,trn_households_no_vehicle_pct,594,323,271,0,0
+2036,Youth,yth_child_poverty_pct,594,323,271,0,0
+2036,Youth,yth_high_school_enrollment_per_1000_residents,594,323,271,0,0
+2036,Youth,yth_households_children_pct,594,323,271,0,0
+2036,Youth,yth_median_age,594,323,271,0,0
+2036,Youth,yth_share_10_19_pct,594,323,271,0,0
+2036,Youth,yth_share_15_19_pct,594,323,271,0,0
+2041,City investment,inv_library_spending_per_capita,594,323,245,0,26
+2041,City investment,inv_parks_spending_per_capita,594,323,245,0,26
+2041,City investment,inv_safety_spending_per_capita,594,323,245,26,0
+2041,City investment,inv_total_spending_per_capita,594,323,245,26,0
+2041,City investment,inv_transport_infrastructure_spending_per_capita,594,323,245,0,26
+2041,Economic,eco_epop_16_19,594,569,25,0,0
+2041,Economic,eco_home_value_to_income,594,569,25,0,0
+2041,Economic,eco_median_hh_income,594,569,25,0,0
+2041,Economic,eco_poverty_rate,594,569,25,0,0
+2041,Economic,eco_rent_pct_income,594,569,25,0,0
+2041,Economic,eco_unemployment_rate,594,569,19,0,6
+2041,Education,edu_bachelors_plus_pct,594,310,284,0,0
+2041,Education,edu_hs_grad_plus_pct,594,310,284,0,0
+2041,Education,edu_pupil_teacher_ratio,594,310,269,15,0
+2041,Education,edu_teen_dropout_pct,594,310,284,0,0
+2041,Environment,clm_air_pm2_5_annual_98th_percentile_24_hour,594,323,123,148,0
+2041,Environment,clm_air_pm2_5_weighted_annual_mean,594,323,123,148,0
+2041,Healthcare,hlt_dentists_per100k,594,585,1,0,8
+2041,Healthcare,hlt_mental_health_providers_per100k,594,585,1,8,0
+2041,Healthcare,hlt_premature_death_ypll,594,585,1,8,0
+2041,Healthcare,hlt_preventable_hosp_stays,594,585,1,8,0
+2041,Healthcare,hlt_primary_care_per100k,594,585,1,8,0
+2041,Healthcare,hlt_uninsured_pct,594,585,9,0,0
+2041,Personal Safety and Community Stability,saf_owner_occupied_pct,594,259,335,0,0
+2041,Personal Safety and Community Stability,saf_property_crime_per100k,594,259,321,0,14
+2041,Personal Safety and Community Stability,saf_same_house_1yr_pct,594,259,335,0,0
+2041,Personal Safety and Community Stability,saf_traffic_fatalities_per100k,594,259,318,17,0
+2041,Personal Safety and Community Stability,saf_vacancy_pct,594,259,335,0,0
+2041,Personal Safety and Community Stability,saf_violent_crime_per100k,594,259,321,0,14
+2041,Transportation,trn_commute_bike_pct,594,323,271,0,0
+2041,Transportation,trn_commute_transit_pct,594,323,271,0,0
+2041,Transportation,trn_commute_walk_pct,594,323,271,0,0
+2041,Transportation,trn_households_no_vehicle_pct,594,323,271,0,0
+2041,Youth,yth_child_poverty_pct,594,323,271,0,0
+2041,Youth,yth_high_school_enrollment_per_1000_residents,594,323,271,0,0
+2041,Youth,yth_households_children_pct,594,323,271,0,0
+2041,Youth,yth_median_age,594,323,271,0,0
+2041,Youth,yth_share_10_19_pct,594,323,271,0,0
+2041,Youth,yth_share_15_19_pct,594,323,271,0,0

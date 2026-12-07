@@ -1,0 +1,17 @@
+normalisation,rule,winner,top1_match,kendall_tau_vs_vector,top10_overlap,recommended_city_rank
+Vector (model),2031,"Cambridge, MA",True,1.0,10,1
+Vector (model),2036,"Cambridge, MA",True,1.0,10,1
+Vector (model),2041,"Cambridge, MA",True,1.0,10,1
+Vector (model),combined,"Cambridge, MA",True,1.0,10,1
+Min-max,2031,"Cambridge, MA",True,0.7119805720453319,7,1
+Min-max,2036,"Cambridge, MA",True,0.7498920669185105,6,1
+Min-max,2041,"Newton, MA",False,0.7687668645439828,5,2
+Min-max,combined,"Cambridge, MA",True,0.7462088505126823,6,1
+z-score,2031,"Cambridge, MA",True,0.7400566648677821,8,1
+z-score,2036,"Cambridge, MA",True,0.7973016729627631,8,1
+z-score,2041,"Cambridge, MA",True,0.8262682137075014,6,1
+z-score,combined,"Cambridge, MA",True,0.8,7,1
+Sum,2031,"Cambridge, MA",True,0.8546141392336751,8,1
+Sum,2036,"New York, NY",False,0.8394360496492176,8,2
+Sum,2041,"Mount Vernon, NY",False,0.8270777118186725,9,4
+Sum,combined,"New York, NY",False,0.8388019427954669,8,2

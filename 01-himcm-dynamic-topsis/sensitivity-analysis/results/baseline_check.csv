@@ -1,0 +1,26 @@
+check,passed,detail
+ranked universe = 545 cities,True,545 cities
+2026: same cities as rankings_2026.csv,True,
+2026: closeness equals rankings_2026.csv,True,max |diff| 0.0e+00
+2026: rank equals rankings_2026.csv,True,
+2026: #1 city equals the repo's,True,"Cambridge, MA"
+2031: same cities as rankings_2031.csv,True,
+2031: closeness equals rankings_2031.csv,True,max |diff| 0.0e+00
+2031: rank equals rankings_2031.csv,True,
+2031: #1 city equals the repo's,True,"Cambridge, MA"
+2036: same cities as rankings_2036.csv,True,
+2036: closeness equals rankings_2036.csv,True,max |diff| 0.0e+00
+2036: rank equals rankings_2036.csv,True,
+2036: #1 city equals the repo's,True,"Cambridge, MA"
+2041: same cities as rankings_2041.csv,True,
+2041: closeness equals rankings_2041.csv,True,max |diff| 0.0e+00
+2041: rank equals rankings_2041.csv,True,
+2041: #1 city equals the repo's,True,"Cambridge, MA"
+2026: weights equal weights_by_year.csv,True,
+2031: weights equal weights_by_year.csv,True,
+2036: weights equal weights_by_year.csv,True,
+2041: weights equal weights_by_year.csv,True,
+t = 0..15: effective weights sum to 1,True,max |sum - 1| 2.2e-16
+t = 0..15: weights = entropy of X(t) (step_weights re-run),True,max |diff| 0.0e+00
+t = 0..15: engine closeness = repo topsis(),True,max |diff| 1.7e-16
+engine = repo topsis() for 10 random weight vectors,True,max |diff| 2.2e-16

@@ -1,0 +1,7 @@
+method,label,cities,origin,target,kendall_tau,top1_match,observed_top,predicted_top,top10_overlap
+ols,"Baseline: OLS trend, full window",288,2019,2024,0.5902535811072397,False,"San Francisco, CA","Palo Alto, CA",8
+recent,"OLS trend, last 7 years",288,2019,2024,0.628968253968254,False,"San Francisco, CA","Palo Alto, CA",7
+theil_sen,Theil-Sen robust trend,288,2019,2024,0.609465737514518,False,"San Francisco, CA","Boulder, CO",7
+loglinear,Log-linear trend,288,2019,2024,0.5558459156020132,False,"San Francisco, CA","Santa Clarita, CA",5
+damped,Damped trend (φ = 0.9),288,2019,2024,0.6164343786295006,False,"San Francisco, CA","Palo Alto, CA",8
+naive,No change (last value),288,2019,2024,0.7108981804103756,False,"San Francisco, CA","Berkeley, CA",8

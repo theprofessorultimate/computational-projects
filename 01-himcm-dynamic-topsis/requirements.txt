@@ -1,0 +1,8 @@
+pandas>=2.2
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+statsmodels>=0.14
+jupyter
+# only needed to re-download raw data in the notebook (USE_CACHED = False):
+# geopandas, shapely, requests, python-dotenv

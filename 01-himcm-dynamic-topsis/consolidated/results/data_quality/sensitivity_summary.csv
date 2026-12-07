@@ -1,0 +1,29 @@
+scenario,year,cities,winner,winner_score,same_winner,spearman_vs_primary,top10_overlap,top25_overlap,draws,imputed_values,baseline_winner,p_baseline_winner_stays_first,most_frequent_alternative,p_alternative,median_rank_interval_width
+complete case (primary cities only),2026,383.0,2511000,0.5007957361778754,True,0.9971645472502838,9.0,21.0,,,,,,,
+complete case (primary cities only),2031,383.0,2511000,0.5168946568300259,True,0.9975344910666687,8.0,21.0,,,,,,,
+complete case (primary cities only),2036,383.0,2511000,0.507617791636591,True,0.9975114229765014,9.0,20.0,,,,,,,
+complete case (primary cities only),2041,383.0,2511000,0.48806908484767236,True,0.9984392728254482,7.0,21.0,,,,,,,
+imputation: state median preferred where accepted,2026,545.0,2511000,0.4837361917720506,True,1.0,10.0,25.0,,,,,,,
+imputation: state median preferred where accepted,2031,545.0,2511000,0.496968915102143,True,1.0,10.0,25.0,,,,,,,
+imputation: state median preferred where accepted,2036,545.0,2511000,0.486920901189479,True,1.0,10.0,25.0,,,,,,,
+imputation: state median preferred where accepted,2041,545.0,2511000,0.4531392314618618,True,1.0,10.0,25.0,,,,,,,
+imputation: regression preferred where accepted,2026,545.0,2511000,0.48386916546089265,True,0.9851874447732518,10.0,24.0,,,,,,,
+imputation: regression preferred where accepted,2031,545.0,2511000,0.4970915941594608,True,0.9808574453069867,10.0,25.0,,,,,,,
+imputation: regression preferred where accepted,2036,545.0,2511000,0.4870506651154768,True,0.9742729342972194,10.0,25.0,,,,,,,
+imputation: regression preferred where accepted,2041,545.0,2511000,0.4533285174468704,True,0.9668358557254942,10.0,25.0,,,,,,,
+imputed values 1 CV-RMSE unfavourable,2026,545.0,2511000,0.4823217737270461,True,0.9892298944983782,10.0,24.0,,,,,,,
+imputed values 1 CV-RMSE unfavourable,2031,545.0,2511000,0.49526835566898675,True,0.9856216233847105,10.0,25.0,,,,,,,
+imputed values 1 CV-RMSE unfavourable,2036,545.0,2511000,0.4847696460298918,True,0.980535647568837,10.0,25.0,,,,,,,
+imputed values 1 CV-RMSE unfavourable,2041,545.0,2511000,0.4501645945457948,True,0.9759160227252512,10.0,25.0,,,,,,,
+imputed values 1 CV-RMSE favourable,2026,545.0,2511000,0.484787318150906,True,0.9837021046950892,10.0,24.0,,,,,,,
+imputed values 1 CV-RMSE favourable,2031,545.0,2511000,0.4985214199921875,True,0.9789877418857452,10.0,25.0,,,,,,,
+imputed values 1 CV-RMSE favourable,2036,545.0,2511000,0.488886995272823,True,0.9730669896751927,10.0,25.0,,,,,,,
+imputed values 1 CV-RMSE favourable,2041,545.0,2511000,0.45571131881463167,True,0.9684659714273856,10.0,24.0,,,,,,,
+static 2026 weights in every year (diagnostic only),2026,545.0,2511000,0.4837361917720506,True,1.0,10.0,25.0,,,,,,,
+static 2026 weights in every year (diagnostic only),2031,545.0,0667000,0.5011416660054753,False,0.9961264922341555,10.0,24.0,,,,,,,
+static 2026 weights in every year (diagnostic only),2036,545.0,2511000,0.4889761780400009,True,0.9898952841545934,10.0,23.0,,,,,,,
+static 2026 weights in every year (diagnostic only),2041,545.0,2511000,0.46603678883865046,True,0.9874662709120346,9.0,22.0,,,,,,,
+Monte Carlo redraw of imputed values,2026,,,,,,,,500.0,306.0,2511000,1.0,,0.0,10.0
+Monte Carlo redraw of imputed values,2031,,,,,,,,500.0,306.0,2511000,1.0,,0.0,11.0
+Monte Carlo redraw of imputed values,2036,,,,,,,,500.0,306.0,2511000,1.0,,0.0,12.0
+Monte Carlo redraw of imputed values,2041,,,,,,,,500.0,306.0,2511000,1.0,,0.0,13.049999999999955

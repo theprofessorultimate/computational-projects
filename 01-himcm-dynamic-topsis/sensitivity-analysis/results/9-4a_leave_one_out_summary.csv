@@ -1,0 +1,33 @@
+dropped,rule,winner,baseline_winner,winner_changes,baseline_winner_new_rank,kendall_tau,mean_abs_rank_change
+Economic,2031,"Cambridge, MA","Cambridge, MA",False,1,0.932312466270912,13.295412844036697
+Economic,2036,"Cambridge, MA","Cambridge, MA",False,1,0.934646519158122,12.965137614678898
+Economic,2041,"Cambridge, MA","Cambridge, MA",False,1,0.9403939557474367,11.6
+Economic,combined,"Cambridge, MA","Cambridge, MA",False,1,0.9360496492174852,12.594495412844037
+Healthcare,2031,"Cambridge, MA","Cambridge, MA",False,1,0.9266189962223422,14.888073394495413
+Healthcare,2036,"Cambridge, MA","Cambridge, MA",False,1,0.9348488936859147,13.240366972477064
+Healthcare,2041,"Cambridge, MA","Cambridge, MA",False,1,0.9439557474365893,11.379816513761467
+Healthcare,combined,"Cambridge, MA","Cambridge, MA",False,1,0.9361710739341608,13.04954128440367
+Education,2031,"San Francisco, CA","Cambridge, MA",True,2,0.8863599568267675,22.50275229357798
+Education,2036,"Cambridge, MA","Cambridge, MA",False,1,0.8886265515380465,22.069724770642203
+Education,2041,"Cambridge, MA","Cambridge, MA",False,1,0.8944009713977334,20.83302752293578
+Education,combined,"Cambridge, MA","Cambridge, MA",False,1,0.8909740960604426,21.471559633027525
+Personal Safety and Community Stability,2031,"Cambridge, MA","Cambridge, MA",False,1,0.9106449001618996,17.724770642201836
+Personal Safety and Community Stability,2036,"Cambridge, MA","Cambridge, MA",False,1,0.9215731246627091,15.603669724770642
+Personal Safety and Community Stability,2041,"Cambridge, MA","Cambridge, MA",False,1,0.9291014570966002,14.03302752293578
+Personal Safety and Community Stability,combined,"Cambridge, MA","Cambridge, MA",False,1,0.9215866162978954,15.607339449541284
+Environment,2031,"San Francisco, CA","Cambridge, MA",True,2,0.6764031300593631,63.31743119266055
+Environment,2036,"Cambridge, MA","Cambridge, MA",False,1,0.608189422558014,76.93577981651376
+Environment,2041,"Cambridge, MA","Cambridge, MA",False,1,0.5441581219643821,89.25871559633028
+Environment,combined,"Cambridge, MA","Cambridge, MA",False,1,0.6100917431192662,76.48440366972477
+Youth,2031,"Cambridge, MA","Cambridge, MA",False,1,0.9618591473286562,7.66605504587156
+Youth,2036,"Cambridge, MA","Cambridge, MA",False,1,0.9562331354560174,8.660550458715596
+Youth,2041,"Cambridge, MA","Cambridge, MA",False,1,0.9467350242849434,10.576146788990826
+Youth,combined,"Cambridge, MA","Cambridge, MA",False,1,0.9545736643281166,9.005504587155963
+Transportation,2031,"Skokie, IL","Cambridge, MA",True,9,0.8163653534808419,35.497247706422016
+Transportation,2036,"Skokie, IL","Cambridge, MA",True,11,0.8347814355099837,32.06605504587156
+Transportation,2041,"Skokie, IL","Cambridge, MA",True,10,0.8432946573124663,30.03669724770642
+Transportation,combined,"Skokie, IL","Cambridge, MA",True,10,0.8326497571505668,32.38165137614679
+City investment,2031,"Cambridge, MA","Cambridge, MA",False,1,0.7943874797625473,41.2697247706422
+City investment,2036,"Cambridge, MA","Cambridge, MA",False,1,0.8213167835941717,35.28440366972477
+City investment,2041,"New York, NY","Cambridge, MA",True,3,0.8485563950350782,29.80183486238532
+City investment,combined,"Cambridge, MA","Cambridge, MA",False,1,0.8221937398812736,35.29908256880734

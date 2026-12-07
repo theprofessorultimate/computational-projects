@@ -1,0 +1,5 @@
+rule,leader_dynamic,C_leader_dynamic,leader_frozen,C_leader_frozen,recommendation_changes,kendall_tau,mean_abs_rank_change,max_abs_rank_change,top10_overlap
+2031,"Cambridge, MA",0.496968915102143,"San Francisco, CA",0.5011416660054753,True,0.9489881273610361,10.014678899082568,54,10
+2036,"Cambridge, MA",0.486920901189479,"Cambridge, MA",0.4889761780400009,False,0.9158931462493254,16.31559633027523,92,10
+2041,"Cambridge, MA",0.45313923146186175,"Cambridge, MA",0.4660367888386505,False,0.9062601187263897,18.08073394495413,101,9
+combined,"Cambridge, MA",0.47900968258449456,"Cambridge, MA",0.4834228581644793,False,0.9246222342147868,14.78532110091743,85,9

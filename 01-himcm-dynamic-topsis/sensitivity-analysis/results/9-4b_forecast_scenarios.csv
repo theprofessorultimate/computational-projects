@@ -1,0 +1,25 @@
+method,label,rule,winner,C_winner,runner_up,baseline_winner_rank,recommended_city_rank,kendall_tau_vs_baseline,top10_overlap
+ols,"Baseline: OLS trend, full window",2031,"Cambridge, MA",0.49696891510214625,"San Francisco, CA",1,1,1.0,10
+ols,"Baseline: OLS trend, full window",2036,"Cambridge, MA",0.4869209011894798,"San Francisco, CA",1,1,1.0,10
+ols,"Baseline: OLS trend, full window",2041,"Cambridge, MA",0.45313923146185525,"New York, NY",1,1,1.0,10
+ols,"Baseline: OLS trend, full window",combined,"Cambridge, MA",0.4790096825844938,"San Francisco, CA",1,1,1.0,10
+recent,"OLS trend, last 7 years",2031,"New York, NY",0.569589647012778,"Union City, NJ",5,5,0.6053831624392877,7
+recent,"OLS trend, last 7 years",2036,"Union City, NJ",0.5778165516491818,"New York, NY",6,6,0.4532245008094981,4
+recent,"OLS trend, last 7 years",2041,"Union City, NJ",0.5760408769027952,"Elizabeth, NJ",6,6,0.36762007555315707,4
+recent,"OLS trend, last 7 years",combined,"Union City, NJ",0.5613823766529045,"New York, NY",6,6,0.48007285483000545,5
+theil_sen,Theil-Sen robust trend,2031,"San Francisco, CA",0.5639857477522956,"Cambridge, MA",2,2,0.8592687533729089,8
+theil_sen,Theil-Sen robust trend,2036,"San Francisco, CA",0.5378114073437282,"Cambridge, MA",2,2,0.8538586076632488,9
+theil_sen,Theil-Sen robust trend,2041,"San Francisco, CA",0.49918097334830147,"Cambridge, MA",2,2,0.8501079330814895,8
+theil_sen,Theil-Sen robust trend,combined,"San Francisco, CA",0.5336593761481084,"Cambridge, MA",2,2,0.854371289800324,9
+loglinear,Log-linear trend,2031,"Chandler, AZ",0.646994905450794,"Pittsburgh, PA",4,4,0.8226389638424177,5
+loglinear,Log-linear trend,2036,"Chandler, AZ",0.5950748849903935,"Union City, NJ",9,9,0.7830814894765246,3
+loglinear,Log-linear trend,2041,"Chandler, AZ",0.4787388770505783,"Union City, NJ",10,10,0.7634241770102538,5
+loglinear,Log-linear trend,combined,"Chandler, AZ",0.5736028891639219,"Union City, NJ",9,9,0.8013086886130599,5
+damped,Damped trend (φ = 0.9),2031,"Cambridge, MA",0.4926807206329948,"San Francisco, CA",1,1,0.9494738262277388,9
+damped,Damped trend (φ = 0.9),2036,"Cambridge, MA",0.4966448108235585,"San Francisco, CA",1,1,0.8851726929303831,9
+damped,Damped trend (φ = 0.9),2041,"Cambridge, MA",0.49789239362662147,"San Francisco, CA",1,1,0.8201160280626012,8
+damped,Damped trend (φ = 0.9),combined,"Cambridge, MA",0.49573930836105823,"San Francisco, CA",1,1,0.8853480841878036,9
+naive,No change (last value),2031,"Cambridge, MA",0.5083308582739291,"Palo Alto, CA",1,1,0.7934565569347006,9
+naive,No change (last value),2036,"Cambridge, MA",0.5079082007150342,"Palo Alto, CA",1,1,0.7173097679438748,8
+naive,No change (last value),2041,"Cambridge, MA",0.507510018005561,"Palo Alto, CA",1,1,0.6445223961144091,6
+naive,No change (last value),combined,"Cambridge, MA",0.5079163589981747,"Palo Alto, CA",1,1,0.7209525094441446,8
