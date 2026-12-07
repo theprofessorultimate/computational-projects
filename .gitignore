@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+# Secrets
+.env
+.env.*
+!.env.example
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+# Generated caches and models
+**/cache/
+**/data/cache/
+**/models/
+*.pkl
+*.parquet
+**/data/raw/
+consolidated/data/master_dataset.csv
