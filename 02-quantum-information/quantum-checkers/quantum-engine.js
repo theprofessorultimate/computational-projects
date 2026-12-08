@@ -1,8 +1,3 @@
-// =====================================================
-// quantum-engine.js — Quantum Checkers Engine
-// =====================================================
-
-// --- Complex helpers ---
 function cMul(a, b) { return [a[0]*b[0]-a[1]*b[1], a[0]*b[1]+a[1]*b[0]]; }
 function cAdd(a, b) { return [a[0]+b[0], a[1]+b[1]]; }
 function cConj(a) { return [a[0], -a[1]]; }
